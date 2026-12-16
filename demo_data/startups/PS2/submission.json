@@ -1,0 +1,70 @@
+{
+  "startup_id": "PS2",
+  "problem_id": "PS-2026-01",
+  "company_name": "CrowdGuard AI Pvt Ltd",
+  "cin": "U72900TN2023PTC101370",
+  "dpiit_no": "DIPP152110",
+  "gstin": "33AALCS3579R1ZF",
+  "udyam_no": "UDYAM-TN-03-1000970",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-05-05",
+  "answers": {
+    "R-01": {
+      "claim": "98% accuracy",
+      "claimed_values": {
+        "accuracy_pct": 98
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "India hosting",
+      "claimed_values": {
+        "data_region": "India"
+      },
+      "evidence_files": [
+        "hosting_proof.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Audited",
+      "claimed_values": {
+        "audit_no": "AUD-DEMO-9002"
+      },
+      "evidence_files": [
+        "audit_report.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Human review",
+      "claimed_values": {
+        "human_review": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 2,
+        "unit_price_inr": 450000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Video analytics licence x 120 cameras",
+        "amount_inr": 600000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

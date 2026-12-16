@@ -1,0 +1,70 @@
+{
+  "startup_id": "PS3",
+  "problem_id": "PS-2026-01",
+  "company_name": "EyeOnCity Tech Pvt Ltd",
+  "cin": "U72900TN2022PTC101507",
+  "dpiit_no": "DIPP152321",
+  "gstin": "33AAMCT4680S1ZF",
+  "udyam_no": "UDYAM-TN-03-1001067",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2022-02-22",
+  "answers": {
+    "R-01": {
+      "claim": "95.5% accuracy",
+      "claimed_values": {
+        "accuracy_pct": 95.5
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Secure cloud hosting",
+      "claimed_values": {
+        "data_region": "Singapore"
+      },
+      "evidence_files": [
+        "hosting_proof.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Audited",
+      "claimed_values": {
+        "audit_no": "AUD-DEMO-9003"
+      },
+      "evidence_files": [
+        "audit_report.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Human review",
+      "claimed_values": {
+        "human_review": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 1,
+        "unit_price_inr": 450000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Video analytics licence x 120 cameras",
+        "amount_inr": 650000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 120000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

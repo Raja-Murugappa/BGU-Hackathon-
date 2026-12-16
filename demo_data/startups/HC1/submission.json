@@ -1,0 +1,88 @@
+{
+  "startup_id": "HC1",
+  "problem_id": "HC-2026-01",
+  "company_name": "Chennai RadiAI Pvt Ltd",
+  "cin": "U72900TN2021PTC100685",
+  "dpiit_no": "DIPP151055",
+  "gstin": "33AAFCM7890L1ZX",
+  "udyam_no": "UDYAM-TN-03-1000485",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2021-03-03",
+  "answers": {
+    "R-01": {
+      "claim": "Sensitivity 93%, specificity 86% on 4,000 X-rays",
+      "claimed_values": {
+        "sensitivity_pct": 93,
+        "specificity_pct": 86
+      },
+      "evidence_files": [
+        "clinical_validation_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Licensed as medical device software",
+      "claimed_values": {
+        "licence_no": "MD-DEMO-7001"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "ABDM-compatible export",
+      "claimed_values": {
+        "abdm": true
+      },
+      "evidence_files": [
+        "integration_proof.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Runs on a local server, no internet needed",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "AI flags, doctor confirms",
+      "claimed_values": {
+        "human_final": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "Granted patent",
+      "claimed_values": {
+        "patent_no": "IN-DEMO-540001"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 10,
+        "unit_price_inr": 430000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 150000
+      },
+      {
+        "item": "Software updates and support",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

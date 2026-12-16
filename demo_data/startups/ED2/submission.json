@@ -1,0 +1,80 @@
+{
+  "startup_id": "ED2",
+  "problem_id": "ED-2026-01",
+  "company_name": "VidyaBright EdTech Pvt Ltd",
+  "cin": "U72900TN2022PTC102466",
+  "dpiit_no": "DIPP153798",
+  "gstin": "33AAUCA1357Z1ZK",
+  "udyam_no": "UDYAM-TN-03-1001746",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2022-07-01",
+  "answers": {
+    "R-01": {
+      "claim": "Reading scores up 17%",
+      "claimed_values": {
+        "improvement_pct": 17
+      },
+      "evidence_files": [
+        "pilot_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Offline on 2 GB phones",
+      "claimed_values": {
+        "offline": true,
+        "min_ram_gb": 2
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Parental consent",
+      "claimed_values": {
+        "parental_consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "TN syllabus",
+      "claimed_values": {
+        "syllabus": "TN"
+      },
+      "evidence_files": [
+        "content_map.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "Lab tested",
+      "claimed_values": {
+        "lab_accredited": true
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Tablet for teachers",
+        "qty": 50,
+        "unit_price_inr": 9000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 100000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 90000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

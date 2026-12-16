@@ -1,0 +1,16 @@
+SAMPLE - FICTIONAL application form
+
+Company name: MedVision Labs Pvt Ltd
+CIN: U72900TN2024PTC100959
+DPIIT number: DIPP151477
+GSTIN: 33AAHCP6789N1ZK
+Udyam number: UDYAM-TN-03-1000679
+Incorporated: 2024-04-04
+State: Tamil Nadu
+
+Our claims:
+- Sensitivity 92%, specificity 81%
+- Licence applied for
+- Offline
+- Doctor confirms
+

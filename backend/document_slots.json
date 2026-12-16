@@ -1,0 +1,586 @@
+{
+ "slot_types": {
+  "company_certificate": {
+   "title": "Company registration certificate",
+   "question": "Upload your incorporation or recognition certificate.",
+   "section": "Company details",
+   "fields": []
+  },
+  "cost_sheet": {
+   "title": "Cost sheet (one-time and yearly costs)",
+   "question": "Upload your price sheet and type each cost line.",
+   "section": "Cost",
+   "fields": []
+  },
+  "datasheet": {
+   "title": "Product datasheet",
+   "question": "Upload the datasheet of the product you offer.",
+   "section": "Technical proof",
+   "fields": [
+    {
+     "key": "model",
+     "label": "Model offered"
+    }
+   ]
+  },
+  "lab_test_report": {
+   "title": "Lab test report",
+   "question": "Upload a test report from a lab.",
+   "section": "Technical proof",
+   "fields": [
+    {
+     "key": "lab_name",
+     "label": "Lab name"
+    },
+    {
+     "key": "lab_no",
+     "label": "Lab accreditation number"
+    },
+    {
+     "key": "report_date",
+     "label": "Report date (YYYY-MM-DD)"
+    }
+   ]
+  },
+  "clinical_validation_report": {
+   "title": "Clinical validation report",
+   "question": "Upload the clinical validation report.",
+   "section": "Technical proof",
+   "fields": [
+    {
+     "key": "report_date",
+     "label": "Report date (YYYY-MM-DD)"
+    }
+   ]
+  },
+  "content_map": {
+   "title": "Syllabus content map",
+   "question": "Upload how your content maps to the syllabus.",
+   "section": "Technical proof",
+   "fields": []
+  },
+  "api_document": {
+   "title": "Integration (API) document",
+   "question": "Upload the document that describes your API.",
+   "section": "Technical proof",
+   "fields": []
+  },
+  "integration_proof": {
+   "title": "Health system integration proof",
+   "question": "Upload proof of integration.",
+   "section": "Technical proof",
+   "fields": []
+  },
+  "demo_photos": {
+   "title": "Demo photos or screenshots",
+   "question": "Upload photos or screenshots that show the feature working.",
+   "section": "Technical proof",
+   "fields": []
+  },
+  "workflow_description": {
+   "title": "Workflow description",
+   "question": "Upload how people use and check the system.",
+   "section": "Technical proof",
+   "fields": []
+  },
+  "field_trial_report": {
+   "title": "Field trial report",
+   "question": "Upload the report of a field trial.",
+   "section": "Past work",
+   "fields": [
+    {
+     "key": "report_date",
+     "label": "Report date (YYYY-MM-DD)"
+    }
+   ]
+  },
+  "pilot_report": {
+   "title": "Proof of results from a past pilot",
+   "question": "Upload proof of results from a past trial or pilot.",
+   "section": "Past work",
+   "fields": [
+    {
+     "key": "report_date",
+     "label": "Report date (YYYY-MM-DD)"
+    }
+   ]
+  },
+  "client_letter": {
+   "title": "Letter from a past client",
+   "question": "Upload a letter from a government body or client that used your product.",
+   "section": "Past work",
+   "fields": [
+    {
+     "key": "report_date",
+     "label": "Report date (YYYY-MM-DD)"
+    }
+   ]
+  },
+  "licence_copy": {
+   "title": "Licence or certificate copy",
+   "question": "Upload the licence or certificate for the offered device.",
+   "section": "Compliance and licences",
+   "fields": [
+    {
+     "key": "licence_no",
+     "label": "Licence or certificate number"
+    },
+    {
+     "key": "model",
+     "label": "Model offered"
+    }
+   ]
+  },
+  "audit_report": {
+   "title": "Security audit report",
+   "question": "Upload your latest security audit.",
+   "section": "Compliance and licences",
+   "fields": [
+    {
+     "key": "audit_no",
+     "label": "Audit number"
+    }
+   ]
+  },
+  "patent_status": {
+   "title": "Patent certificate or status page",
+   "question": "Upload your patent certificate or status page.",
+   "section": "Compliance and licences",
+   "fields": [
+    {
+     "key": "patent_no",
+     "label": "Patent or application number"
+    }
+   ]
+  },
+  "hosting_proof": {
+   "title": "Data hosting proof",
+   "question": "Upload proof of where your data is stored.",
+   "section": "Compliance and licences",
+   "fields": [
+    {
+     "key": "data_region",
+     "label": "Data centre country or region"
+    }
+   ]
+  },
+  "consent_form_sample": {
+   "title": "Consent form sample",
+   "question": "Upload the consent form your users sign.",
+   "section": "Compliance and licences",
+   "fields": []
+  }
+ },
+ "metrics": {
+  "water_saving_pct": {
+   "label": "Water saved (%)",
+   "title": "Water saving trial report"
+  },
+  "accuracy_pct": {
+   "label": "Accuracy shown (%)",
+   "title": "Accuracy test report"
+  },
+  "sensitivity_pct": {
+   "label": "Sensitivity shown (%)",
+   "title": "Sensitivity test report"
+  },
+  "specificity_pct": {
+   "label": "Specificity shown (%)",
+   "title": "Specificity test report"
+  },
+  "improvement_pct": {
+   "label": "Improvement shown (%)",
+   "title": "Learning improvement report"
+  },
+  "uptime_pct": {
+   "label": "Uptime shown (%)",
+   "title": "Uptime report"
+  },
+  "update_s": {
+   "label": "Update interval (seconds)",
+   "title": "Update speed test report"
+  },
+  "alert_latency_s": {
+   "label": "Alert delay (seconds)",
+   "title": "Alert speed test report"
+  },
+  "min_ram_gb": {
+   "label": "Minimum RAM (GB)",
+   "title": "Device requirement datasheet"
+  },
+  "data_region": {
+   "label": "Data centre country or region",
+   "title": "Data hosting proof"
+  }
+ },
+ "by_kind": {
+  "budget": "cost_sheet",
+  "licence": "licence_copy",
+  "audit": "audit_report",
+  "lab": "lab_test_report",
+  "patent": "patent_status",
+  "battery": "datasheet"
+ },
+ "by_type": {
+  "goal": "pilot_report",
+  "budget": "cost_sheet",
+  "component": "datasheet",
+  "material": "datasheet",
+  "standard": "licence_copy",
+  "patent": "patent_status",
+  "data": "hosting_proof",
+  "security": "audit_report",
+  "safety": "lab_test_report",
+  "deployment": "demo_photos",
+  "integration": "api_document",
+  "content": "content_map",
+  "accessibility": "demo_photos",
+  "quality": "lab_test_report",
+  "eligibility": "company_certificate"
+ },
+ "aliases": {
+  "demo_video_or_photos": "demo_photos",
+  "screenshots": "demo_photos",
+  "cin": "company_certificate",
+  "dpiit_no": "company_certificate",
+  "gstin": "company_certificate"
+ },
+ "licence_titles": {
+  "CDSCO": "Medical device licence copy",
+  "AIS-140": "AIS-140 certificate for the offered device model"
+ },
+ "eligibility_cards": [
+  {
+   "id": "E-01",
+   "type": "eligibility",
+   "text": "Company is registered and active",
+   "pass_condition": "CIN found in company registry with status Active",
+   "priority": "must",
+   "source": "domain_pack",
+   "proof_needed": [
+    "cin"
+   ],
+   "check": [
+    "registry:companies"
+   ],
+   "weight": 0
+  },
+  {
+   "id": "E-02",
+   "type": "eligibility",
+   "text": "Valid DPIIT startup recognition",
+   "pass_condition": "DPIIT number found, name matches, not expired",
+   "priority": "must",
+   "source": "domain_pack",
+   "proof_needed": [
+    "dpiit_no"
+   ],
+   "check": [
+    "registry:dpiit"
+   ],
+   "weight": 0
+  },
+  {
+   "id": "E-03",
+   "type": "eligibility",
+   "text": "GST registration active, legal name matches",
+   "pass_condition": "GSTIN valid format and checksum, found, Active, name matches",
+   "priority": "must",
+   "source": "domain_pack",
+   "proof_needed": [
+    "gstin"
+   ],
+   "check": [
+    "format:gstin",
+    "registry:gst"
+   ],
+   "weight": 0
+  },
+  {
+   "id": "E-04",
+   "type": "eligibility",
+   "text": "Not blacklisted or debarred",
+   "pass_condition": "Not in blacklist during current date",
+   "priority": "must",
+   "source": "domain_pack",
+   "proof_needed": [],
+   "check": [
+    "registry:blacklist"
+   ],
+   "weight": 0
+  },
+  {
+   "id": "E-05",
+   "type": "eligibility",
+   "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+   "pass_condition": "Company state = Tamil Nadu",
+   "priority": "should",
+   "source": "domain_pack",
+   "proof_needed": [],
+   "check": [
+    "registry:companies"
+   ],
+   "weight": 2
+  }
+ ],
+ "domain_rules": {
+  "agriculture": [
+   {
+    "id": "",
+    "type": "deployment",
+    "text": "Works with weak or no internet (SMS fallback)",
+    "priority": "should",
+    "source": "domain_pack",
+    "kind": "document",
+    "conditions": [
+     {
+      "metric": "offline",
+      "op": "equals",
+      "value": true
+     }
+    ],
+    "licence_type": "",
+    "weight": 8,
+    "proof_needed": [
+     "demo_video_or_photos"
+    ]
+   },
+   {
+    "id": "",
+    "type": "deployment",
+    "text": "App and SMS in Tamil",
+    "priority": "should",
+    "source": "domain_pack",
+    "kind": "document",
+    "conditions": [
+     {
+      "metric": "languages_include",
+      "op": "equals",
+      "value": "Tamil"
+     }
+    ],
+    "licence_type": "",
+    "weight": 6,
+    "proof_needed": [
+     "screenshots"
+    ]
+   },
+   {
+    "id": "",
+    "type": "component",
+    "text": "Sensor battery lasts at least 12 months",
+    "priority": "should",
+    "source": "domain_pack",
+    "kind": "battery",
+    "conditions": [
+     {
+      "metric": "battery_months",
+      "op": "min",
+      "value": 12.0
+     }
+    ],
+    "licence_type": "",
+    "weight": 8,
+    "proof_needed": [
+     "datasheet"
+    ]
+   },
+   {
+    "id": "",
+    "type": "data",
+    "text": "Farmer data used only with consent",
+    "priority": "must",
+    "source": "domain_pack",
+    "kind": "document",
+    "conditions": [
+     {
+      "metric": "consent",
+      "op": "equals",
+      "value": true
+     }
+    ],
+    "licence_type": "",
+    "weight": 6,
+    "proof_needed": [
+     "consent_form_sample"
+    ]
+   }
+  ],
+  "education": [
+   {
+    "id": "",
+    "type": "data",
+    "text": "Verifiable parental consent for children's data (DPDP Act)",
+    "priority": "must",
+    "source": "domain_pack",
+    "kind": "document",
+    "conditions": [
+     {
+      "metric": "parental_consent",
+      "op": "equals",
+      "value": true
+     }
+    ],
+    "licence_type": "",
+    "weight": 8,
+    "proof_needed": [
+     "consent_form_sample"
+    ]
+   },
+   {
+    "id": "",
+    "type": "accessibility",
+    "text": "Audio support for children with low vision",
+    "priority": "should",
+    "source": "domain_pack",
+    "kind": "document",
+    "conditions": [
+     {
+      "metric": "audio",
+      "op": "equals",
+      "value": true
+     }
+    ],
+    "licence_type": "",
+    "weight": 5,
+    "proof_needed": [
+     "screenshots"
+    ]
+   }
+  ],
+  "public_safety": [
+   {
+    "id": "",
+    "type": "security",
+    "text": "Security audit by a CERT-In empanelled auditor in the last 12 months (mock registry)",
+    "priority": "must",
+    "source": "domain_pack",
+    "kind": "audit",
+    "conditions": [
+     {
+      "metric": "audit_age_months",
+      "op": "max",
+      "value": 12.0
+     }
+    ],
+    "licence_type": "",
+    "weight": 10,
+    "proof_needed": [
+     "audit_report"
+    ]
+   },
+   {
+    "id": "",
+    "type": "safety",
+    "text": "A human reviews every alert before action",
+    "priority": "must",
+    "source": "domain_pack",
+    "kind": "document",
+    "conditions": [
+     {
+      "metric": "human_review",
+      "op": "equals",
+      "value": true
+     }
+    ],
+    "licence_type": "",
+    "weight": 6,
+    "proof_needed": [
+     "workflow_description"
+    ]
+   }
+  ],
+  "transport": [
+   {
+    "id": "",
+    "type": "standard",
+    "text": "AIS-140 certificate for the exact device model (mock registry)",
+    "priority": "must",
+    "source": "domain_pack",
+    "kind": "licence",
+    "conditions": [],
+    "licence_type": "AIS-140",
+    "weight": 15,
+    "proof_needed": [
+     "licence_copy"
+    ]
+   },
+   {
+    "id": "",
+    "type": "integration",
+    "text": "Open API to the state command centre",
+    "priority": "should",
+    "source": "domain_pack",
+    "kind": "document",
+    "conditions": [
+     {
+      "metric": "api",
+      "op": "equals",
+      "value": true
+     }
+    ],
+    "licence_type": "",
+    "weight": 6,
+    "proof_needed": [
+     "api_document"
+    ]
+   }
+  ],
+  "health_care": [
+   {
+    "id": "",
+    "type": "standard",
+    "text": "Medical device licence for the AI software (mock CDSCO registry)",
+    "priority": "must",
+    "source": "domain_pack",
+    "kind": "licence",
+    "conditions": [],
+    "licence_type": "CDSCO",
+    "weight": 15,
+    "proof_needed": [
+     "licence_copy"
+    ]
+   },
+   {
+    "id": "",
+    "type": "data",
+    "text": "Records compatible with ABDM health records",
+    "priority": "should",
+    "source": "domain_pack",
+    "kind": "document",
+    "conditions": [
+     {
+      "metric": "abdm",
+      "op": "equals",
+      "value": true
+     }
+    ],
+    "licence_type": "",
+    "weight": 8,
+    "proof_needed": [
+     "integration_proof"
+    ]
+   },
+   {
+    "id": "",
+    "type": "safety",
+    "text": "Doctor makes the final decision; AI only flags",
+    "priority": "must",
+    "source": "domain_pack",
+    "kind": "document",
+    "conditions": [
+     {
+      "metric": "human_final",
+      "op": "equals",
+      "value": true
+     }
+    ],
+    "licence_type": "",
+    "weight": 6,
+    "proof_needed": [
+     "workflow_description"
+    ]
+   }
+  ]
+ }
+}

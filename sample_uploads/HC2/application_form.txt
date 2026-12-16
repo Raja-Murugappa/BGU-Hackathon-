@@ -1,0 +1,20 @@
+SAMPLE - FICTIONAL application form
+
+Company name: LungCheck AI Pvt Ltd
+CIN: U72900TN2023PTC100822
+DPIIT number: DIPP151266
+GSTIN: 33AAGCN2345M1ZD
+Udyam number: UDYAM-TN-03-1000582
+Incorporated: 2023-08-20
+State: Tamil Nadu
+
+Our claims:
+- Sensitivity 91%, specificity 84%
+- Licensed
+- ABDM ready
+- Offline mode
+- Doctor confirms
+- We own patent IN-DEMO-540001
+
+Licence number: MD-DEMO-7002
+Patent number: IN-DEMO-540001

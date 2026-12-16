@@ -1,0 +1,18 @@
+SAMPLE - FICTIONAL application form
+
+Company name: SecureRide Devices Pvt Ltd
+CIN: U72900TN2022PTC102055
+DPIIT number: DIPP153165
+GSTIN: 33AARCX8024W1Z4
+Udyam number: UDYAM-TN-03-1001455
+Incorporated: 2022-08-08
+State: Tamil Nadu
+
+Our claims:
+- Location every 8 s, alert in 15 s
+- AIS-140 certified
+- Battery backup 10 hours
+- API
+
+Licence number: AIS-DEMO-6003
+Model: SR-200

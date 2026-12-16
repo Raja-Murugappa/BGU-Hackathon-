@@ -1,0 +1,111 @@
+{
+  "startup_id": "AG1",
+  "problem_id": "AG-2026-01",
+  "company_name": "Kovai Soil Sense Pvt Ltd",
+  "cin": "U72900TN2022PTC100137",
+  "dpiit_no": "DIPP150211",
+  "gstin": "33AAKCK1234F1ZX",
+  "udyam_no": "UDYAM-TN-03-1000097",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2022-06-15",
+  "answers": {
+    "R-01": {
+      "claim": "24% water saved in a 120-farm trial",
+      "claimed_values": {
+        "water_saving_pct": 24
+      },
+      "evidence_files": [
+        "field_trial_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Accuracy +/-2%",
+      "claimed_values": {
+        "accuracy_pct": 2
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "SMS fallback when no internet",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Tamil app and SMS",
+      "claimed_values": {
+        "languages_include": "Tamil"
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Battery lasts 16 months",
+      "claimed_values": {
+        "battery_months": 16
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "Patent filed and published",
+      "claimed_values": {
+        "patent_no": "202641000101"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    },
+    "R-08": {
+      "claim": "Consent form in Tamil",
+      "claimed_values": {
+        "consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Soil moisture sensor node",
+        "qty": 500,
+        "unit_price_inr": 1700
+      },
+      {
+        "item": "LoRa/GSM gateway",
+        "qty": 50,
+        "unit_price_inr": 14500
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 110000
+      },
+      {
+        "item": "SIM data plan x 50 gateways",
+        "amount_inr": 30000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 90000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

@@ -1,0 +1,18 @@
+SAMPLE - FICTIONAL application form
+
+Company name: BusTrack Kovai Pvt Ltd
+CIN: U72900TN2020PTC101781
+DPIIT number: DIPP152743
+GSTIN: 33AAPCV6802U1ZE
+Udyam number: UDYAM-TN-03-1001261
+Incorporated: 2020-12-12
+State: Tamil Nadu
+
+Our claims:
+- Location every 5 s, alert in 8 s
+- AIS-140 certified model BT-140X
+- Battery backup 12 hours
+- REST API for command centre
+
+Licence number: AIS-DEMO-6001
+Model: BT-140X

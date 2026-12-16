@@ -1,0 +1,17 @@
+SAMPLE - FICTIONAL application form
+
+Company name: ScanSaathi Health Pvt Ltd
+CIN: U72900TN2022PTC101096
+DPIIT number: DIPP151688
+GSTIN: 33AAJCQ1357P1ZZ
+Udyam number: UDYAM-TN-03-1000776
+Incorporated: 2022-11-11
+State: Tamil Nadu
+
+Our claims:
+- Sensitivity 90%, specificity 82%
+- Licensed
+- Offline
+- Doctor confirms
+
+Licence number: MD-DEMO-7004

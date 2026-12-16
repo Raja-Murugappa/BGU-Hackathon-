@@ -1,0 +1,18 @@
+SAMPLE - FICTIONAL application form
+
+Company name: AquaFarm Robotics Pvt Ltd
+CIN: U72900TN2024PTC100411
+DPIIT number: DIPP150633
+GSTIN: 33AADCF9012J1ZS
+Udyam number: UDYAM-TN-03-1000291
+Incorporated: 2024-01-10
+State: Tamil Nadu
+
+Our claims:
+- 30% water saving
+- Accuracy +/-1.5%
+- SMS fallback
+- Tamil
+- Battery 14 months
+- Consent form
+

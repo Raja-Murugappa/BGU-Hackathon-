@@ -1,0 +1,79 @@
+{
+  "startup_id": "PS1",
+  "problem_id": "PS-2026-01",
+  "company_name": "SafeStand Vision Pvt Ltd",
+  "cin": "U72900TN2021PTC101233",
+  "dpiit_no": "DIPP151899",
+  "gstin": "33AAKCR2468Q1ZP",
+  "udyam_no": "UDYAM-TN-03-1000873",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2021-07-07",
+  "answers": {
+    "R-01": {
+      "claim": "96.5% accuracy on Indian bus-stand footage",
+      "claimed_values": {
+        "accuracy_pct": 96.5
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Hosted in Chennai data centre",
+      "claimed_values": {
+        "data_region": "India"
+      },
+      "evidence_files": [
+        "hosting_proof.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Audit done 2026-06",
+      "claimed_values": {
+        "audit_no": "AUD-DEMO-9001"
+      },
+      "evidence_files": [
+        "audit_report.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Every alert reviewed by operator",
+      "claimed_values": {
+        "human_review": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "99.4% uptime",
+      "claimed_values": {
+        "uptime_pct": 99.4
+      },
+      "evidence_files": [
+        "client_letter.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 2,
+        "unit_price_inr": 440000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Video analytics licence x 120 cameras",
+        "amount_inr": 600000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

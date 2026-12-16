@@ -1,0 +1,80 @@
+{
+  "startup_id": "ED3",
+  "problem_id": "ED-2026-01",
+  "company_name": "PadippoTech Pvt Ltd",
+  "cin": "U72900TN2023PTC102603",
+  "dpiit_no": "DIPP154009",
+  "gstin": "33AAVCB2468A1ZR",
+  "udyam_no": "UDYAM-TN-03-1001843",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-06-06",
+  "answers": {
+    "R-01": {
+      "claim": "Reading scores up 16%",
+      "claimed_values": {
+        "improvement_pct": 16
+      },
+      "evidence_files": [
+        "pilot_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Offline on 2 GB phones",
+      "claimed_values": {
+        "offline": true,
+        "min_ram_gb": 2
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Parental consent",
+      "claimed_values": {
+        "parental_consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Audio mode",
+      "claimed_values": {
+        "audio": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "Lab tested",
+      "claimed_values": {
+        "lab_accredited": true
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Tablet for teachers",
+        "qty": 50,
+        "unit_price_inr": 8500
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 80000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 70000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

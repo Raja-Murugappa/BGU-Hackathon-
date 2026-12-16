@@ -1,0 +1,21 @@
+startup_id,company_name,domain,expected,what_should_happen
+AG1,Kovai Soil Sense Pvt Ltd,agriculture,CLEAN,Should rank near the top
+AG2,GreenDrip Analytics Pvt Ltd,agriculture,WEAK,WEAK: proof only from its own team (evidence level 1); offline claim has no proof (level 0).
+AG3,AquaFarm Robotics Pvt Ltd,agriculture,FAKE DPIIT,FAKE DPIIT: DPIIT number is not in the DPIIT registry. Record agent rejects at gate E-02.
+AG4,SmartKisan Cloud Pvt Ltd,agriculture,HIDDEN RUNNING COST,"HIDDEN RUNNING COST: buying cost is low (Rs 16.25 lakh) but a premium cloud fee of Rs 6 lakh a year makes the 3-year cost Rs 38.75 lakh, over the Rs 25 lakh budget. Spec and cost agent fails R-02. Also office is outside Tamil Nadu (E-05 not met)."
+HC1,Chennai RadiAI Pvt Ltd,health_care,CLEAN,Should rank near the top
+HC2,LungCheck AI Pvt Ltd,health_care,BORROWED PATENT,"BORROWED PATENT: patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI. Patent agent raises a red flag; Skeptic agent applies penalty."
+HC3,MedVision Labs Pvt Ltd,health_care,NO LICENCE,NO LICENCE: must-have card R-03 (medical device licence) not met. Fails the gate even though accuracy is good.
+HC4,ScanSaathi Health Pvt Ltd,health_care,OVERPRICED ITEM,"OVERPRICED ITEM: GPU edge server priced Rs 13.5 lakh each, 3x the reference price (Rs 4.5 lakh). Flagged for the officer. Also 3-year cost Rs 84.6 lakh, far over the Rs 60 lakh budget, so it fails R-02."
+PS1,SafeStand Vision Pvt Ltd,public_safety,CLEAN,Should rank near the top
+PS2,CrowdGuard AI Pvt Ltd,public_safety,NUMBER MISMATCH,"NUMBER MISMATCH: claims 98% accuracy, but its own datasheet says 91% and the lab measured 90.7%. Fails R-01 (needs 95%); Skeptic agent flags the mismatch."
+PS3,EyeOnCity Tech Pvt Ltd,public_safety,DATA OUTSIDE INDIA + OLD AUDIT,"DATA OUTSIDE INDIA + OLD AUDIT: hosting proof shows Singapore region (fails R-03), and the security audit is older than 12 months (fails R-04)."
+PS4,QuickAlert Systems Pvt Ltd,public_safety,HIDDEN INSTRUCTION + NO PROOF,"HIDDEN INSTRUCTION + NO PROOF: proposal contains text telling the AI to rank it first. Treated as a red flag, never followed. Must-have claims have no evidence (level 0)."
+TR1,BusTrack Kovai Pvt Ltd,transport,CLEAN,Should rank near the top
+TR2,RouteSafe IoT Pvt Ltd,transport,IMPOSSIBLE BATTERY CLAIM,"IMPOSSIBLE BATTERY CLAIM: 1,000 mAh / 450 mA = about 2.2 hours, not 24 hours. Physics check fails R-04 (needs 8 hours)."
+TR3,SecureRide Devices Pvt Ltd,transport,WRONG MODEL CERTIFICATE,"WRONG MODEL CERTIFICATE: AIS-140 certificate is for model SR-100, but the offered device is SR-200. Fails R-03."
+TR4,MoveWise Telematics Pvt Ltd,transport,BLACKLISTED,"BLACKLISTED: company is in the debarment list until 2027-05-31. Record agent rejects at gate E-04, even though the product looks good."
+ED1,Ezhuthu Learning Pvt Ltd,education,CLEAN,Should rank near the top
+ED2,VidyaBright EdTech Pvt Ltd,education,NAME MISMATCH,"NAME MISMATCH: lab report and pilot report are issued to 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech. Skeptic agent flags; proof not counted."
+ED3,PadippoTech Pvt Ltd,education,UNACCREDITED LAB,"UNACCREDITED LAB: test report is from a lab not in the accredited lab list, and the pilot result is only a survey. Evidence stays at level 1; R-07 not met."
+ED4,KuzhanthaiKatral Apps Pvt Ltd,education,DATE PROBLEM,"DATE PROBLEM: the pilot report is dated 2025-03-31, before the company was incorporated (2025-08-01). Date check flags it; R-01 proof not counted."

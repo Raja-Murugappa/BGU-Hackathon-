@@ -1,0 +1,16 @@
+SAMPLE - FICTIONAL application form
+
+Company name: KuzhanthaiKatral Apps Pvt Ltd
+CIN: U72900TN2025PTC102740
+DPIIT number: DIPP154220
+GSTIN: 33AAWCC3579B1ZH
+Udyam number: UDYAM-TN-03-1001940
+Incorporated: 2025-08-01
+State: Tamil Nadu
+
+Our claims:
+- Reading scores up 22%
+- Offline on 2 GB phones
+- Parental consent
+- TN syllabus
+

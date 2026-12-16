@@ -1,0 +1,18 @@
+SAMPLE - FICTIONAL application form
+
+Company name: SmartKisan Cloud Pvt Ltd
+CIN: U72900KA2021PTC100548
+DPIIT number: DIPP150844
+GSTIN: 29AAECS3456K1ZX
+Udyam number: UDYAM-KA-03-1000388
+Incorporated: 2021-09-09
+State: Karnataka
+
+Our claims:
+- 21% water saving
+- Accuracy +/-3%
+- SMS fallback
+- Tamil, Kannada, English
+- Battery 12 months
+- Consent form
+

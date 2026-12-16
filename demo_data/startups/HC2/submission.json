@@ -1,0 +1,88 @@
+{
+  "startup_id": "HC2",
+  "problem_id": "HC-2026-01",
+  "company_name": "LungCheck AI Pvt Ltd",
+  "cin": "U72900TN2023PTC100822",
+  "dpiit_no": "DIPP151266",
+  "gstin": "33AAGCN2345M1ZD",
+  "udyam_no": "UDYAM-TN-03-1000582",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-08-20",
+  "answers": {
+    "R-01": {
+      "claim": "Sensitivity 91%, specificity 84%",
+      "claimed_values": {
+        "sensitivity_pct": 91,
+        "specificity_pct": 84
+      },
+      "evidence_files": [
+        "clinical_validation_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Licensed",
+      "claimed_values": {
+        "licence_no": "MD-DEMO-7002"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "ABDM ready",
+      "claimed_values": {
+        "abdm": true
+      },
+      "evidence_files": [
+        "integration_proof.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Offline mode",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Doctor confirms",
+      "claimed_values": {
+        "human_final": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "We own patent IN-DEMO-540001",
+      "claimed_values": {
+        "patent_no": "IN-DEMO-540001"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 10,
+        "unit_price_inr": 440000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 160000
+      },
+      {
+        "item": "Software updates and support",
+        "amount_inr": 90000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

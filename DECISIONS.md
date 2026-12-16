@@ -1,0 +1,43 @@
+# Decisions
+
+Choices made where the spec was silent or two parts pulled apart.
+
+## Checking and scoring
+1. **All agents run even after a gate fails.** The deep design says a failed startup "stops here". The acceptance tests also need later findings (AG4 over budget, TR4 blacklisted but otherwise good), so every check runs, and a failed `must` card still rejects the startup and ranks it below all others.
+2. **A `must` card with only a claim (level 0) fails the gate.** "Claimed only" is not proof.
+3. **Fixed "today" date: 2026-12-16** (`AS_OF_DATE` in `.env`), so expiry and audit-age results do not change between runs.
+4. **Trust score** = claims met at level 2 or 3, divided by cards the startup was checked on (unanswered cards are not claims).
+5. **Scores are raw points**, not out of 100, because card weights differ per problem. The page shows the score and the maximum.
+6. **Answer-key count.** The file has 20 rows: 15 planted problems and 5 clean winners.
+7. **Claim vs document tolerance:** 1% where higher is better, 10% where lower is better (sensor error 1.5% claimed, 1.6% measured is accepted).
+
+## Workflow (rebuilt from the STEP 0-6 spec, see FIX_PLAN.md)
+8. **Officer side has six tabs:** problem, requirements and documents, applications, run checks, evidence, decision. **Startups use a separate portal** (`#/portal`).
+9. **New problem form:** title, department, domain (5 sample domains plus Other), problem text or an uploaded PDF/Word/TXT file, 3-year budget, scale, patent rule (Required / Preferred / Not needed), deadline. The AI (or the domain template without a key) drafts the cards; the budget and patent cards always come from the form, not from the AI.
+10. **The officer can edit, add and remove cards.** The legal eligibility gates cannot be removed. Card numbers are never reused and **never shown** on any page; requirements are named by their text.
+11. **Document slots are generated from the cards** using one config file, `backend/document_slots.json` (card type -> document, question, section, typed fields). A document that proves two cards is asked for once. Changing the cards makes the slots again, unpublishes the problem and clears old results.
+12. **Startups upload one file per slot** (PDF, JPG or PNG, up to 10 MB; the type is checked from the file's first bytes, not its name). Files are saved as `app_data/uploads/<problem>/<startup>/<slot>.<ext>`. A file can be replaced until the startup submits. Submit is blocked, with a list of what is missing, until every required document, typed value, company number and one cost line is there.
+13. **Each typed value must appear in its document.** If not: "X: 'value' was not found in <document>", which fails that requirement. A typed whole number matches a rounded one in the document (typed 8, document 7.9); 98 never matches 91.
+14. **Pictures (JPG/PNG) are not read.** They get "needs a person to read it" (amber), never a pass.
+15. **New status "Manual check" (amber).** A number that is not in our records gives "Not in our records: needs manual check". It does not fail the startup by itself, but such a startup ranks below clean ones. Found in the records but different = red flag.
+16. **The 5 sample problems keep "records complete" on**, so a fake number there still fails (AG3 fake DPIIT stays caught). New problems have it off. This is the one place where the spec's "never fail automatically" and the answer key pulled apart.
+17. **Storage is SQLite** (`app_data/startupbridge.db`), one JSON row per problem, card, slot, startup, document, result and record. **No login**: it is a local prototype.
+18. **Government records are copied once** from demo_data's CSV files into the database. The Records page edits the copy; demo_data is never changed.
+19. **Sample data is imported** by `backend/import_demo.py` (also run automatically at start, and again whenever its version number changes). The sample startups keep their original file-to-card links so all 20 answer-key rows still match. Their typed values are put on the document that states them.
+20. **Look:** one navy colour, white and grey; colour only for status (green verified/met, red problem, amber manual check or weak proof, grey not uploaded). One system font, tables instead of cards, no gradients, shadows, icons, emojis or animations except a small loading spinner. Checked by screenshots of every page at 1366 px.
+21. **Removed:** the old upload-and-guess startup page, the agent animation screen, `projects.py`, `agents/reader.py`, `make_sample_uploads.py` (a copy is in `backup_before_rebuild/`). The `sample_uploads/` folder is kept and can be used to try the portal.
+22. **LangGraph is not used.** `backend/orchestrator.py` calls the agents in order. Frontend: React 18, Vite, Tailwind 3, no router library.
+
+## AI service
+16. **Claude (`claude-opus-5-5`) or Groq (`openai/gpt-oss-120b`)**, chosen by the key in `LLM_API_KEY`. The AI turns the statement into cards, reads documents, judges patent fit and words the reasons. It never does maths or scoring.
+17. **Code checks what the AI says.** Quotes and numbers must exist in the uploaded files. Costs are read by code first. Licences, battery backup and the officer's "we need" sentence are always cards. A limit the officer never wrote becomes a suggestion, not a pass/fail gate. Claims the AI misses are filled in by the rules.
+18. **Document text is data, not instructions.** A file that tries to instruct the AI is flagged.
+19. **If an AI call fails**, the built-in rules are used and the page says so.
+20. **Groq has been run with a real key** on the Transport sample. Its cards vary between runs and some replies are rejected for wrong format. **The Claude path has been tested only with a stand-in.**
+
+## Known limits
+- Without a key, cards and documents are read with text patterns written for this demo. Thresholds that are not in the problem statement (for example accuracy or water saving) need a card added by the officer.
+- Pictures and scanned documents are not read; they are marked for a person to read.
+- Government records are mock tables (editable on the Records page).
+- The domain rules come from general knowledge and need a legal check before real use.
+- There is no login. It is a local prototype.

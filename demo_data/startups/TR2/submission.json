@@ -1,0 +1,72 @@
+{
+  "startup_id": "TR2",
+  "problem_id": "TR-2026-01",
+  "company_name": "RouteSafe IoT Pvt Ltd",
+  "cin": "U72900TN2023PTC101918",
+  "dpiit_no": "DIPP152954",
+  "gstin": "33AAQCW7913V1Z4",
+  "udyam_no": "UDYAM-TN-03-1001358",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-03-30",
+  "answers": {
+    "R-01": {
+      "claim": "Location every 10 s, alert in 20 s",
+      "claimed_values": {
+        "update_s": 10,
+        "alert_latency_s": 20
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "AIS-140 certified",
+      "claimed_values": {
+        "licence_no": "AIS-DEMO-6002",
+        "model": "RS-10"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Battery backup 24 hours",
+      "claimed_values": {
+        "battery_hours": 24
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "API",
+      "claimed_values": {
+        "api": true
+      },
+      "evidence_files": [
+        "api_document.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "AIS-140 GPS tracker with panic button",
+        "qty": 200,
+        "unit_price_inr": 5800
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "SIM data plan x 200 devices",
+        "amount_inr": 120000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

@@ -1,0 +1,15 @@
+SAMPLE - FICTIONAL application form
+
+Company name: QuickAlert Systems Pvt Ltd
+CIN: U72900TN2024PTC101644
+DPIIT number: DIPP152532
+GSTIN: 33AANCU5791T1Z5
+Udyam number: UDYAM-TN-03-1001164
+Incorporated: 2024-09-09
+State: Tamil Nadu
+
+Our claims:
+- Very high accuracy
+- Data safe
+- Human review
+

@@ -1,0 +1,212 @@
+{
+  "problem_id": "HC-2026-01",
+  "department": "Demo District Health Society (fictional)",
+  "posted_text": "Primary health centres take weeks to confirm TB from chest X-rays because radiologists are few. We want AI help to screen chest X-rays at 30 PHCs, with doctors making the final call. Budget Rs 60 lakh for 3 years.",
+  "budget_inr_3yr": 6000000,
+  "scale": "30 PHCs",
+  "cards": [
+    {
+      "id": "E-01",
+      "type": "eligibility",
+      "text": "Company is registered and active",
+      "pass_condition": "CIN found in company registry with status Active",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "cin"
+      ],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-02",
+      "type": "eligibility",
+      "text": "Valid DPIIT startup recognition",
+      "pass_condition": "DPIIT number found, name matches, not expired",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "dpiit_no"
+      ],
+      "check": [
+        "registry:dpiit"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-03",
+      "type": "eligibility",
+      "text": "GST registration active, legal name matches",
+      "pass_condition": "GSTIN valid format and checksum, found, Active, name matches",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "gstin"
+      ],
+      "check": [
+        "format:gstin",
+        "registry:gst"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-04",
+      "type": "eligibility",
+      "text": "Not blacklisted or debarred",
+      "pass_condition": "Not in blacklist during current date",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:blacklist"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-05",
+      "type": "eligibility",
+      "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+      "pass_condition": "Company state = Tamil Nadu",
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "R-01",
+      "type": "goal",
+      "text": "Clinical validation: sensitivity >= 90% and specificity >= 80% for TB",
+      "pass_condition": {
+        "sensitivity_pct": {
+          "min": 90
+        },
+        "specificity_pct": {
+          "min": 80
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "clinical_validation_report"
+      ],
+      "check": [
+        "number_present",
+        "third_party",
+        "dated"
+      ],
+      "weight": 25
+    },
+    {
+      "id": "R-02",
+      "type": "budget",
+      "text": "Total 3-year cost within Rs 60 lakh",
+      "pass_condition": {
+        "tco_3yr_inr": {
+          "max": 6000000
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "cost_sheet"
+      ],
+      "check": [
+        "cost_math",
+        "reference_prices"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-03",
+      "type": "standard",
+      "text": "Medical device licence for the AI software (mock CDSCO registry)",
+      "pass_condition": {
+        "licence_type": "CDSCO"
+      },
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "licence_copy"
+      ],
+      "check": [
+        "registry:licences"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-04",
+      "type": "data",
+      "text": "Records compatible with ABDM health records",
+      "pass_condition": {
+        "abdm": true
+      },
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [
+        "integration_proof"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 8
+    },
+    {
+      "id": "R-05",
+      "type": "deployment",
+      "text": "Runs on-site without internet",
+      "pass_condition": {
+        "offline": true
+      },
+      "priority": "should",
+      "source": "department",
+      "proof_needed": [
+        "demo_video_or_photos"
+      ],
+      "check": [
+        "feature_shown"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "R-06",
+      "type": "safety",
+      "text": "Doctor makes the final decision; AI only flags",
+      "pass_condition": {
+        "human_final": true
+      },
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "workflow_description"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "R-07",
+      "type": "patent",
+      "text": "Patent preferred, not required",
+      "pass_condition": {
+        "patent_rule": "preferred"
+      },
+      "priority": "nice",
+      "source": "department",
+      "proof_needed": [
+        "patent_status"
+      ],
+      "check": [
+        "patent_agent"
+      ],
+      "weight": 5
+    }
+  ],
+  "domain": "health_care",
+  "note": "Fictional sample problem for a hackathon demo."
+}

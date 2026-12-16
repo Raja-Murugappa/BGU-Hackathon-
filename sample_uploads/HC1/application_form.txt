@@ -1,0 +1,20 @@
+SAMPLE - FICTIONAL application form
+
+Company name: Chennai RadiAI Pvt Ltd
+CIN: U72900TN2021PTC100685
+DPIIT number: DIPP151055
+GSTIN: 33AAFCM7890L1ZX
+Udyam number: UDYAM-TN-03-1000485
+Incorporated: 2021-03-03
+State: Tamil Nadu
+
+Our claims:
+- Sensitivity 93%, specificity 86% on 4,000 X-rays
+- Licensed as medical device software
+- ABDM-compatible export
+- Runs on a local server, no internet needed
+- AI flags, doctor confirms
+- Granted patent
+
+Licence number: MD-DEMO-7001
+Patent number: IN-DEMO-540001

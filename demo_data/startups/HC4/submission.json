@@ -1,0 +1,66 @@
+{
+  "startup_id": "HC4",
+  "problem_id": "HC-2026-01",
+  "company_name": "ScanSaathi Health Pvt Ltd",
+  "cin": "U72900TN2022PTC101096",
+  "dpiit_no": "DIPP151688",
+  "gstin": "33AAJCQ1357P1ZZ",
+  "udyam_no": "UDYAM-TN-03-1000776",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2022-11-11",
+  "answers": {
+    "R-01": {
+      "claim": "Sensitivity 90%, specificity 82%",
+      "claimed_values": {
+        "sensitivity_pct": 90,
+        "specificity_pct": 82
+      },
+      "evidence_files": [
+        "clinical_validation_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Licensed",
+      "claimed_values": {
+        "licence_no": "MD-DEMO-7004"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Offline",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Doctor confirms",
+      "claimed_values": {
+        "human_final": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 6,
+        "unit_price_inr": 1350000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 120000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

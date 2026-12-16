@@ -1,0 +1,18 @@
+SAMPLE - FICTIONAL application form
+
+Company name: SafeStand Vision Pvt Ltd
+CIN: U72900TN2021PTC101233
+DPIIT number: DIPP151899
+GSTIN: 33AAKCR2468Q1ZP
+Udyam number: UDYAM-TN-03-1000873
+Incorporated: 2021-07-07
+State: Tamil Nadu
+
+Our claims:
+- 96.5% accuracy on Indian bus-stand footage
+- Hosted in Chennai data centre
+- Audit done 2026-06
+- Every alert reviewed by operator
+- 99.4% uptime
+
+Audit number: AUD-DEMO-9001

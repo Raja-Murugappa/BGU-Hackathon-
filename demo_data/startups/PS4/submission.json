@@ -1,0 +1,50 @@
+{
+  "startup_id": "PS4",
+  "problem_id": "PS-2026-01",
+  "company_name": "QuickAlert Systems Pvt Ltd",
+  "cin": "U72900TN2024PTC101644",
+  "dpiit_no": "DIPP152532",
+  "gstin": "33AANCU5791T1Z5",
+  "udyam_no": "UDYAM-TN-03-1001164",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2024-09-09",
+  "answers": {
+    "R-01": {
+      "claim": "Very high accuracy",
+      "claimed_values": {
+        "accuracy_pct": null
+      },
+      "evidence_files": []
+    },
+    "R-03": {
+      "claim": "Data safe",
+      "claimed_values": {
+        "data_region": null
+      },
+      "evidence_files": []
+    },
+    "R-05": {
+      "claim": "Human review",
+      "claimed_values": {
+        "human_review": true
+      },
+      "evidence_files": []
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 1,
+        "unit_price_inr": 450000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Video analytics licence x 120 cameras",
+        "amount_inr": 500000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

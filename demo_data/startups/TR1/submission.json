@@ -1,0 +1,76 @@
+{
+  "startup_id": "TR1",
+  "problem_id": "TR-2026-01",
+  "company_name": "BusTrack Kovai Pvt Ltd",
+  "cin": "U72900TN2020PTC101781",
+  "dpiit_no": "DIPP152743",
+  "gstin": "33AAPCV6802U1ZE",
+  "udyam_no": "UDYAM-TN-03-1001261",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2020-12-12",
+  "answers": {
+    "R-01": {
+      "claim": "Location every 5 s, alert in 8 s",
+      "claimed_values": {
+        "update_s": 5,
+        "alert_latency_s": 8
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "AIS-140 certified model BT-140X",
+      "claimed_values": {
+        "licence_no": "AIS-DEMO-6001",
+        "model": "BT-140X"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Battery backup 12 hours",
+      "claimed_values": {
+        "battery_hours": 12
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "REST API for command centre",
+      "claimed_values": {
+        "api": true
+      },
+      "evidence_files": [
+        "api_document.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "AIS-140 GPS tracker with panic button",
+        "qty": 200,
+        "unit_price_inr": 6200
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "SIM data plan x 200 devices",
+        "amount_inr": 120000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 60000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 60000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

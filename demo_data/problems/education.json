@@ -1,0 +1,214 @@
+{
+  "problem_id": "ED-2026-01",
+  "department": "Sample District Education Office (fictional)",
+  "posted_text": "Many class 1-5 students in our 200 government schools struggle to read Tamil. We want a reading app that works offline on cheap phones. Children's data must be protected. Budget Rs 15 lakh for 3 years.",
+  "budget_inr_3yr": 1500000,
+  "scale": "200 schools",
+  "cards": [
+    {
+      "id": "E-01",
+      "type": "eligibility",
+      "text": "Company is registered and active",
+      "pass_condition": "CIN found in company registry with status Active",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "cin"
+      ],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-02",
+      "type": "eligibility",
+      "text": "Valid DPIIT startup recognition",
+      "pass_condition": "DPIIT number found, name matches, not expired",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "dpiit_no"
+      ],
+      "check": [
+        "registry:dpiit"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-03",
+      "type": "eligibility",
+      "text": "GST registration active, legal name matches",
+      "pass_condition": "GSTIN valid format and checksum, found, Active, name matches",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "gstin"
+      ],
+      "check": [
+        "format:gstin",
+        "registry:gst"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-04",
+      "type": "eligibility",
+      "text": "Not blacklisted or debarred",
+      "pass_condition": "Not in blacklist during current date",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:blacklist"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-05",
+      "type": "eligibility",
+      "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+      "pass_condition": "Company state = Tamil Nadu",
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "R-01",
+      "type": "goal",
+      "text": "Reading score improves by at least 15% in a school pilot",
+      "pass_condition": {
+        "improvement_pct": {
+          "min": 15
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "pilot_report"
+      ],
+      "check": [
+        "number_present",
+        "third_party",
+        "dated"
+      ],
+      "weight": 25
+    },
+    {
+      "id": "R-02",
+      "type": "budget",
+      "text": "Total 3-year cost within Rs 15 lakh",
+      "pass_condition": {
+        "tco_3yr_inr": {
+          "max": 1500000
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "cost_sheet"
+      ],
+      "check": [
+        "cost_math",
+        "reference_prices"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-03",
+      "type": "deployment",
+      "text": "Works fully offline on phones with 2 GB RAM",
+      "pass_condition": {
+        "offline": true,
+        "min_ram_gb": {
+          "max": 2
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "datasheet",
+        "lab_test_report"
+      ],
+      "check": [
+        "spec_compare"
+      ],
+      "weight": 10
+    },
+    {
+      "id": "R-04",
+      "type": "data",
+      "text": "Verifiable parental consent for children's data (DPDP Act)",
+      "pass_condition": {
+        "parental_consent": true
+      },
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "consent_form_sample"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 8
+    },
+    {
+      "id": "R-05",
+      "type": "content",
+      "text": "Content follows the Tamil Nadu state syllabus",
+      "pass_condition": {
+        "syllabus": "TN"
+      },
+      "priority": "should",
+      "source": "department",
+      "proof_needed": [
+        "content_map"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "R-06",
+      "type": "accessibility",
+      "text": "Audio support for children with low vision",
+      "pass_condition": {
+        "audio": true
+      },
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [
+        "screenshots"
+      ],
+      "check": [
+        "feature_shown"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "R-07",
+      "type": "quality",
+      "text": "App tested by an accredited lab",
+      "pass_condition": {
+        "lab_accredited": true
+      },
+      "priority": "should",
+      "source": "department",
+      "proof_needed": [
+        "lab_test_report"
+      ],
+      "check": [
+        "lab_accreditation",
+        "dated"
+      ],
+      "weight": 6
+    }
+  ],
+  "domain": "education",
+  "note": "Fictional sample problem for a hackathon demo."
+}

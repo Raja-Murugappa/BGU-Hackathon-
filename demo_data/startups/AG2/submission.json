@@ -1,0 +1,94 @@
+{
+  "startup_id": "AG2",
+  "problem_id": "AG-2026-01",
+  "company_name": "GreenDrip Analytics Pvt Ltd",
+  "cin": "U72900TN2023PTC100274",
+  "dpiit_no": "DIPP150422",
+  "gstin": "33AABCG5678H1ZI",
+  "udyam_no": "UDYAM-TN-03-1000194",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-02-01",
+  "answers": {
+    "R-01": {
+      "claim": "About 20-25% water saving",
+      "claimed_values": {
+        "water_saving_pct": 22
+      },
+      "evidence_files": [
+        "field_trial_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Accuracy +/-3%",
+      "claimed_values": {
+        "accuracy_pct": 3
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Works offline",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": []
+    },
+    "R-05": {
+      "claim": "Tamil and English app",
+      "claimed_values": {
+        "languages_include": "Tamil"
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Battery 12 months",
+      "claimed_values": {
+        "battery_months": 12
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-08": {
+      "claim": "Consent taken in app",
+      "claimed_values": {
+        "consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Soil moisture sensor node",
+        "qty": 500,
+        "unit_price_inr": 2100
+      },
+      {
+        "item": "LoRa/GSM gateway",
+        "qty": 40,
+        "unit_price_inr": 15500
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 130000
+      },
+      {
+        "item": "SIM data plan x 40 gateways",
+        "amount_inr": 24000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

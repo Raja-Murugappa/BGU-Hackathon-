@@ -1,0 +1,18 @@
+SAMPLE - FICTIONAL application form
+
+Company name: RouteSafe IoT Pvt Ltd
+CIN: U72900TN2023PTC101918
+DPIIT number: DIPP152954
+GSTIN: 33AAQCW7913V1Z4
+Udyam number: UDYAM-TN-03-1001358
+Incorporated: 2023-03-30
+State: Tamil Nadu
+
+Our claims:
+- Location every 10 s, alert in 20 s
+- AIS-140 certified
+- Battery backup 24 hours
+- API
+
+Licence number: AIS-DEMO-6002
+Model: RS-10

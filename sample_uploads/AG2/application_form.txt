@@ -1,0 +1,18 @@
+SAMPLE - FICTIONAL application form
+
+Company name: GreenDrip Analytics Pvt Ltd
+CIN: U72900TN2023PTC100274
+DPIIT number: DIPP150422
+GSTIN: 33AABCG5678H1ZI
+Udyam number: UDYAM-TN-03-1000194
+Incorporated: 2023-02-01
+State: Tamil Nadu
+
+Our claims:
+- About 20-25% water saving
+- Accuracy +/-3%
+- Works offline
+- Tamil and English app
+- Battery 12 months
+- Consent taken in app
+

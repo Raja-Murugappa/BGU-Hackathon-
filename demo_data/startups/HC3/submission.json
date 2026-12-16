@@ -1,0 +1,64 @@
+{
+  "startup_id": "HC3",
+  "problem_id": "HC-2026-01",
+  "company_name": "MedVision Labs Pvt Ltd",
+  "cin": "U72900TN2024PTC100959",
+  "dpiit_no": "DIPP151477",
+  "gstin": "33AAHCP6789N1ZK",
+  "udyam_no": "UDYAM-TN-03-1000679",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2024-04-04",
+  "answers": {
+    "R-01": {
+      "claim": "Sensitivity 92%, specificity 81%",
+      "claimed_values": {
+        "sensitivity_pct": 92,
+        "specificity_pct": 81
+      },
+      "evidence_files": [
+        "clinical_validation_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Licence applied for",
+      "claimed_values": {
+        "licence_no": null
+      },
+      "evidence_files": []
+    },
+    "R-05": {
+      "claim": "Offline",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Doctor confirms",
+      "claimed_values": {
+        "human_final": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 10,
+        "unit_price_inr": 420000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 140000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

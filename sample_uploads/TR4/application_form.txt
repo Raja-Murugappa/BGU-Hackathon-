@@ -1,0 +1,18 @@
+SAMPLE - FICTIONAL application form
+
+Company name: MoveWise Telematics Pvt Ltd
+CIN: U72900TN2019PTC102192
+DPIIT number: DIPP153376
+GSTIN: 33AASCY9135X1ZU
+Udyam number: UDYAM-TN-03-1001552
+Incorporated: 2019-10-10
+State: Tamil Nadu
+
+Our claims:
+- Location every 5 s, alert in 10 s
+- AIS-140 certified
+- Battery backup 9 hours
+- API
+
+Licence number: AIS-DEMO-6004
+Model: MW-5

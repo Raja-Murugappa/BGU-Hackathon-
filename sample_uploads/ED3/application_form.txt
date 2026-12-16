@@ -1,0 +1,17 @@
+SAMPLE - FICTIONAL application form
+
+Company name: PadippoTech Pvt Ltd
+CIN: U72900TN2023PTC102603
+DPIIT number: DIPP154009
+GSTIN: 33AAVCB2468A1ZR
+Udyam number: UDYAM-TN-03-1001843
+Incorporated: 2023-06-06
+State: Tamil Nadu
+
+Our claims:
+- Reading scores up 16%
+- Offline on 2 GB phones
+- Parental consent
+- Audio mode
+- Lab tested
+

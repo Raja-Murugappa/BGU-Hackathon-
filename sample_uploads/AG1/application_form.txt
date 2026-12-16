@@ -1,0 +1,20 @@
+SAMPLE - FICTIONAL application form
+
+Company name: Kovai Soil Sense Pvt Ltd
+CIN: U72900TN2022PTC100137
+DPIIT number: DIPP150211
+GSTIN: 33AAKCK1234F1ZX
+Udyam number: UDYAM-TN-03-1000097
+Incorporated: 2022-06-15
+State: Tamil Nadu
+
+Our claims:
+- 24% water saved in a 120-farm trial
+- Accuracy +/-2%
+- SMS fallback when no internet
+- Tamil app and SMS
+- Battery lasts 16 months
+- Patent filed and published
+- Consent form in Tamil
+
+Patent number: 202641000101

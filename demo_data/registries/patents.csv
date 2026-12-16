@@ -1,0 +1,4 @@
+number,title,abstract,applicant,status,filing_date,in_force,renewal_paid
+202641000101,Low-power soil moisture node with SMS fallback,"A battery-powered soil moisture sensing node that sends readings over LoRa and switches to SMS when no network is available, for irrigation advice to farmers.",Kovai Soil Sense Pvt Ltd,Published,2025-11-02,Yes,Yes
+IN-DEMO-540001,Chest X-ray tuberculosis screening using attention maps,A method to detect signs of tuberculosis in chest X-ray images using a neural network that outputs a risk score and a heatmap for doctor review.,Chennai RadiAI Pvt Ltd,Granted,2022-01-12,Yes,Yes
+IN-DEMO-310777,Wireless soil moisture probe,A wireless probe that measures soil moisture and reports to a central receiver.,Old Agro Instruments Ltd (fictional),Granted,2016-05-05,No (expired: fees not paid),No

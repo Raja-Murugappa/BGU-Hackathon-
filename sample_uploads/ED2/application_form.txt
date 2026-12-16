@@ -1,0 +1,17 @@
+SAMPLE - FICTIONAL application form
+
+Company name: VidyaBright EdTech Pvt Ltd
+CIN: U72900TN2022PTC102466
+DPIIT number: DIPP153798
+GSTIN: 33AAUCA1357Z1ZK
+Udyam number: UDYAM-TN-03-1001746
+Incorporated: 2022-07-01
+State: Tamil Nadu
+
+Our claims:
+- Reading scores up 17%
+- Offline on 2 GB phones
+- Parental consent
+- TN syllabus
+- Lab tested
+

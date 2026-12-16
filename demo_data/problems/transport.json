@@ -1,0 +1,180 @@
+{
+  "problem_id": "TR-2026-01",
+  "department": "Demo Town Bus Transport Undertaking (fictional)",
+  "posted_text": "We need live GPS tracking and panic buttons in 200 town buses, sending alerts to our control room. Devices must meet the AIS-140 standard and keep working during power cuts. Budget Rs 20 lakh for 3 years.",
+  "budget_inr_3yr": 2000000,
+  "scale": "200 buses",
+  "cards": [
+    {
+      "id": "E-01",
+      "type": "eligibility",
+      "text": "Company is registered and active",
+      "pass_condition": "CIN found in company registry with status Active",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "cin"
+      ],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-02",
+      "type": "eligibility",
+      "text": "Valid DPIIT startup recognition",
+      "pass_condition": "DPIIT number found, name matches, not expired",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "dpiit_no"
+      ],
+      "check": [
+        "registry:dpiit"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-03",
+      "type": "eligibility",
+      "text": "GST registration active, legal name matches",
+      "pass_condition": "GSTIN valid format and checksum, found, Active, name matches",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "gstin"
+      ],
+      "check": [
+        "format:gstin",
+        "registry:gst"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-04",
+      "type": "eligibility",
+      "text": "Not blacklisted or debarred",
+      "pass_condition": "Not in blacklist during current date",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:blacklist"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-05",
+      "type": "eligibility",
+      "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+      "pass_condition": "Company state = Tamil Nadu",
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "R-01",
+      "type": "goal",
+      "text": "Location every 10 seconds; panic alert reaches control room in under 30 seconds",
+      "pass_condition": {
+        "update_s": {
+          "max": 10
+        },
+        "alert_latency_s": {
+          "max": 30
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "datasheet",
+        "lab_test_report"
+      ],
+      "check": [
+        "spec_compare",
+        "third_party"
+      ],
+      "weight": 20
+    },
+    {
+      "id": "R-02",
+      "type": "budget",
+      "text": "Total 3-year cost within Rs 20 lakh",
+      "pass_condition": {
+        "tco_3yr_inr": {
+          "max": 2000000
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "cost_sheet"
+      ],
+      "check": [
+        "cost_math",
+        "reference_prices"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-03",
+      "type": "standard",
+      "text": "AIS-140 certificate for the exact device model (mock registry)",
+      "pass_condition": {
+        "licence_type": "AIS-140"
+      },
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "licence_copy"
+      ],
+      "check": [
+        "registry:licences"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-04",
+      "type": "component",
+      "text": "Internal battery backup at least 8 hours",
+      "pass_condition": {
+        "battery_hours": {
+          "min": 8
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "datasheet"
+      ],
+      "check": [
+        "physics_battery"
+      ],
+      "weight": 10
+    },
+    {
+      "id": "R-05",
+      "type": "integration",
+      "text": "Open API to the state command centre",
+      "pass_condition": {
+        "api": true
+      },
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [
+        "api_document"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 6
+    }
+  ],
+  "domain": "transport",
+  "note": "Fictional sample problem for a hackathon demo."
+}

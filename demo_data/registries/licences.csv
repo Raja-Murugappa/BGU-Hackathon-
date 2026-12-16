@@ -1,0 +1,11 @@
+licence_no,type,holder,product_model,issued,valid_till
+MD-DEMO-7001,CDSCO,Chennai RadiAI Pvt Ltd,RadiAI-TB v3,,2029-10-31
+MD-DEMO-7002,CDSCO,LungCheck AI Pvt Ltd,LungCheck 2,,2029-03-31
+MD-DEMO-7004,CDSCO,ScanSaathi Health Pvt Ltd,ScanSaathi TB,,2028-12-31
+AUD-DEMO-9001,CERT-In audit,SafeStand Vision Pvt Ltd,SafeStand Platform 4,2026-06-30,2027-06-30
+AUD-DEMO-9002,CERT-In audit,CrowdGuard AI Pvt Ltd,CrowdGuard 1,2026-04-30,2027-04-30
+AUD-DEMO-9003,CERT-In audit,EyeOnCity Tech Pvt Ltd,EyeOnCity 2,2025-01-31,2026-01-31
+AIS-DEMO-6001,AIS-140,BusTrack Kovai Pvt Ltd,BT-140X,,2028-12-31
+AIS-DEMO-6002,AIS-140,RouteSafe IoT Pvt Ltd,RS-10,,2028-06-30
+AIS-DEMO-6003,AIS-140,SecureRide Devices Pvt Ltd,SR-100,,2028-01-31
+AIS-DEMO-6004,AIS-140,MoveWise Telematics Pvt Ltd,MW-5,,2028-09-30
