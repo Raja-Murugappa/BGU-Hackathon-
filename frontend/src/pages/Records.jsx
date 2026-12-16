@@ -25,7 +25,7 @@ export default function Records() {
       <div className="mb-4 flex flex-wrap gap-1 border-b border-slate-300" role="tablist">
         {tables.data.map((t) => (
           <button key={t.name} role="tab" aria-selected={tab === t.name} onClick={() => setTab(t.name)}
-            className={`-mb-px border-b-2 px-3 py-1.5 text-sm ${tab === t.name ? 'border-navy-700 font-semibold text-navy-900' : 'border-transparent text-slate-600 hover:text-slate-900'}`}>
+            className={`tab ${tab === t.name ? 'tab-on' : 'tab-off'}`}>
             {NAMES[t.name] || t.name} ({t.rows.length})
           </button>
         ))}

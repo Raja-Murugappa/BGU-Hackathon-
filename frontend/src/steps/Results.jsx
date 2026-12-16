@@ -39,7 +39,7 @@ export default function Results({ project, sid }) {
               <td>{r.rejected
                 ? <><Tag tone="red">Rejected</Tag> {r.gate_failures[0].requirement}{r.gate_failures.length > 1 ? ` (+${r.gate_failures.length - 1} more)` : ''}</>
                 : <Tag tone="green">Passes all must-haves</Tag>}</td>
-              <td className="text-right tabular-nums">{r.score} / {r.max_points}</td>
+              <td className="whitespace-nowrap text-right tabular-nums">{r.score} / {r.max_points}</td>
               <td>{r.red_flags.length ? r.red_flags[0].reason : 'None'}{r.red_flags.length > 1 ? ` (+${r.red_flags.length - 1})` : ''}</td>
               <td>{r.manual_checks.length || 'None'}</td>
             </tr>

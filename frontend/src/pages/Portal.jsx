@@ -57,7 +57,7 @@ function Apply({ problem }) {
           <thead><tr><th>Company</th><th>Status</th></tr></thead>
           <tbody>{apps.data.map((a) => (
             <tr key={a.id}><td><a className="link" href={`#/apply/${a.id}`}>{a.company_name}</a></td>
-              <td>{a.submitted ? <Tag tone="navy">Submitted</Tag> : <Tag>Draft</Tag>}</td></tr>))}</tbody>
+              <td>{a.submitted ? <Tag tone="deep">Submitted</Tag> : <Tag>Draft</Tag>}</td></tr>))}</tbody>
         </table>
       ) : <p className="small">None yet.</p>}
     </>

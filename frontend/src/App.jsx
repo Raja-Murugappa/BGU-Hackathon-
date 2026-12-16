@@ -34,22 +34,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <div className="bg-amber-100 py-0.5 text-center text-xs font-semibold text-amber-900">SAMPLE DATA - FICTIONAL. Companies, records and documents are made up for a demo.</div>
-      <header className="bg-navy-800 text-white">
+      <div className="bg-deep-900 py-0.5 text-center text-xs font-semibold tracking-wide text-sun-200">SAMPLE DATA - FICTIONAL. Companies, records and documents are made up for a demo.</div>
+      <header className="border-b-4 border-sun-400 bg-deep-800 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3">
-          <a href="#/" className="text-lg font-semibold">StartupBridge <span className="font-normal text-navy-100">· startup verification for departments</span></a>
+          <a href="#/" className="text-lg font-semibold">Startup<span className="text-sun-400">Bridge</span> <span className="font-normal text-deep-100">· startup verification for departments</span></a>
           <nav className="flex flex-wrap gap-1 text-sm">
             {NAV.map(([key, label]) => (
-              <a key={key} href={`#/${key}`} className={`rounded px-2 py-1 ${section === key ? 'bg-white text-navy-900' : 'text-navy-50 hover:bg-navy-700'}`}>{label}</a>
+              <a key={key} href={`#/${key}`} className={`rounded px-2 py-1 ${section === key ? 'bg-sun-400 font-semibold text-deep-900' : 'text-deep-50 hover:bg-deep-700'}`}>{label}</a>
             ))}
           </nav>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-6 py-6">{body}</main>
-      <footer className="mx-auto max-w-6xl px-6 pb-6 text-xs text-slate-500">
+      <footer className="mx-auto max-w-6xl px-6 pb-6 text-xs text-slate-600"><div className="border-t border-slate-200 pt-4">
         {status.data && (status.data.ai ? `Requirement cards are drafted by ${status.data.ai} (${status.data.model}). ` : 'No AI key: requirement cards are drafted by built-in rules. ')}
         Checks, maths and scores are plain code. The officer makes the final choice.
-      </footer>
+      </div></footer>
     </div>
   )
 }

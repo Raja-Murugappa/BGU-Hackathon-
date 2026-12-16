@@ -19,8 +19,8 @@ function Choose({ project, run: { suggestion, results, choice }, saved }) {
     <>
       <Heading title="Decision">The checks suggest. The officer decides, and the choice is recorded with a note.</Heading>
       {suggestion ? (
-        <div className="mb-6 border-l-4 border-navy-700 bg-navy-50 px-4 py-3">
-          <div className="text-sm font-semibold text-navy-900">Suggested: {suggestion.company_name}</div>
+        <div className="mb-6 border-l-4 border-sun-400 bg-sun-50 px-4 py-3">
+          <div className="text-sm font-semibold text-deep-900">Suggested: {suggestion.company_name}</div>
           <p className="mt-1 whitespace-pre-line text-sm">{suggestion.reason}</p>
         </div>
       ) : <Alert tone="amber">No startup passes every must-have requirement.</Alert>}

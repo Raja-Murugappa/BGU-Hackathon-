@@ -9,8 +9,8 @@ export const DOMAINS = { agriculture: 'Agriculture', education: 'Education', pub
 /* Colour is used only for meaning, and always with a word. */
 const TONES = {
   green: 'border-green-700 bg-green-50 text-green-900', red: 'border-red-700 bg-red-50 text-red-900',
-  amber: 'border-amber-600 bg-amber-50 text-amber-900', grey: 'border-slate-400 bg-slate-50 text-slate-700',
-  navy: 'border-navy-700 bg-navy-50 text-navy-900',
+  amber: 'border-orange-600 bg-orange-50 text-orange-900', grey: 'border-slate-400 bg-slate-50 text-slate-700',
+  deep: 'border-deep-600 bg-deep-50 text-deep-900',
 }
 export function Tag({ tone = 'grey', children }) {
   return <span className={`tag ${TONES[tone]}`}>{children}</span>

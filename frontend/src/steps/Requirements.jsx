@@ -85,7 +85,7 @@ export default function Requirements({ project, update }) {
           {project.slots.map((s) => (
             <tr key={s.key}>
               <td className="font-medium">{s.title}</td><td>{s.section}</td>
-              <td>{s.required ? <Tag tone="navy">Required</Tag> : 'Optional'}</td>
+              <td>{s.required ? <Tag tone="deep">Required</Tag> : 'Optional'}</td>
               <td>{s.fields.map((f) => f.label).join(', ') || '-'}</td>
               <td>{s.requirements.join('; ')}</td>
             </tr>

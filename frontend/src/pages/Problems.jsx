@@ -16,6 +16,7 @@ export default function Problems() {
         Submitted documents are checked against records and the cards, and the officer makes the final choice.
       </Heading>
       {(error || list.error) && <Alert>{error || list.error}</Alert>}
+      {list.data && <Counts list={list.data} />}
       {!list.data ? <p className="small"><span className="spinner" /> Loading...</p> : (
         <table className="table">
           <thead><tr><th>Problem</th><th>Domain</th><th>Status</th><th>Applications</th><th>Deadline</th><th /></tr></thead>
@@ -35,5 +36,23 @@ export default function Problems() {
         </table>
       )}
     </>
+  )
+}
+
+function Counts({ list }) {
+  const sum = (key) => list.reduce((n, p) => n + (p[key] || 0), 0)
+  const items = [
+    ['Problems', list.length], ['Open to startups', list.filter((p) => p.status === 'published').length],
+    ['Applications submitted', sum('submitted')], ['Applications in progress', sum('drafts')],
+  ]
+  return (
+    <dl className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {items.map(([label, value]) => (
+        <div key={label} className="border border-slate-200 border-t-4 border-t-sun-400 bg-white px-4 py-3">
+          <dt className="small">{label}</dt>
+          <dd className="text-2xl font-semibold text-deep-900">{value}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

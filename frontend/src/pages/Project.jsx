@@ -34,7 +34,7 @@ export default function Project({ pid, step, sid }) {
       <nav className="mb-6 flex flex-wrap border-b border-slate-300 text-sm">
         {STEPS.map(([key, label], i) => (
           <a key={key} href={`#/p/${pid}/${key}`}
-            className={`-mb-px border-b-2 px-3 py-2 ${current[0] === key ? 'border-navy-700 font-semibold text-navy-900' : 'border-transparent text-slate-600 hover:text-slate-900'}`}>
+            className={`tab ${current[0] === key ? 'tab-on' : 'tab-off'}`}>
             {i + 1}. {label}{key === 'submissions' ? ` (${submitted})` : ''}
           </a>
         ))}

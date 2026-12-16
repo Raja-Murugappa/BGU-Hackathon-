@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { api, docUrl } from '../api.js'
 import { Alert, Heading, Tag, rupees, useAction, useApi } from '../ui.jsx'
 
+const EDGE = { grey: 'border-l-slate-400', deep: 'border-l-deep-600', green: 'border-l-green-700', red: 'border-l-red-700', amber: 'border-l-orange-600' }
 const STATUS = {
-  'Not uploaded': 'grey', Uploaded: 'navy', Verified: 'green', 'Problem found': 'red', 'Needs manual check': 'amber',
+  'Not uploaded': 'grey', Uploaded: 'deep', Verified: 'green', 'Problem found': 'red', 'Needs manual check': 'amber',
 }
 
 export default function Application({ sid }) {
@@ -53,8 +54,8 @@ function Form({ start, replace }) {
 
       <div className="mb-6 max-w-xl">
         <div className="mb-1 text-sm font-medium">{app.required_done} of {app.required_total} required documents uploaded</div>
-        <div className="h-2 w-full bg-slate-200" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-2 bg-navy-700" style={{ width: `${pct}%` }} />
+        <div className="h-2.5 w-full bg-deep-100" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-2.5 bg-sun-400" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
@@ -152,17 +153,20 @@ function Cost({ app, form, change, locked }) {
   )
 }
 
+/* The plain-English name of a typed value, taken from whichever document asks for it. */
+const label = (app, key) => app.slots.flatMap((s) => s.fields).find((f) => f.key === key)?.label || key.replaceAll('_', ' ')
+
 function Slot({ app, slot, values, locked, busy, onFile, onValue }) {
   const tone = STATUS[slot.status] || 'grey'
   return (
-    <div className="mb-3 border border-slate-300 p-4">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
+    <div className={`mb-3 border border-l-4 border-slate-300 bg-white p-4 ${EDGE[tone]}`}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
           <div className="font-semibold">{slot.title} {slot.required ? <span className="small font-normal">(required)</span> : <span className="small font-normal">(optional)</span>}</div>
           <p className="text-sm">{slot.question}</p>
           <p className="small">{slot.why_needed}</p>
         </div>
-        <Tag tone={tone}>{slot.status}</Tag>
+        <span className="shrink-0 whitespace-nowrap"><Tag tone={tone}>{slot.status}</Tag></span>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
         {slot.file && <a className="link" href={docUrl(app.problem_id, app.id, slot.file)} target="_blank" rel="noreferrer">{slot.file}</a>}
@@ -186,7 +190,7 @@ function Slot({ app, slot, values, locked, busy, onFile, onValue }) {
         </div>
       )}
       {Object.entries(slot.values).filter(([k]) => !slot.fields.some((f) => f.key === k)).map(([k, v]) => (
-        <p key={k} className="small mt-2">Also typed for this document: {k.replaceAll('_', ' ')} = {v}</p>
+        <p key={k} className="small mt-2">Also typed for this document: {label(app, k)}: {v}</p>
       ))}
       {slot.notes.length > 0 && <ul className="mt-3 list-disc pl-5 text-sm text-red-800">{slot.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
     </div>
