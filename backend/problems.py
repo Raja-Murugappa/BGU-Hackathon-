@@ -76,6 +76,7 @@ def delete(pid: str):
     for table in ("startups", "cards", "slots"):
         db.replace(table, pid, [])
     db.delete("results", pid)
+    db.delete("recognitions", pid)
     db.delete("problems", pid)
     shutil.rmtree(config.APP_DATA / "uploads" / pid, ignore_errors=True)
 

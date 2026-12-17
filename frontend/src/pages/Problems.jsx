@@ -48,7 +48,8 @@ function Counts({ list }) {
   return (
     <dl className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
       {items.map(([label, value]) => (
-        <div key={label} className="border border-slate-200 border-t-4 border-t-sun-400 bg-white px-4 py-3">
+        <div key={label} className="card px-5 py-4">
+          <span className="mb-2 block h-1 w-8 rounded-full bg-sun-400" />
           <dt className="small">{label}</dt>
           <dd className="text-2xl font-semibold text-deep-900">{value}</dd>
         </div>

@@ -42,7 +42,7 @@ def generate(cards: list[dict], patent_rule: str = "preferred") -> list[dict]:
                 slot["checks"].append(CHECKS[card["kind"]])
             if position:
                 continue                           # typed values are asked for on the main document only
-            extra = BATTERY_FIELDS if card["kind"] == "battery" else []
+            extra = list(BATTERY_FIELDS) if card["kind"] == "battery" else []
             extra += [{"key": c["metric"], "label": CFG["metrics"].get(c["metric"], {}).get(
                 "label", c["metric"].replace("_", " ").capitalize())} for c in card["conditions"]
                 if card["kind"] in ("numbers", "battery") or c["metric"] == "data_region"]

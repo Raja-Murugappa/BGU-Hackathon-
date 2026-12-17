@@ -582,5 +582,23 @@
     ]
    }
   ]
+ },
+ "product_documents": {
+  "datasheet": {
+   "required": true,
+   "title": "Product datasheet",
+   "question": "Upload the datasheet or brochure of this product.",
+   "why": "Every product listing needs a datasheet that states what the product is and does."
+  },
+  "cost_sheet": {
+   "required": false,
+   "title": "Price list or sample quotation",
+   "question": "Upload your price list or a sample quotation.",
+   "why": "Buyers compare your price with the reference prices."
+  },
+  "client_letter": {
+   "required": false,
+   "why": "A letter from a past client shows the product works outside a lab."
+  }
  }
 }

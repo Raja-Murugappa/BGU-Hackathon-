@@ -71,7 +71,7 @@ export default function Requirements({ project, update }) {
 
       <h2 className="section-title mb-2">Requirements ({cards.length})</h2>
       <datalist id="metrics">{METRICS.map((m) => <option key={m} value={m} />)}</datalist>
-      <div className="border-t border-slate-300">
+      <div className="space-y-3">
         {cards.map((card) => <CardEditor key={card.key} card={card} edit={(c) => edit(card.key, c)} remove={() => remove(card.key)} />)}
       </div>
       <button className="btn-plain mt-3" onClick={add}>Add a requirement</button>
@@ -102,7 +102,7 @@ function CardEditor({ card, edit, remove }) {
   const fixedMetric = ['budget', 'audit'].includes(card.kind)
 
   return (
-    <div className="grid gap-3 border-b border-slate-300 py-4 md:grid-cols-[1fr_220px]">
+    <div className="card grid gap-3 p-4 md:grid-cols-[1fr_220px]">
       <div className="min-w-0 space-y-2">
         <input className="field font-medium" aria-label="Requirement" value={card.text} maxLength={300} placeholder="One plain sentence: what must the solution do?"
           onChange={(e) => edit({ text: e.target.value })} />

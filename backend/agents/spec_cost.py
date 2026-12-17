@@ -87,9 +87,13 @@ def budget_card(card, startup, problem) -> list[Finding]:
 
 
 # ---------------- battery ----------------
+# How a datasheet states the battery, e.g. "Battery: 5,000 mAh" and "Average current on battery: 300 mA".
+BATTERY_RE = {"capacity_mah": r"Battery[^\n:]*:\s*([\d,]+)\s*mAh", "current_ma": r"Average current[^:]*:\s*([\d.]+)\s*mA"}
+
+
 def battery_card(card, startup, answer) -> list[Finding]:
     """Physics check: hours = capacity (mAh) / average current (mA)."""
-    capacity_re, current_re = r"Battery[^\n:]*:\s*([\d,]+)\s*mAh", r"Average current[^:]*:\s*([\d.]+)\s*mA"
+    capacity_re, current_re = BATTERY_RE["capacity_mah"], BATTERY_RE["current_ma"]
     file, text = next(((f, t) for f, t in startup["documents"].items() if re.search(capacity_re, t)),
                       ("", ""))
     capacity, current = re.search(capacity_re, text), re.search(current_re, text)

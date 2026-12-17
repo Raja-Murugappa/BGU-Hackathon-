@@ -24,3 +24,5 @@ export async function api(path, body, method) {
 }
 
 export const docUrl = (pid, sid, file) => `${API}/api/problems/${pid}/documents/${sid}/${encodeURIComponent(file)}`
+/* A company's or product's own file in the catalogue (photos, documents). */
+export const fileUrl = (owner, file) => `${API}/api/catalogue/files/${owner}/${encodeURIComponent(file)}`

@@ -1,5 +1,8 @@
 """Loads demo_data (5 problems, 20 startups) into the database and the document slots. demo_data is only read.
+Each sample startup also gets a company profile and one catalogue product built from its own documents, and the
+5 clean startups are shown as chosen by their (fictional) departments on the Recognition page.
 Run again to reset the demo:  python import_demo.py"""
+import csv
 import json
 import cards as card_tools
 import config
@@ -7,17 +10,74 @@ import data_loader as data
 import db
 import portal
 import problems
+import products
+import recognition
+import sellers
 import slots
+import storage
 import verify
 
-VERSION = 2      # raise when the import changes, so old databases are imported again
+VERSION = 4      # raise when the import changes, so old databases are imported again
+SAMPLE_DATE = "2026-01-01T00:00:00"
+CHOSEN_DATE = "2026-12-01T10:00:00"
+# Product names written from each sample startup's proposal and datasheet (all fictional).
+PRODUCT_NAMES = {
+    "AG1": "Soil moisture node with Tamil SMS alerts", "AG2": "GSM soil sensor with Tamil and English app",
+    "AG3": "Precision soil moisture sensor", "AG4": "Soil sensor kit with cloud analytics",
+    "ED1": "Offline Tamil reading app with audio", "ED2": "Reading app for primary classes",
+    "ED3": "Reading practice app", "ED4": "Early reading app",
+    "HC1": "RadiAI-TB v3 chest X-ray TB screening", "HC2": "LungCheck 2 TB screening AI",
+    "HC3": "MedVision TB X-ray screening", "HC4": "ScanSaathi TB screening",
+    "PS1": "Bus stand video analytics with operator review", "PS2": "Crowd and object detection analytics",
+    "PS3": "Cloud video analytics for public places", "PS4": "Public safety alert system",
+    "TR1": "BT-140X GPS tracker with panic button", "TR2": "RS-10 bus GPS tracker",
+    "TR3": "SR-200 bus tracker", "TR4": "MW-5 vehicle tracker",
+}
 
 
 def current() -> bool:
     return (db.get("registry", "demo:version") or {}).get("version") == VERSION
 
 
+def typed_from_documents(values: dict, texts: dict, domain: str) -> dict:
+    """The details the sample startup typed, plus each detail the product checklist asks for that the same document
+    states, read the way the checks read it. Nothing is made up: what the documents do not state stays empty."""
+    out = {slot: dict(typed) for slot, typed in values.items() if slot != sellers.CERTIFICATE}
+    for slot in products.checklist(domain):
+        for field in slot["fields"]:
+            if field["key"] not in out.get(slot["key"], {}):
+                value = verify.stated(texts.get(slot["key"], ""), field["key"])[:80]
+                if value:
+                    out.setdefault(slot["key"], {})[field["key"]] = value
+    return out
+
+
+def catalogue_entry(sent: dict, folder, domain: str, values: dict, texts: dict) -> tuple[dict, dict]:
+    """The sample startup's company profile and its one product, both from its own submission and documents."""
+    sid = sent["startup_id"]
+    summary = "\n".join((folder / "proposal.txt").read_text(encoding="utf-8").splitlines()[1:]).strip()
+    seller = {"id": f"C{sid}", "company_name": sent["company_name"], "about": summary, "sample": True,
+              "details": {k: sent.get(k, "") for k, _ in portal.COMPANY_FIELDS}, "created_at": SAMPLE_DATE}
+    storage.remove(seller)
+    sellers.save(seller)
+    sheet = sent["cost_sheet"]
+    first = (sheet.get("one_time") or [{}])[0]
+    product = {"id": f"P{sid}", "seller_id": seller["id"], "name": PRODUCT_NAMES[sid], "category": domain,
+               "summary": summary, "unit": "per unit", "price_item": first.get("item", ""), "delivery_area": "",
+               "unit_price_inr": first.get("unit_price_inr", 0),
+               "running_cost_per_year_inr": sum(i["amount_inr"] for i in sheet.get("running_per_year", [])),
+               "warranty_months": 0, "lead_time_days": 0, "photos": [], "status": "listed", "sample": True,
+               "values": typed_from_documents(values, texts, domain), "created_at": SAMPLE_DATE}
+    storage.remove(product)
+    products.save(product)
+    for pdf in sorted((folder / "documents").glob("*.pdf")):
+        storage.store(product, pdf.stem, pdf.name, pdf.read_bytes())
+    return seller, product
+
+
 def run():
+    with open(config.DATA / "expected_results.csv", encoding="utf-8") as f:
+        chosen = {row["startup_id"] for row in csv.DictReader(f) if row["expected"] == "CLEAN"}
     for name in data.DOMAINS:
         source = data.load_problem(name)
         pid = f"demo-{name}"
@@ -27,7 +87,7 @@ def run():
         problem = {"id": pid, "title": f"{name.replace('_', ' ').capitalize()}: sample problem", "domain": name,
                    "department": source["department"], "text": source["posted_text"], "scale": source.get("scale", ""),
                    "budget_inr_3yr": source["budget_inr_3yr"], "patent_rule": "preferred", "deadline": "",
-                   "created_at": "2026-01-01T00:00:00", "next_id": 1, "records_complete": True, "questions": [],
+                   "created_at": SAMPLE_DATE, "next_id": 1, "records_complete": True, "questions": [],
                    "engine": "sample", "engine_note": "", "status": "draft", "choice": None}
         problems.set_cards(problem, cards)
         problems.publish(problem)
@@ -48,7 +108,9 @@ def run():
                     # On the document that states it; else on the card's main document.
                     home = next((k for k in keys if verify.found_in(texts.get(k, ""), str(value))), keys[0])
                     values.setdefault(home, {})[key] = str(value)
+            seller, product = catalogue_entry(sent, folder, name, values, texts)
             startup = {"id": sent["startup_id"], "problem_id": pid, "company_name": sent["company_name"],
+                       "seller_id": seller["id"], "product_id": product["id"],
                        "details": {k: sent.get(k, "") for k, _ in portal.COMPANY_FIELDS},
                        "proposal": (folder / "proposal.txt").read_text(encoding="utf-8"), "cost": sent["cost_sheet"],
                        "values": values, "submitted": True, "created_at": problem["created_at"],
@@ -58,7 +120,9 @@ def run():
                        "claimed": {c: a["claimed_values"] for c, a in sent["answers"].items()}}
             portal.save(startup)
             for pdf in sorted((folder / "documents").glob("*.pdf")):
-                portal.store(startup, pdf.stem, pdf.name, pdf.read_bytes())
+                storage.store(startup, pdf.stem, pdf.name, pdf.read_bytes())
+            if startup["id"] in chosen:
+                recognition.record(problem, startup, CHOSEN_DATE, sample=True)
     db.put("registry", "demo:version", {"version": VERSION}, "_meta")
 
 

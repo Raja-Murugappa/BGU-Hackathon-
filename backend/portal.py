@@ -1,11 +1,11 @@
 """The startup's side: fill the document slots of a published problem, then submit."""
 import re
-import shutil
 import time
 import data_loader as data
 import db
 import problems
 import slots as slot_rules
+import storage
 import verify
 
 SECTIONS = ["Company details", "Technical proof", "Cost", "Compliance and licences", "Past work"]
@@ -13,7 +13,6 @@ COMPANY_FIELDS = [("cin", "CIN"), ("dpiit_no", "DPIIT number"), ("gstin", "GSTIN
                   ("incorporated", "Date of incorporation (YYYY-MM-DD)"), ("registered_state", "Registered state")]
 REQUIRED_COMPANY = ("cin", "dpiit_no", "gstin")
 ID = re.compile(r"[A-Za-z0-9]+")
-MAGIC = {b"%PDF": "pdf", b"\x89PNG": "png", b"\xff\xd8\xff": "jpg"}
 
 
 def load(sid: str) -> dict:
@@ -27,14 +26,55 @@ def save(startup: dict):
     db.put("startups", startup["id"], startup, startup["problem_id"])
 
 
-def create(problem: dict, company_name: str) -> dict:
+def create(problem: dict, company_name: str = "", seller: dict | None = None, product: dict | None = None) -> dict:
+    """A new application. With a company and a catalogue product, it starts filled in from them."""
     if problem["status"] != "published":
         raise ValueError("This problem is not published yet")
     startup = {"id": f"S{time.time_ns() // 1_000_000}", "problem_id": problem["id"], "company_name": company_name.strip(),
                "details": {}, "proposal": "", "cost": {"one_time": [], "running_per_year": []}, "values": {},
                "submitted": False, "created_at": problems.now()}
+    if seller and product:
+        startup.update(seller_id=seller["id"], product_id=product["id"], company_name=seller["company_name"],
+                       details=dict(seller["details"]), proposal=product["summary"], cost=price_lines(product))
     save(startup)
+    if seller and product:
+        copy_documents(startup, seller, product)
     return startup
+
+
+def price_lines(product: dict) -> dict:
+    """The product's price as cost lines. The startup sets the quantity for this problem."""
+    item = (product.get("price_item") or product["name"])[:120]
+    once = [{"item": item, "qty": 1, "unit_price_inr": product["unit_price_inr"]}] if product["unit_price_inr"] else []
+    yearly = product["running_cost_per_year_inr"]
+    return {"one_time": once, "running_per_year": [{"item": f"Yearly running cost: {product['name']}"[:120], "amount_inr": yearly}] if yearly else []}
+
+
+def copy_documents(startup: dict, seller: dict, product: dict):
+    """Every document the problem asks for that the company or product already has is copied in, with its typed values."""
+    sources = {key: (seller, name) for key, (name, _) in storage.files(seller).items()}
+    sources |= {key: (product, name) for key, (name, _) in storage.files(product).items()}
+    for slot in db.rows("slots", startup["problem_id"]):
+        if slot["key"] in sources:
+            owner, name = sources[slot["key"]]
+            storage.store(startup, slot["key"], f"{slot['key']}{name[name.rfind('.'):]}", (storage.folder(owner) / name).read_bytes())
+        wanted = {f["key"] for f in slot["fields"]}
+        typed = {k: v for k, v in product["values"].get(slot["key"], {}).items() if k in wanted}
+        if typed:
+            startup["values"][slot["key"]] = typed
+    save(startup)
+
+
+def of_seller(seller_id: str) -> list[dict]:
+    """The company's applications, newest first."""
+    out = []
+    for startup in db.rows("startups"):
+        if startup.get("seller_id") == seller_id:
+            problem = db.get("problems", startup["problem_id"]) or {}
+            product = db.get("products", startup.get("product_id", "")) or {}
+            out.append({"id": startup["id"], "problem_id": startup["problem_id"], "problem_title": problem.get("title", ""),
+                        "product_name": product.get("name", ""), "submitted": startup["submitted"], "created_at": startup["created_at"]})
+    return sorted(out, key=lambda a: a["created_at"], reverse=True)
 
 
 def editable(startup: dict):
@@ -53,21 +93,8 @@ def add_file(startup: dict, key: str, content: bytes):
     """The file is stored under the slot's name, never under the name the startup gave it."""
     editable(startup)
     slot_of(startup, key)
-    kind = next((ext for magic, ext in MAGIC.items() if content.startswith(magic)), None)
-    if not kind:
-        raise ValueError("Upload a PDF, JPG or PNG file")
-    if len(content) > slot_rules.MAX_BYTES:
-        raise ValueError("The file is larger than 10 MB")
-    store(startup, key, f"{key}.{kind}", content)
-
-
-def store(startup: dict, key: str, filename: str, content: bytes):
-    folder = verify.upload_dir(startup["problem_id"], startup["id"])
-    folder.mkdir(parents=True, exist_ok=True)
-    for old in folder.glob(f"{key}.*"):
-        old.unlink()
-    (folder / filename).write_bytes(content)
-    db.put("documents", f"{startup['id']}:{key}", {"slot": key, "filename": filename}, startup["id"])
+    kind = storage.kind(content, slot_rules.MAX_BYTES)
+    storage.store(startup, key, f"{key}.{kind}", content)
 
 
 def missing(startup: dict, slots: list[dict], stored: dict) -> list[str]:
@@ -101,7 +128,7 @@ def status_of(slot: dict, stored: dict, problems_found: list[str], result: dict 
 def view(startup: dict) -> dict:
     problem = problems.load(startup["problem_id"])
     cards, slots = db.rows("cards", problem["id"]), db.rows("slots", problem["id"])
-    stored = verify.files(startup)
+    stored = storage.files(startup)
     wrong = verify.cross_check(startup, cards, slots, stored)
     run = db.get("results", problem["id"])
     result = next((r for r in run["results"] if r["startup_id"] == startup["id"]), None) if run else None
@@ -123,7 +150,7 @@ def view(startup: dict) -> dict:
 
 def officer_summary(startup: dict) -> dict:
     """One row of the officer's list of applications."""
-    slots, stored = db.rows("slots", startup["problem_id"]), verify.files(startup)
+    slots, stored = db.rows("slots", startup["problem_id"]), storage.files(startup)
     needed = [s for s in slots if s["required"]]
     return {"id": startup["id"], "company_name": startup["company_name"], "submitted": startup["submitted"],
             "sample": "links" in startup, "required_total": len(needed),
@@ -133,7 +160,7 @@ def officer_summary(startup: dict) -> dict:
 
 def submit(startup: dict):
     editable(startup)
-    left = missing(startup, db.rows("slots", startup["problem_id"]), verify.files(startup))
+    left = missing(startup, db.rows("slots", startup["problem_id"]), storage.files(startup))
     if left:
         raise ValueError("Still missing: " + "; ".join(left))
     startup["submitted"] = True
@@ -143,7 +170,6 @@ def submit(startup: dict):
 
 def delete(sid: str):
     startup = load(sid)
-    db.replace("documents", sid, [])
+    storage.remove(startup)
     db.delete("startups", sid)
     db.delete("results", startup["problem_id"])
-    shutil.rmtree(verify.upload_dir(startup["problem_id"], sid), ignore_errors=True)

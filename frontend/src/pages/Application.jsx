@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, docUrl } from '../api.js'
-import { Alert, Heading, Tag, rupees, useAction, useApi } from '../ui.jsx'
-
-const EDGE = { grey: 'border-l-slate-400', deep: 'border-l-deep-600', green: 'border-l-green-700', red: 'border-l-red-700', amber: 'border-l-orange-600' }
-const STATUS = {
-  'Not uploaded': 'grey', Uploaded: 'deep', Verified: 'green', 'Problem found': 'red', 'Needs manual check': 'amber',
-}
+import { Alert, DocumentSlot, Heading, rupees, useAction, useApi } from '../ui.jsx'
 
 export default function Application({ sid }) {
   const app = useApi(`/api/portal/applications/${sid}`)
@@ -47,14 +42,16 @@ function Form({ start, replace }) {
 
   return (
     <>
-      <a className="link text-sm" href={`#/portal/${app.problem_id}`}>Back to the problem</a>
+      {app.seller_id
+        ? <a className="link text-sm" href={`#/startup/${app.seller_id}`}>Back to the company dashboard</a>
+        : <a className="link text-sm" href={`#/portal/${app.problem_id}`}>Back to the problem</a>}
       <Heading title={app.company_name} action={!locked && <button className="btn-plain" onClick={save} disabled={!!busy || !dirty}>Save draft</button>}>
         Application for: {app.problem_title}. {locked ? 'Submitted. The files can no longer be changed.' : 'You can replace any file until you submit.'}
       </Heading>
 
       <div className="mb-6 max-w-xl">
         <div className="mb-1 text-sm font-medium">{app.required_done} of {app.required_total} required documents uploaded</div>
-        <div className="h-2.5 w-full bg-deep-100" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="h-2.5 w-full overflow-hidden rounded-full bg-deep-100" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
           <div className="h-2.5 bg-sun-400" style={{ width: `${pct}%` }} />
         </div>
       </div>
@@ -65,8 +62,9 @@ function Form({ start, replace }) {
           {name === 'Company details' && <Company app={app} form={form} change={change} locked={locked} />}
           {name === 'Cost' && <Cost app={app} form={form} change={change} locked={locked} />}
           {slots.map((slot) => (
-            <Slot key={slot.key} app={app} slot={slot} values={form.values[slot.key] || {}} locked={locked}
-              busy={busy === slot.key} onFile={(f) => upload(slot.key, f)} onValue={(k, v) => setValue(slot.key, k, v)} />
+            <DocumentSlot key={slot.key} slot={slot} href={docUrl(app.problem_id, app.id, slot.file)} values={form.values[slot.key]}
+              locked={locked} busy={busy === slot.key} labelOf={(k) => label(app, k)}
+              onFile={(f) => upload(slot.key, f)} onValue={(k, v) => setValue(slot.key, k, v)} />
           ))}
           {name === 'Past work' && (
             <div className="mt-3">
@@ -83,11 +81,11 @@ function Form({ start, replace }) {
         <div className="border-t border-slate-300 pt-4">
           {app.missing.length > 0 && (
             <div className="mb-3 max-w-3xl">
-              <div className="text-sm font-semibold">Still missing before you can submit ({app.missing.length}):</div>
+              <div className="text-sm font-semibold">Still missing before you can submit ({app.missing.length}){dirty ? ', as last saved' : ''}:</div>
               <ul className="list-disc pl-5 text-sm">{app.missing.map((m) => <li key={m}>{m}</li>)}</ul>
             </div>
           )}
-          <button className="btn" onClick={submit} disabled={!!busy || app.missing.length > 0}>Submit application</button>
+          <button className="btn" onClick={submit} disabled={!!busy || (app.missing.length > 0 && !dirty)}>Submit application</button>
           {dirty && <span className="small ml-3">Unsaved changes are saved when you submit or upload.</span>}
         </div>
       )}
@@ -155,44 +153,3 @@ function Cost({ app, form, change, locked }) {
 
 /* The plain-English name of a typed value, taken from whichever document asks for it. */
 const label = (app, key) => app.slots.flatMap((s) => s.fields).find((f) => f.key === key)?.label || key.replaceAll('_', ' ')
-
-function Slot({ app, slot, values, locked, busy, onFile, onValue }) {
-  const tone = STATUS[slot.status] || 'grey'
-  return (
-    <div className={`mb-3 border border-l-4 border-slate-300 bg-white p-4 ${EDGE[tone]}`}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="font-semibold">{slot.title} {slot.required ? <span className="small font-normal">(required)</span> : <span className="small font-normal">(optional)</span>}</div>
-          <p className="text-sm">{slot.question}</p>
-          <p className="small">{slot.why_needed}</p>
-        </div>
-        <span className="shrink-0 whitespace-nowrap"><Tag tone={tone}>{slot.status}</Tag></span>
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-        {slot.file && <a className="link" href={docUrl(app.problem_id, app.id, slot.file)} target="_blank" rel="noreferrer">{slot.file}</a>}
-        {!locked && (
-          <label className="btn-plain cursor-pointer">
-            {busy ? <><span className="spinner" /> Uploading</> : slot.file ? 'Replace file' : 'Upload file'}
-            <input type="file" className="sr-only" accept=".pdf,.jpg,.jpeg,.png"
-              onChange={(e) => { if (e.target.files[0]) onFile(e.target.files[0]); e.target.value = '' }} />
-          </label>
-        )}
-        <span className="small">PDF, JPG or PNG, up to 10 MB</span>
-      </div>
-      {slot.fields.length > 0 && (
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {slot.fields.map((f) => (
-            <div key={f.key}>
-              <label className="label" htmlFor={`${slot.key}-${f.key}`}>{f.label}</label>
-              <input id={`${slot.key}-${f.key}`} className="field" disabled={locked} value={values[f.key] || ''} onChange={(e) => onValue(f.key, e.target.value)} />
-            </div>
-          ))}
-        </div>
-      )}
-      {Object.entries(slot.values).filter(([k]) => !slot.fields.some((f) => f.key === k)).map(([k, v]) => (
-        <p key={k} className="small mt-2">Also typed for this document: {label(app, k)}: {v}</p>
-      ))}
-      {slot.notes.length > 0 && <ul className="mt-3 list-disc pl-5 text-sm text-red-800">{slot.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
-    </div>
-  )
-}

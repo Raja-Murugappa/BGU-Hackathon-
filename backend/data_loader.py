@@ -31,7 +31,7 @@ def pdf_text(path: str) -> str:
     return _pdf_text(path, info.st_mtime_ns, info.st_size)
 
 
-@lru_cache(maxsize=256)
+@lru_cache(maxsize=1024)       # every sample PDF (about 260: applications and catalogue) fits, with room for uploads
 def _pdf_text(path: str, _modified: int, _size: int) -> str:
     """Cached until the file changes: an upload folder can be reused by a different startup."""
     try:

@@ -1,4 +1,5 @@
 """StartupBridge API. Run from this folder: uvicorn main:app --reload --port 8000"""
+import re
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Literal
@@ -15,7 +16,11 @@ import import_demo
 import portal
 import problem_file
 import problems
+import products
+import recognition
 import records
+import sellers
+import storage
 import verify
 from agents import domain
 
@@ -159,6 +164,7 @@ def choose(pid: str, body: Choice):
     problem["choice"] = {"startup_id": body.startup_id, "company_name": match["company_name"], "note": body.note,
                          "failed_gates": match["rejected"], "chosen_at": problems.now()}
     problems.save(problem)
+    recognition.record(problem, portal.load(body.startup_id), problem["choice"]["chosen_at"])
     return problem["choice"]
 
 
@@ -167,13 +173,18 @@ def document(pid: str, sid: str, filename: str):
     startup = portal.load(sid)
     if startup["problem_id"] != pid:
         raise KeyError(sid)
-    base = verify.upload_dir(pid, sid).resolve()
-    path = (base / filename).resolve()
-    if path.parent != base or not path.is_file():
+    try:
+        path = storage.path(startup, filename)
+    except KeyError:
         if filename == "proposal.txt":
             return PlainTextResponse(startup["proposal"])
-        raise KeyError(filename)
-    media = {".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg"}.get(path.suffix, "application/octet-stream")
+        raise
+    return send(path)
+
+
+def send(path):
+    """A stored file, shown in the browser (PDF or picture)."""
+    media = storage.MEDIA.get(path.suffix, "application/octet-stream")
     return FileResponse(path, media_type=media, content_disposition_type="inline", filename=path.name)
 
 
@@ -191,12 +202,25 @@ def applications(pid: str):
 
 
 class Applicant(BaseModel):
-    company_name: str = Field(min_length=2, max_length=120)
+    """Either a registered company with one of its listed products, or just a company name."""
+    seller_id: str = ""
+    product_id: str = ""
+    company_name: str = Field(default="", max_length=120)
 
 
 @app.post("/api/portal/problems/{pid}/applications")
 def start_application(pid: str, body: Applicant):
-    return portal.view(portal.create(problems.load(pid), body.company_name))
+    problem = problems.load(pid)
+    if body.seller_id:
+        seller, product = sellers.load(body.seller_id), products.load(body.product_id)
+        if product["seller_id"] != seller["id"]:
+            raise ValueError("That product belongs to another company")
+        if product["status"] != "listed":
+            raise ValueError("Publish the product in the catalogue first")
+        return portal.view(portal.create(problem, seller=seller, product=product))
+    if len(body.company_name.strip()) < 2:
+        raise ValueError("Give the company name")
+    return portal.view(portal.create(problem, body.company_name))
 
 
 @app.get("/api/portal/applications/{sid}")
@@ -263,6 +287,146 @@ def submit(sid: str):
 def withdraw(sid: str):
     portal.delete(sid)
     return {"ok": True}
+
+
+# ---------------- companies, products and the catalogue ----------------
+class CompanyForm(BaseModel):
+    company_name: str = Field(min_length=2, max_length=120)
+    details: dict[str, str] = {}
+    about: str = Field(default="", max_length=2000)
+
+
+def company_page(seller: dict) -> dict:
+    return {**sellers.view(seller), "products": [products.card(p, seller) for p in products.of_seller(seller["id"])],
+            "applications": portal.of_seller(seller["id"]), "recognitions": recognition.of_seller(seller["id"])}
+
+
+@app.get("/api/sellers")
+def list_sellers():
+    rows = [sellers.card(s) | {"products": len(products.of_seller(s["id"]))} for s in db.rows("sellers")]
+    return sorted(rows, key=lambda s: (s["sample"], s["company_name"]))
+
+
+@app.post("/api/sellers")
+def register_seller(body: CompanyForm):
+    return company_page(sellers.create(body.model_dump()))
+
+
+@app.get("/api/sellers/{cid}")
+def get_seller(cid: str):
+    return company_page(sellers.load(cid))
+
+
+@app.put("/api/sellers/{cid}")
+def edit_seller(cid: str, body: CompanyForm):
+    return company_page(sellers.update(sellers.load(cid), body.model_dump()))
+
+
+@app.post("/api/sellers/{cid}/certificate")
+def upload_certificate(cid: str, file: UploadFile = File(...)):
+    seller = sellers.load(cid)
+    sellers.add_certificate(seller, file.file.read(portal.slot_rules.MAX_BYTES + 1))
+    return company_page(seller)
+
+
+class NewProduct(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
+    category: str
+
+
+class ProductForm(NewProduct):
+    summary: str = Field(default="", max_length=3000)
+    unit: str = Field(default="per unit", max_length=30)
+    price_item: str = Field(default="", max_length=120)
+    delivery_area: str = Field(default="", max_length=200)
+    unit_price_inr: int = Field(default=0, ge=0, le=10_000_000_000)
+    running_cost_per_year_inr: int = Field(default=0, ge=0, le=10_000_000_000)
+    warranty_months: int = Field(default=0, ge=0, le=600)
+    lead_time_days: int = Field(default=0, ge=0, le=3650)
+    values: dict[str, dict[str, str]] = {}
+
+
+@app.post("/api/sellers/{cid}/products")
+def add_product(cid: str, body: NewProduct):
+    return products.view(products.create(sellers.load(cid), body.model_dump()))
+
+
+@app.get("/api/products/{pid}")
+def get_product(pid: str):
+    return products.view(products.load(pid))
+
+
+@app.put("/api/products/{pid}")
+def edit_product(pid: str, body: ProductForm):
+    return products.view(products.update(products.load(pid), body.model_dump()))
+
+
+@app.delete("/api/products/{pid}")
+def delete_product(pid: str):
+    products.delete(products.load(pid))
+    return {"ok": True}
+
+
+@app.post("/api/products/{pid}/files/{slot}")
+def upload_product_file(pid: str, slot: str, file: UploadFile = File(...)):
+    product = products.load(pid)
+    products.add_file(product, slot, file.file.read(portal.slot_rules.MAX_BYTES + 1))
+    return products.view(product)
+
+
+@app.post("/api/products/{pid}/photos")
+def upload_photo(pid: str, file: UploadFile = File(...)):
+    product = products.load(pid)
+    products.add_photo(product, file.file.read(products.PHOTO_BYTES + 1))
+    return products.view(product)
+
+
+@app.delete("/api/products/{pid}/photos/{index}")
+def delete_photo(pid: str, index: int):
+    product = products.load(pid)
+    products.remove_photo(product, index)
+    return products.view(product)
+
+
+@app.post("/api/products/{pid}/publish")
+def publish_product(pid: str):
+    product = products.load(pid)
+    products.publish(product)
+    return products.view(product)
+
+
+@app.post("/api/products/{pid}/unpublish")
+def unpublish_product(pid: str):
+    product = products.load(pid)
+    products.unpublish(product)
+    return products.view(product)
+
+
+@app.get("/api/catalogue")
+def catalogue():
+    return products.listing()
+
+
+@app.get("/api/catalogue/files/{owner}/{filename}")
+def catalogue_file(owner: str, filename: str):
+    item = products.load(owner) if owner.startswith("P") else sellers.load(owner)
+    return send(storage.path(item, filename))
+
+
+@app.get("/api/recognitions")
+def recognitions():
+    """Which department chose which startup, with the result of the checks when there is one."""
+    out = []
+    for row in recognition.rows():
+        product = db.get("products", row["product_id"]) or {}
+        text = (db.get("problems", row["problem_id"]) or {}).get("text", "")
+        run = db.get("results", row["problem_id"])
+        result = next((r for r in run["results"] if r["startup_id"] == row["startup_id"]), None) if run else None
+        out.append({**row, "need": re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0][:240],
+                    "photo": (product.get("photos") or [""])[0], "category_label": domain.LABELS.get(row["domain"], ""),
+                    "passed": None if result is None else not result["rejected"],
+                    "verified_claims": result["verified_claims"] if result else None, "claims": result["claims"] if result else None})
+    return out
 
 
 # ---------------- admin: records ----------------

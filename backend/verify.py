@@ -1,10 +1,11 @@
 """Turns what is stored (cards, typed values, uploaded files) into what the agents check, then runs them."""
 import re
-import config
 import data_loader as data
 import db
 import slots as slot_rules
+import storage
 from agents import documents as docs
+from agents.spec_cost import BATTERY_RE
 from cards import to_agent_card
 from models import Finding
 from orchestrator import evaluate
@@ -14,19 +15,6 @@ LABELS = {"capacity_mah": "Battery capacity", "current_ma": "Average current", "
           "lab_name": "Issued by", "report_date": "Report date", "model": "Model", "data_region": "Data centre region"}
 UNITS = {"capacity_mah": " mAh", "current_ma": " mA"}
 NOT_CROSS_CHECKED = ("battery_hours", "battery_months")      # the claim is tested by the battery maths instead
-
-
-def upload_dir(problem_id: str, startup_id: str):
-    return config.APP_DATA / "uploads" / problem_id / startup_id
-
-
-def files(startup: dict) -> dict:
-    """{slot: (filename, text)}. Pictures and scans have empty text."""
-    out = {}
-    for doc in db.rows("documents", startup["id"]):
-        path = upload_dir(startup["problem_id"], startup["id"]) / doc["filename"]
-        out[doc["slot"]] = (doc["filename"], data.pdf_text(str(path)) if path.suffix == ".pdf" else "")
-    return out
 
 
 def number(value) -> float | None:
@@ -52,6 +40,17 @@ def found_in(text: str, value: str) -> str:
     return ""
 
 
+def stated(text: str, key: str) -> str:
+    """The value a document states for a typed field, read the way the checks read it, or ""."""
+    if key in BATTERY_RE:
+        match = re.search(BATTERY_RE[key], text)
+        return match.group(1).replace(",", "") if match else ""
+    if key in docs.PATTERNS:
+        value = docs.number(text, key)[0]
+        return f"{value:g}" if value is not None else ""
+    return data.field(text, LABELS[key]) if key in LABELS else ""
+
+
 def cross_check(startup: dict, cards: list[dict], slots: list[dict], stored: dict) -> list[dict]:
     """Every typed value that is NOT written in its own document."""
     out, by_id = [], {c["id"]: c for c in cards}
@@ -64,14 +63,15 @@ def cross_check(startup: dict, cards: list[dict], slots: list[dict], stored: dic
         for key, value in values.items():
             if not text or not str(value).strip() or key in NOT_CROSS_CHECKED or found_in(text, str(value)):
                 continue
-            card = next((i for i in slot["linked"] if key in [c["metric"] for c in by_id[i]["conditions"]]), slot["linked"][0])
+            card = next((i for i in slot["linked"] if key in [c["metric"] for c in by_id[i]["conditions"]]),
+                        slot["linked"][0] if slot["linked"] else "")
             out.append({"card_id": card, "slot": slot["key"], "file": name,
                         "reason": f"{labels.get(key, key)}: '{value}' was not found in {slot['title']}"})
     return out
 
 
 def agent_startup(problem: dict, startup: dict, cards: list[dict], slots: list[dict]) -> dict:
-    stored = files(startup)
+    stored = storage.files(startup)
     texts = {name: text for name, text in stored.values() if text}
     images = [name for name, text in stored.values() if not text]
 

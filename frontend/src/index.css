@@ -12,20 +12,62 @@ body { @apply bg-[#fcfbf7] text-[15px] leading-6 text-slate-900; font-family: In
   .section-title { @apply text-lg font-semibold text-deep-900; }
   .small { @apply text-sm text-slate-600; }
   .label { @apply mb-1 block text-sm font-medium text-slate-700; }
-  .box { @apply border border-slate-300 bg-white p-4; }
-  .btn { @apply inline-flex items-center gap-2 rounded border border-sun-500 bg-sun-400 px-3 py-1.5 text-sm font-semibold text-deep-900 hover:bg-sun-500 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-500; }
-  .btn-plain { @apply inline-flex items-center gap-2 rounded border border-deep-700 bg-white px-3 py-1.5 text-sm font-medium text-deep-800 hover:bg-deep-50 disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400; }
-  .field { @apply w-full rounded border border-slate-400 bg-white px-2 py-1.5 text-sm focus:border-deep-700 focus:outline-none focus:ring-2 focus:ring-sun-400; }
+
+  /* Soft and rounded: white boxes on the warm page, a hairline border and a very light shadow. */
+  .card { @apply rounded-xl border border-slate-200 bg-white; box-shadow: 0 1px 2px rgba(7, 42, 49, .05), 0 8px 20px -14px rgba(7, 42, 49, .25); }
+  .card-link { @apply block hover:border-sun-400; }
+  .box { @apply card p-4; }
+
+  .btn { @apply inline-flex items-center gap-2 rounded-lg border border-sun-500 bg-sun-400 px-4 py-2 text-sm font-semibold text-deep-900 hover:bg-sun-500 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-500; }
+  .btn-plain { @apply inline-flex items-center gap-2 rounded-lg border border-deep-700 bg-white px-4 py-2 text-sm font-medium text-deep-800 hover:bg-deep-50 disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400; }
+  .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-deep-700 focus:outline-none focus:ring-2 focus:ring-sun-400; }
   .link { @apply text-deep-700 underline decoration-sun-500 decoration-2 underline-offset-2 hover:text-deep-900 hover:decoration-deep-700; }
-  .table { @apply w-full border-collapse bg-white text-sm; }
-  .table th { @apply border-b-2 border-sun-400 bg-deep-50 px-3 py-2 text-left font-semibold text-deep-900; }
-  .table td { @apply border-b border-slate-200 px-3 py-2 align-top; }
-  .table tbody tr:hover td { @apply bg-sun-50; }
-  .tag { @apply inline-block rounded border px-1.5 py-0 text-xs font-medium; }
+  .tag { @apply inline-block rounded-full border px-2.5 py-0 text-xs font-medium; }
   .tab { @apply -mb-px border-b-4 px-3 py-2 text-sm; }
   .tab-on { @apply border-sun-400 font-semibold text-deep-900; }
   .tab-off { @apply border-transparent text-slate-600 hover:border-sun-200 hover:text-deep-900; }
+
+  /* Tables are rounded boxes themselves, so no page needs an extra wrapper. */
+  .table { @apply w-full border-separate border-spacing-0 rounded-xl border border-slate-200 bg-white text-sm; box-shadow: 0 1px 2px rgba(7, 42, 49, .05), 0 8px 20px -14px rgba(7, 42, 49, .25); }
+  .table thead th { @apply border-b-2 border-sun-400 bg-deep-50 px-3 py-2.5 text-left font-semibold text-deep-900; }
+  .table tbody th { @apply border-b border-slate-200 bg-deep-50 px-3 py-2 text-left font-semibold text-deep-900; }
+  .table td { @apply border-b border-slate-200 px-3 py-2.5 align-top; }
+  .table tbody tr:hover td { @apply bg-sun-50; }
+  .table tbody tr:last-child > * { border-bottom-width: 0; }
+  .table thead th:first-child, .table > tbody:first-child > tr:first-child > :first-child { border-top-left-radius: calc(.75rem - 1px); }
+  .table thead th:last-child, .table > tbody:first-child > tr:first-child > :last-child { border-top-right-radius: calc(.75rem - 1px); }
+  .table tbody tr:last-child > :first-child { border-bottom-left-radius: calc(.75rem - 1px); }
+  .table tbody tr:last-child > :last-child { border-bottom-right-radius: calc(.75rem - 1px); }
 }
 
 .spinner { width: .9em; height: .9em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px; animation: spin .8s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Hero on the home page: 3D, CSS only ---------- */
+/* An elegant serif for the hero's name and lines only; the rest of the site keeps the plain font. */
+.font-display { font-family: 'Playfair Display Variable', Georgia, 'Times New Roman', serif; letter-spacing: -0.01em; }
+.hero-name { perspective: 600px; }
+.hero-letter { display: inline-block; transform-origin: 50% 100%; animation: letter-in .7s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes letter-in { from { opacity: 0; transform: rotateX(-95deg) translateY(.35em); } to { opacity: 1; transform: none; } }
+
+.hero-quote { perspective: 700px; }
+.hero-quote-line { transform-origin: 50% 0; animation: quote-in .6s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes quote-in { from { opacity: 0; transform: rotateX(70deg) translateY(-.5em); } to { opacity: 1; transform: none; } }
+
+.hero-stage { perspective: 1100px; }
+.hero-stack { --rx: 0deg; --ry: 0deg; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s ease-out; }
+.hero-drift { transform-style: preserve-3d; animation: drift 10s ease-in-out infinite; }
+@keyframes drift {
+  0%, 100% { transform: rotateX(14deg) rotateY(-26deg) rotateZ(4deg); }
+  50% { transform: rotateX(8deg) rotateY(-12deg) rotateZ(2deg) translateY(-10px); }
+}
+.hero-sheet { box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .2); }
+.hero-stamp { transform: rotate(-14deg) translateZ(30px); animation: stamp-in .5s 1.2s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-14deg) scale(1.8); } to { opacity: 1; transform: rotate(-14deg) scale(1); } }
+
+/* People who turn off motion get the same page, still. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-letter, .hero-quote-line, .hero-drift, .hero-stamp { animation: none; }
+  .hero-drift { transform: rotateX(12deg) rotateY(-20deg) rotateZ(3deg); }
+  .hero-stack { transition: none; }
+}

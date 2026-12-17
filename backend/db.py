@@ -4,7 +4,8 @@ import sqlite3
 import threading
 import config
 
-TABLES = ("problems", "cards", "slots", "startups", "documents", "results", "registry")
+TABLES = ("problems", "cards", "slots", "startups", "documents", "results", "registry",
+          "sellers", "products", "recognitions")
 _local = threading.local()
 
 
