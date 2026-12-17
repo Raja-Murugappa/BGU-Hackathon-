@@ -107,8 +107,6 @@ export default function Product({ pid }) {
           </tbody>
         </table>
       </section>
-
-      <p className="small">Is this your product? <a className="link" href={`#/startup/${p.seller.id}/product/${p.id}`}>Edit it from your company dashboard</a>.</p>
     </>
   )
 }

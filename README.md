@@ -54,12 +54,12 @@ The choice appears on the Recognition page
 6. **Marks a final choice** and writes a private note.
 
 ### The startup
-1. **Registers the company** once: name, company (CIN), DPIIT and GST numbers, and the registration certificate.
-2. **Adds products**: documents, details, price and photos.
-3. **Publishes the product** to the catalogue. This works only when nothing is missing.
-4. **Applies** to a problem by choosing a product, adds anything extra that problem asks for, and submits.
+1. Opens the **Startup portal** and picks a published problem.
+2. Types the company name and **starts an application**.
+3. Fills in the company numbers (CIN, DPIIT, GST), uploads each document, types the values and costs.
+4. **Submits** the application.
 
-There is **no login**. You simply pick a company.
+There is **no login**.
 
 ## The pages
 
@@ -70,7 +70,7 @@ There is **no login**. You simply pick a company.
 | **Catalogue** | Products listed by startups, sorted by category, with search. |
 | **Product** | Price, specifications and where each value was found, documents, company badges. |
 | **Company** | A company's public page: badges, products, who chose it. |
-| **For startups** | Register or choose a company, manage products, apply to problems. |
+| **Startup portal** | Published problems. Pick one, start an application, upload documents. |
 | **Recognition** | Which department chose which startup. |
 | **Records** | The mock government tables. You can add, edit and delete rows. |
 | **Answer key** | Compares the checks with the problems planted in the sample data. |
@@ -173,8 +173,8 @@ The sample problems and startups load by themselves when the backend starts.
 | --- | --- | --- |
 | 1 | On the home page click **Post a new problem**, fill the form, **Draft requirement cards** | An officer describes a problem in plain words. |
 | 2 | Change a number, **Save**, then **Approve and publish** | Each requirement becomes a document to upload. |
-| 3 | **For startups** > **Register company** (CIN `U72900TN2020PTC101781`, DPIIT `DIPP152743`, GSTIN `33AAPCV6802U1ZE`), upload a certificate, **Add a product** (Transport), upload files from `demo_data\startups\TR1\documents`, type the values, **Publish to catalogue** | A startup registers once and lists a proven product. |
-| 4 | On the dashboard click **Apply**, **Start application**, add what is missing, **Submit application** | Documents and price are filled in for you. |
+| 3 | **Startup portal** > **Transport: sample problem** or your new problem, type a company name, **Start application** | A startup answers a published problem. |
+| 4 | Fill in the company numbers, upload files from `demo_data\startups\TR1\documents`, type the values and costs, **Submit application** | Submit stays blocked until everything required is there. |
 | 5 | Open the problem again, **Run checks** | Every value is checked. |
 | 6 | Open **Transport: sample problem**, tab 5, click a red result | Caught: a false battery claim and a certificate for another model. |
 | 7 | Pick a startup, write a note, **Mark as final choice** | The checks suggest, a person decides. |

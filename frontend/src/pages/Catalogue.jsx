@@ -15,7 +15,7 @@ export default function Catalogue({ category }) {
 
   return (
     <>
-      <Heading title="Product catalogue" action={<a className="btn" href="#/startup">List your product</a>}>
+      <Heading title="Product catalogue">
         {all.length} products from {companies} companies. Each one carries the documents that back its claims, and the
         checks shown come from those documents and the government records. Companies on the debarment list are not shown.
       </Heading>

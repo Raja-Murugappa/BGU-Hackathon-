@@ -64,7 +64,7 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a className="btn" href="#/new">Post a problem</a>
-            <a className="btn-plain" href="#/startup">List your product</a>
+            <a className="btn-plain" href="#/portal">Apply to a problem</a>
             <a className="px-2 text-sm text-sun-200 underline decoration-sun-400 underline-offset-4 hover:text-white" href="#/recognition">See who was chosen</a>
           </div>
         </div>

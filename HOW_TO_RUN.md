@@ -23,11 +23,10 @@ With a key, the AI turns the problem statement into requirement cards, judges wh
 Without a key the whole workflow still runs, using built-in rules.
 
 ## The pages
-- **Home**: the hero (the name, lines about how the site works, a 3D stack of checked documents) with buttons to post a problem, list a product or see who was chosen. Below it, **Problems (officer)**: the list of problems. **Post a new problem** opens the form.
+- **Home**: the hero (the name, lines about how the site works, a 3D stack of checked documents) with buttons to post a problem, apply to a problem or see who was chosen. Below it, **Problems (officer)**: the list of problems. **Post a new problem** opens the form.
 - Inside a problem: **1 Problem, 2 Requirements and documents** (edit cards, see the documents startups will be asked for, **Approve and publish**), **3 Applications, 4 Run checks, 5 Evidence, 6 Decision**.
 - **Catalogue**: listed products by category, with a search box. A product page shows the price, the specifications with where each value was found, the documents, the company's record badges and which department chose it. Each company has a public page.
-- **For startups**: register a company or choose one (no login). The dashboard has the company profile and certificate, the products, the problems to apply to, the applications and recognitions. **Add a product** lists the documents buyers in that category ask for; **Publish to catalogue** works when nothing is missing.
-- Applying: from the dashboard, **Apply** on a problem, choose the product, **Start application**. Documents, details and price are filled in; add what only this problem asks for, then **Submit application**. (Applying with only a company name is under "Apply without a catalogue product".)
+- **Startup portal**: the published problems. Pick one, type the company name, **Start application**, upload each document, type the values and costs, **Submit application**.
 - **Recognition**: which department chose which startup. An entry appears when an officer clicks **Mark as final choice**. The 5 entries marked "Sample" come with the demo data.
 - **Records**: the mock government tables. Add, edit or delete rows. **Reload sample problems** puts the 5 sample problems back.
 - **Answer key**: the checks on the 5 sample problems compared with the planted problems (20 of 20).
@@ -37,8 +36,8 @@ Without a key the whole workflow still runs, using built-in rules.
 | --- | --- | --- |
 | 1. Problem | **Post a new problem**, fill the form (or upload a problem document), **Draft requirement cards** | "An officer describes the problem in plain words." |
 | 2. Requirements | Change a number, then **Save**, look at the document list, **Approve and publish** | "Each requirement becomes a document the startup must upload." |
-| 3. Startup | **For startups**, **Register company**, type the numbers (for example CIN U72900TN2020PTC101781, DPIIT DIPP152743, GSTIN 33AAPCV6802U1ZE), upload a certificate, **Add a product** (Transport), upload files from `demo_data\startups\TR1\documents`, type the values, **Publish to catalogue** | "A startup registers once and lists a product with the documents that prove it." |
-| 3b. Apply | On the dashboard, **Apply** on the new problem, **Start application**, add the missing item, **Submit application** | "The product's documents are filled in. Submit stays blocked until every required document is there." |
+| 3. Startup | **Startup portal**, open the new problem, type a company name, **Start application**, type the numbers (for example CIN U72900TN2020PTC101781, DPIIT DIPP152743, GSTIN 33AAPCV6802U1ZE) | "A startup answers a published problem." |
+| 3b. Documents | Upload files from `demo_data\startups\TR1\documents`, type the values and costs, **Submit application** | "Submit stays blocked until every required document is there." |
 | 4. Checks | Back on the problem, **Run checks** | "Every value is looked for in the document and in the records." |
 | 5. Evidence | Open **Transport: sample problem**, tab 5. Click a red result | "1,000 mAh at 450 mA is 2.2 hours, not 24. The other certificate is for a different model." |
 | 6. Decision | Pick a startup, write a note, **Mark as final choice** | "The checks suggest. A person decides." |

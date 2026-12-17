@@ -261,6 +261,8 @@ The AI **never** reads pass or fail, does maths, or gives scores. If there is no
 **Records:** `records.py` copies the CSV files from `demo_data/registries/` into the database once. The Records page edits that copy; `demo_data` is never changed.
 
 ## 8. Companies, products and Recognition
+The website currently uses the simple **Startup portal** (company name, then documents). Registering companies and adding products still works in the backend, but the website menu no longer offers it.
+
 - **Companies** (`sellers.py`): registered once. Badges such as "DPIIT recognised" come from the Record agent. A number not in our records shows as "manual check".
 - **Products** (`products.py`): the documents a product needs are built from its category's sample requirements, plus a datasheet (required), price list and client letter. A product is **listed** only when nothing is missing. Products of a banned company are hidden.
 - **Applying with a product:** the certificate, matching documents, typed values and price are copied into the application. The same checks then run.

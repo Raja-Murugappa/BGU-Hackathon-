@@ -42,9 +42,7 @@ function Form({ start, replace }) {
 
   return (
     <>
-      {app.seller_id
-        ? <a className="link text-sm" href={`#/startup/${app.seller_id}`}>Back to the company dashboard</a>
-        : <a className="link text-sm" href={`#/portal/${app.problem_id}`}>Back to the problem</a>}
+      <a className="link text-sm" href={`#/portal/${app.problem_id}`}>Back to the problem</a>
       <Heading title={app.company_name} action={!locked && <button className="btn-plain" onClick={save} disabled={!!busy || !dirty}>Save draft</button>}>
         Application for: {app.problem_title}. {locked ? 'Submitted. The files can no longer be changed.' : 'You can replace any file until you submit.'}
       </Heading>

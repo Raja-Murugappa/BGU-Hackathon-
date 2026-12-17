@@ -17,10 +17,10 @@ import { useApi } from './ui.jsx'
 
 export const go = (path) => { window.location.hash = path }
 
-const NAV = [['', 'Problems (officer)'], ['catalogue', 'Catalogue'], ['startup', 'For startups'], ['recognition', 'Recognition'],
+const NAV = [['', 'Problems (officer)'], ['catalogue', 'Catalogue'], ['portal', 'Startup portal'], ['recognition', 'Recognition'],
   ['records', 'Records'], ['answers', 'Answer key']]
 /* Which menu item a page belongs to, when it is not its own. */
-const SECTION = { p: '', new: '', portal: 'startup', apply: 'startup', product: 'catalogue', company: 'catalogue' }
+const SECTION = { p: '', new: '', startup: 'portal', apply: 'portal', product: 'catalogue', company: 'catalogue' }
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -42,7 +42,7 @@ export default function App() {
   else if (page === 'startup' && a && b === 'product' && c) body = <ProductForm key={c} cid={a} pid={c} />
   else if (page === 'startup') body = <Startup key={a || ''} cid={a} />
   else if (page === 'recognition') body = <Recognition />
-  else if (page === 'portal') body = <Portal key={`${a}/${b}`} pid={a} cid={b} />
+  else if (page === 'portal') body = <Portal key={a || ''} pid={a} />
   else if (page === 'apply' && a) body = <Application key={a} sid={a} />
   else if (page === 'records') body = <Records />
   else if (page === 'answers') body = <AnswerKey />
