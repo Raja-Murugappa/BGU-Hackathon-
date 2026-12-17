@@ -49,7 +49,11 @@ def set_cards(problem: dict, cards: list[dict]):
 
 def create(form: dict) -> dict:
     """form: title, domain, department, text, budget_inr_3yr, scale, patent_rule, deadline."""
-    result = requirement.analyse(form["text"], form["domain"])
+    if config.USE_LANGGRAPH:
+        from graph import posting
+        result = posting.analyse(form["text"], form["domain"])
+    else:
+        result = requirement.analyse(form["text"], form["domain"])
     cards = [c for c in result["cards"] if c["kind"] not in ("budget", "patent")]
     budget, rule = form["budget_inr_3yr"], form["patent_rule"]
     cards.append(requirement.card(f"Total 3-year cost within Rs {budget / 100000:g} lakh", "budget", weight=15,

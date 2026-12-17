@@ -1,0 +1,2132 @@
+{
+ "as_of": "2026-12-16",
+ "cards": [
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-01",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [
+    "cin"
+   ],
+   "source": "domain_pack",
+   "text": "Company is registered and active",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-02",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [
+    "dpiit_no"
+   ],
+   "source": "domain_pack",
+   "text": "Valid DPIIT startup recognition",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-03",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [
+    "gstin"
+   ],
+   "source": "domain_pack",
+   "text": "GST registration active, legal name matches",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-04",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [],
+   "source": "domain_pack",
+   "text": "Not blacklisted or debarred",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-05",
+   "pass_condition": "Registry record",
+   "priority": "should",
+   "proof_needed": [],
+   "source": "domain_pack",
+   "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+   "type": "eligibility",
+   "weight": 2
+  },
+  {
+   "check": [
+    "spec_compare"
+   ],
+   "id": "R-01",
+   "pass_condition": {
+    "alert_latency_s": {
+     "max": 30.0
+    },
+    "update_s": {
+     "max": 10.0
+    }
+   },
+   "priority": "must",
+   "proof_needed": [
+    "datasheet",
+    "lab_test_report"
+   ],
+   "source": "department",
+   "text": "Location every 10 seconds; panic alert reaches control room in under 30 seconds",
+   "type": "goal",
+   "weight": 20
+  },
+  {
+   "check": [
+    "cost_math",
+    "reference_prices"
+   ],
+   "id": "R-02",
+   "pass_condition": {
+    "tco_3yr_inr": {
+     "max": 2000000.0
+    }
+   },
+   "priority": "must",
+   "proof_needed": [
+    "cost_sheet"
+   ],
+   "source": "department",
+   "text": "Total 3-year cost within Rs 20 lakh",
+   "type": "budget",
+   "weight": 15
+  },
+  {
+   "check": [
+    "registry:licences"
+   ],
+   "id": "R-03",
+   "pass_condition": {
+    "licence_type": "AIS-140"
+   },
+   "priority": "must",
+   "proof_needed": [
+    "licence_copy"
+   ],
+   "source": "domain_pack",
+   "text": "AIS-140 certificate for the exact device model (mock registry)",
+   "type": "standard",
+   "weight": 15
+  },
+  {
+   "check": [
+    "physics_battery"
+   ],
+   "id": "R-04",
+   "pass_condition": {
+    "battery_hours": {
+     "min": 8.0
+    }
+   },
+   "priority": "must",
+   "proof_needed": [
+    "datasheet"
+   ],
+   "source": "department",
+   "text": "Internal battery backup at least 8 hours",
+   "type": "component",
+   "weight": 10
+  },
+  {
+   "check": [
+    "document_present"
+   ],
+   "id": "R-05",
+   "pass_condition": {
+    "api": true
+   },
+   "priority": "should",
+   "proof_needed": [
+    "api_document"
+   ],
+   "source": "domain_pack",
+   "text": "Open API to the state command centre",
+   "type": "integration",
+   "weight": 6
+  }
+ ],
+ "log": [
+  {
+   "agent": "Intake agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR1"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "TR1"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "TR1"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR1"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR1"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 10,
+   "message": "Score 36.8",
+   "problems": 0,
+   "startup_id": "TR1"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "TR1"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "Alert delay (seconds): '20' was not found in Update speed test report",
+   "problems": 1,
+   "startup_id": "TR2"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "TR2"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 5,
+   "message": "Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible.",
+   "problems": 1,
+   "startup_id": "TR2"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR2"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR2"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 11,
+   "message": "Score 14.8, fails a must-have gate",
+   "problems": 2,
+   "startup_id": "TR2"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "TR2"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "Model offered: 'SR-200' was not found in AIS-140 certificate for the offered device model",
+   "problems": 1,
+   "startup_id": "TR3"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "TR3"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 5,
+   "message": "Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
+   "problems": 1,
+   "startup_id": "TR3"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR3"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR3"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 11,
+   "message": "Score 21.3, fails a must-have gate",
+   "problems": 1,
+   "startup_id": "TR3"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "TR3"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR4"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "Blacklisted until 2027-05-31: Non-delivery on a previous order",
+   "problems": 1,
+   "startup_id": "TR4"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "TR4"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR4"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "TR4"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 10,
+   "message": "Score 48.8, fails a must-have gate",
+   "problems": 1,
+   "startup_id": "TR4"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "TR4"
+  }
+ ],
+ "results": [
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "BusTrack Kovai Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "BusTrack Kovai Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2020PTC101781 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2020PTC101781 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "BusTrack Kovai Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "BusTrack Kovai Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP152743 valid till 2030-12-12",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP152743 valid till 2030-12-12",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "BusTrack Kovai Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "BusTrack Kovai Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AAPCV6802U1ZE passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AAPCV6802U1ZE passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Update rate: 5 s",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Update rate: 5 s",
+       "mismatch": false,
+       "reason": "Location every 5 s, alert in 8 s: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Location every 5 s, alert in 8 s: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 19.60 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 19.60 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 19.60 lakh (one-time Rs 12.40 lakh + 3 x Rs 2.40 lakh per year), within the Rs 20.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 19.60 lakh (one-time Rs 12.40 lakh + 3 x Rs 2.40 lakh per year), within the Rs 20.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "AIS-DEMO-6001: BusTrack Kovai Pvt Ltd, model BT-140X, valid till 2028-12-31",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "licence_copy.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "AIS-DEMO-6001: BusTrack Kovai Pvt Ltd, model BT-140X, valid till 2028-12-31",
+       "mismatch": false,
+       "reason": "AIS-140 AIS-DEMO-6001 matches holder and model, valid till 2028-12-31",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "AIS-140 AIS-DEMO-6001 matches holder and model, valid till 2028-12-31",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 5,000 mAh, average current 300 mA",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Battery 5,000 mAh, average current 300 mA",
+       "mismatch": false,
+       "reason": "5,000 mAh / 300 mA = 16.7 hours, supports the claim of 12 hours",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "5,000 mAh / 300 mA = 16.7 hours, supports the claim of 12 hours",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "api_document.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "API document",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "api_document.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "API document",
+       "mismatch": false,
+       "reason": "REST API for command centre: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "REST API for command centre: shown only in the startup's own file",
+     "status": "met"
+    }
+   },
+   "claims": 10,
+   "company_name": "BusTrack Kovai Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 2000000,
+    "one_time": [
+     {
+      "amount_inr": 1240000,
+      "item": "AIS-140 GPS tracker with panic button",
+      "qty": 200,
+      "unit_price_inr": 6200
+     }
+    ],
+    "one_time_total": 1240000,
+    "price_checks": [
+     {
+      "item": "AIS-140 GPS tracker with panic button",
+      "overpriced": false,
+      "ratio": 0.95,
+      "ref_price_inr": 6500,
+      "unit_price_inr": 6200
+     },
+     {
+      "item": "SIM data plan x 200 devices",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 600,
+      "unit_price_inr": 600
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.5,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 60000
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 0.6,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 60000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 120000,
+      "item": "SIM data plan x 200 devices"
+     },
+     {
+      "amount_inr": 60000,
+      "item": "Cloud hosting"
+     },
+     {
+      "amount_inr": 60000,
+      "item": "Annual maintenance"
+     }
+    ],
+    "running_total_per_year": 240000,
+    "tco_3yr": 1960000,
+    "within_budget": true
+   },
+   "documents": [
+    "api_document.pdf",
+    "client_letter.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "lab_test_report.pdf",
+    "licence_copy.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "BusTrack Kovai Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2020PTC101781 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "BusTrack Kovai Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP152743 valid till 2030-12-12",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "BusTrack Kovai Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AAPCV6802U1ZE passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Update rate: 5 s",
+     "mismatch": false,
+     "reason": "Location every 5 s, alert in 8 s: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 19.60 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 19.60 lakh (one-time Rs 12.40 lakh + 3 x Rs 2.40 lakh per year), within the Rs 20.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "AIS-DEMO-6001: BusTrack Kovai Pvt Ltd, model BT-140X, valid till 2028-12-31",
+     "mismatch": false,
+     "reason": "AIS-140 AIS-DEMO-6001 matches holder and model, valid till 2028-12-31",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 5,000 mAh, average current 300 mA",
+     "mismatch": false,
+     "reason": "5,000 mAh / 300 mA = 16.7 hours, supports the claim of 12 hours",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "api_document.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "API document",
+     "mismatch": false,
+     "reason": "REST API for command centre: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [],
+   "manual_checks": [],
+   "max_points": 68.0,
+   "points": 36.8,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from BusTrack Kovai Pvt Ltd\n\nCertified trackers, fast alerts, long battery backup, open API.\n",
+   "rank": 1,
+   "red_flags": [],
+   "rejected": false,
+   "report": "Meets all must-have cards; 7 of 10 claims verified, including: Total 3-year cost within Rs 20 lakh; AIS-140 certificate for the exact device model (mock registry).\nNo red flags found.",
+   "score": 36.8,
+   "startup_id": "TR1",
+   "trust_score": 0.7,
+   "verified_claims": 7
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "MoveWise Telematics Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "MoveWise Telematics Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2019PTC102192 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2019PTC102192 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "MoveWise Telematics Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "MoveWise Telematics Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP153376 valid till 2029-10-10",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP153376 valid till 2029-10-10",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "MoveWise Telematics Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "MoveWise Telematics Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AASCY9135X1ZU passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AASCY9135X1ZU passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 0,
+     "evidence_quote": "Sample State Transport Department (fictional), 2025-06-01 to 2027-05-31",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "blacklist",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 0,
+       "evidence_quote": "Sample State Transport Department (fictional), 2025-06-01 to 2027-05-31",
+       "mismatch": false,
+       "reason": "Blacklisted until 2027-05-31: Non-delivery on a previous order",
+       "red_flag": false,
+       "status": "not_met"
+      }
+     ],
+     "reason": "Blacklisted until 2027-05-31: Non-delivery on a previous order",
+     "status": "not_met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Product: MW-5",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "lab_test_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Product: MW-5",
+       "mismatch": false,
+       "reason": "Location every 5 s, alert in 10 s: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Location every 5 s, alert in 10 s: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 18.60 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 18.60 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 18.60 lakh (one-time Rs 12.00 lakh + 3 x Rs 2.20 lakh per year), within the Rs 20.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 18.60 lakh (one-time Rs 12.00 lakh + 3 x Rs 2.20 lakh per year), within the Rs 20.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "AIS-DEMO-6004: MoveWise Telematics Pvt Ltd, model MW-5, valid till 2028-09-30",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "licence_copy.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "AIS-DEMO-6004: MoveWise Telematics Pvt Ltd, model MW-5, valid till 2028-09-30",
+       "mismatch": false,
+       "reason": "AIS-140 AIS-DEMO-6004 matches holder and model, valid till 2028-09-30",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "AIS-140 AIS-DEMO-6004 matches holder and model, valid till 2028-09-30",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 3,600 mAh, average current 380 mA",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Battery 3,600 mAh, average current 380 mA",
+       "mismatch": false,
+       "reason": "3,600 mAh / 380 mA = 9.5 hours, supports the claim of 9 hours",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3,600 mAh / 380 mA = 9.5 hours, supports the claim of 9 hours",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "api_document.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "API document",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "api_document.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "API document",
+       "mismatch": false,
+       "reason": "API: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "API: shown only in the startup's own file",
+     "status": "met"
+    }
+   },
+   "claims": 10,
+   "company_name": "MoveWise Telematics Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 2000000,
+    "one_time": [
+     {
+      "amount_inr": 1200000,
+      "item": "AIS-140 GPS tracker with panic button",
+      "qty": 200,
+      "unit_price_inr": 6000
+     }
+    ],
+    "one_time_total": 1200000,
+    "price_checks": [
+     {
+      "item": "AIS-140 GPS tracker with panic button",
+      "overpriced": false,
+      "ratio": 0.92,
+      "ref_price_inr": 6500,
+      "unit_price_inr": 6000
+     },
+     {
+      "item": "SIM data plan x 200 devices",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 600,
+      "unit_price_inr": 600
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.83,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 100000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 120000,
+      "item": "SIM data plan x 200 devices"
+     },
+     {
+      "amount_inr": 100000,
+      "item": "Cloud hosting"
+     }
+    ],
+    "running_total_per_year": 220000,
+    "tco_3yr": 1860000,
+    "within_budget": true
+   },
+   "documents": [
+    "api_document.pdf",
+    "client_letter.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "lab_test_report.pdf",
+    "licence_copy.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "MoveWise Telematics Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2019PTC102192 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "MoveWise Telematics Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP153376 valid till 2029-10-10",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "MoveWise Telematics Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AASCY9135X1ZU passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "blacklist",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 0,
+     "evidence_quote": "Sample State Transport Department (fictional), 2025-06-01 to 2027-05-31",
+     "mismatch": false,
+     "reason": "Blacklisted until 2027-05-31: Non-delivery on a previous order",
+     "red_flag": false,
+     "status": "not_met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Product: MW-5",
+     "mismatch": false,
+     "reason": "Location every 5 s, alert in 10 s: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 18.60 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 18.60 lakh (one-time Rs 12.00 lakh + 3 x Rs 2.20 lakh per year), within the Rs 20.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "AIS-DEMO-6004: MoveWise Telematics Pvt Ltd, model MW-5, valid till 2028-09-30",
+     "mismatch": false,
+     "reason": "AIS-140 AIS-DEMO-6004 matches holder and model, valid till 2028-09-30",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 3,600 mAh, average current 380 mA",
+     "mismatch": false,
+     "reason": "3,600 mAh / 380 mA = 9.5 hours, supports the claim of 9 hours",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "api_document.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "API document",
+     "mismatch": false,
+     "reason": "API: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [
+    {
+     "card_id": "E-04",
+     "reason": "Blacklisted until 2027-05-31: Non-delivery on a previous order",
+     "requirement": "Not blacklisted or debarred"
+    }
+   ],
+   "manual_checks": [],
+   "max_points": 68.0,
+   "points": 48.8,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from MoveWise Telematics Pvt Ltd\n\nStrong product, many past deployments.\n",
+   "rank": 2,
+   "red_flags": [],
+   "rejected": true,
+   "report": "Rejected: fails \"Not blacklisted or debarred\". Blacklisted until 2027-05-31: Non-delivery on a previous order\nNo red flags found.",
+   "score": 48.8,
+   "startup_id": "TR4",
+   "trust_score": 0.7,
+   "verified_claims": 7
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SecureRide Devices Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "SecureRide Devices Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2022PTC102055 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2022PTC102055 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SecureRide Devices Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "SecureRide Devices Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP153165 valid till 2032-08-08",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP153165 valid till 2032-08-08",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SecureRide Devices Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "SecureRide Devices Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AARCX8024W1Z4 passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AARCX8024W1Z4 passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Update rate: 8 s",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Update rate: 8 s",
+       "mismatch": false,
+       "reason": "Location every 8 s, alert in 15 s: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Location every 8 s, alert in 15 s: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 19.40 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 19.40 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 19.40 lakh (one-time Rs 12.80 lakh + 3 x Rs 2.20 lakh per year), within the Rs 20.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 19.40 lakh (one-time Rs 12.80 lakh + 3 x Rs 2.20 lakh per year), within the Rs 20.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "licences.csv",
+     "evidence_level": 0,
+     "evidence_quote": "AIS-DEMO-6003: SecureRide Devices Pvt Ltd, model SR-100, valid till 2028-01-31",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-03",
+       "code": "value_not_found",
+       "evidence_file": "licence_copy.pdf",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Model offered: 'SR-200' was not found in AIS-140 certificate for the offered device model",
+       "red_flag": false,
+       "status": "not_met"
+      },
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "licence_model",
+       "evidence_file": "licences.csv",
+       "evidence_level": 0,
+       "evidence_quote": "AIS-DEMO-6003: SecureRide Devices Pvt Ltd, model SR-100, valid till 2028-01-31",
+       "mismatch": false,
+       "reason": "Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
+       "red_flag": true,
+       "status": "red_flag"
+      }
+     ],
+     "reason": "Model offered: 'SR-200' was not found in AIS-140 certificate for the offered device model | Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
+     "status": "red_flag"
+    },
+    "R-04": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 4,000 mAh, average current 350 mA",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Battery 4,000 mAh, average current 350 mA",
+       "mismatch": false,
+       "reason": "4,000 mAh / 350 mA = 11.4 hours, supports the claim of 10 hours",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "4,000 mAh / 350 mA = 11.4 hours, supports the claim of 10 hours",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "api_document.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "API document",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "api_document.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "API document",
+       "mismatch": false,
+       "reason": "API: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "API: shown only in the startup's own file",
+     "status": "met"
+    }
+   },
+   "claims": 10,
+   "company_name": "SecureRide Devices Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 2000000,
+    "one_time": [
+     {
+      "amount_inr": 1280000,
+      "item": "AIS-140 GPS tracker with panic button",
+      "qty": 200,
+      "unit_price_inr": 6400
+     }
+    ],
+    "one_time_total": 1280000,
+    "price_checks": [
+     {
+      "item": "AIS-140 GPS tracker with panic button",
+      "overpriced": false,
+      "ratio": 0.98,
+      "ref_price_inr": 6500,
+      "unit_price_inr": 6400
+     },
+     {
+      "item": "SIM data plan x 200 devices",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 600,
+      "unit_price_inr": 600
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.83,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 100000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 120000,
+      "item": "SIM data plan x 200 devices"
+     },
+     {
+      "amount_inr": 100000,
+      "item": "Cloud hosting"
+     }
+    ],
+    "running_total_per_year": 220000,
+    "tco_3yr": 1940000,
+    "within_budget": true
+   },
+   "documents": [
+    "api_document.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "lab_test_report.pdf",
+    "licence_copy.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-03",
+     "code": "value_not_found",
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Model offered: 'SR-200' was not found in AIS-140 certificate for the offered device model",
+     "red_flag": false,
+     "status": "not_met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SecureRide Devices Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2022PTC102055 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SecureRide Devices Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP153165 valid till 2032-08-08",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SecureRide Devices Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AARCX8024W1Z4 passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Update rate: 8 s",
+     "mismatch": false,
+     "reason": "Location every 8 s, alert in 15 s: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 19.40 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 19.40 lakh (one-time Rs 12.80 lakh + 3 x Rs 2.20 lakh per year), within the Rs 20.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "licence_model",
+     "evidence_file": "licences.csv",
+     "evidence_level": 0,
+     "evidence_quote": "AIS-DEMO-6003: SecureRide Devices Pvt Ltd, model SR-100, valid till 2028-01-31",
+     "mismatch": false,
+     "reason": "Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
+     "red_flag": true,
+     "status": "red_flag"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 4,000 mAh, average current 350 mA",
+     "mismatch": false,
+     "reason": "4,000 mAh / 350 mA = 11.4 hours, supports the claim of 10 hours",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "api_document.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "API document",
+     "mismatch": false,
+     "reason": "API: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [
+    {
+     "card_id": "R-03",
+     "reason": "Model offered: 'SR-200' was not found in AIS-140 certificate for the offered device model | Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
+     "requirement": "AIS-140 certificate for the exact device model (mock registry)"
+    }
+   ],
+   "manual_checks": [],
+   "max_points": 68.0,
+   "points": 26.3,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from SecureRide Devices Pvt Ltd\n\nCertified, reliable bus trackers.\n",
+   "rank": 3,
+   "red_flags": [
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "licence_model",
+     "evidence_file": "licences.csv",
+     "evidence_level": 0,
+     "evidence_quote": "AIS-DEMO-6003: SecureRide Devices Pvt Ltd, model SR-100, valid till 2028-01-31",
+     "mismatch": false,
+     "reason": "Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "rejected": true,
+   "report": "Rejected: fails \"AIS-140 certificate for the exact device model (mock registry)\". Model offered: 'SR-200' was not found in AIS-140 certificate for the offered device model\nWatch out: Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
+   "score": 21.3,
+   "startup_id": "TR3",
+   "trust_score": 0.6,
+   "verified_claims": 6
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "RouteSafe IoT Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "RouteSafe IoT Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2023PTC101918 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2023PTC101918 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "RouteSafe IoT Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "RouteSafe IoT Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP152954 valid till 2033-03-30",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP152954 valid till 2033-03-30",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "RouteSafe IoT Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "RouteSafe IoT Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AAQCW7913V1Z4 passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AAQCW7913V1Z4 passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-01",
+       "code": "value_not_found",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Alert delay (seconds): '20' was not found in Update speed test report",
+       "red_flag": false,
+       "status": "not_met"
+      },
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "lab_test_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Product: RS-10",
+       "mismatch": false,
+       "reason": "Location every 10 s, alert in 20 s: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Alert delay (seconds): '20' was not found in Update speed test report | Location every 10 s, alert in 20 s: confirmed by an independent source",
+     "status": "not_met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 18.20 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 18.20 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 18.20 lakh (one-time Rs 11.60 lakh + 3 x Rs 2.20 lakh per year), within the Rs 20.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 18.20 lakh (one-time Rs 11.60 lakh + 3 x Rs 2.20 lakh per year), within the Rs 20.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "AIS-DEMO-6002: RouteSafe IoT Pvt Ltd, model RS-10, valid till 2028-06-30",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "licence_copy.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "AIS-DEMO-6002: RouteSafe IoT Pvt Ltd, model RS-10, valid till 2028-06-30",
+       "mismatch": false,
+       "reason": "AIS-140 AIS-DEMO-6002 matches holder and model, valid till 2028-06-30",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "AIS-140 AIS-DEMO-6002 matches holder and model, valid till 2028-06-30",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Battery 1,000 mAh, average current 450 mA",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "battery_physics",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 0,
+       "evidence_quote": "Battery 1,000 mAh, average current 450 mA",
+       "mismatch": true,
+       "reason": "Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible.",
+       "red_flag": true,
+       "status": "red_flag"
+      }
+     ],
+     "reason": "Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible.",
+     "status": "red_flag"
+    },
+    "R-05": {
+     "evidence_file": "api_document.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "API document",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "api_document.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "API document",
+       "mismatch": false,
+       "reason": "API: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "API: shown only in the startup's own file",
+     "status": "met"
+    }
+   },
+   "claims": 10,
+   "company_name": "RouteSafe IoT Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 2000000,
+    "one_time": [
+     {
+      "amount_inr": 1160000,
+      "item": "AIS-140 GPS tracker with panic button",
+      "qty": 200,
+      "unit_price_inr": 5800
+     }
+    ],
+    "one_time_total": 1160000,
+    "price_checks": [
+     {
+      "item": "AIS-140 GPS tracker with panic button",
+      "overpriced": false,
+      "ratio": 0.89,
+      "ref_price_inr": 6500,
+      "unit_price_inr": 5800
+     },
+     {
+      "item": "SIM data plan x 200 devices",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 600,
+      "unit_price_inr": 600
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.83,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 100000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 120000,
+      "item": "SIM data plan x 200 devices"
+     },
+     {
+      "amount_inr": 100000,
+      "item": "Cloud hosting"
+     }
+    ],
+    "running_total_per_year": 220000,
+    "tco_3yr": 1820000,
+    "within_budget": true
+   },
+   "documents": [
+    "api_document.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "lab_test_report.pdf",
+    "licence_copy.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-01",
+     "code": "value_not_found",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Alert delay (seconds): '20' was not found in Update speed test report",
+     "red_flag": false,
+     "status": "not_met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "RouteSafe IoT Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2023PTC101918 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "RouteSafe IoT Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP152954 valid till 2033-03-30",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "RouteSafe IoT Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AAQCW7913V1Z4 passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Product: RS-10",
+     "mismatch": false,
+     "reason": "Location every 10 s, alert in 20 s: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 18.20 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 18.20 lakh (one-time Rs 11.60 lakh + 3 x Rs 2.20 lakh per year), within the Rs 20.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "AIS-DEMO-6002: RouteSafe IoT Pvt Ltd, model RS-10, valid till 2028-06-30",
+     "mismatch": false,
+     "reason": "AIS-140 AIS-DEMO-6002 matches holder and model, valid till 2028-06-30",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "battery_physics",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Battery 1,000 mAh, average current 450 mA",
+     "mismatch": true,
+     "reason": "Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible.",
+     "red_flag": true,
+     "status": "red_flag"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "api_document.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "API document",
+     "mismatch": false,
+     "reason": "API: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [
+    {
+     "card_id": "R-01",
+     "reason": "Alert delay (seconds): '20' was not found in Update speed test report | Location every 10 s, alert in 20 s: confirmed by an independent source",
+     "requirement": "Location every 10 seconds; panic alert reaches control room in under 30 seconds"
+    },
+    {
+     "card_id": "R-04",
+     "reason": "Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible.",
+     "requirement": "Internal battery backup at least 8 hours"
+    }
+   ],
+   "manual_checks": [],
+   "max_points": 68.0,
+   "points": 24.8,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from RouteSafe IoT Pvt Ltd\n\nLongest battery backup in the market: 24 hours.\n",
+   "rank": 4,
+   "red_flags": [
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "battery_physics",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Battery 1,000 mAh, average current 450 mA",
+     "mismatch": true,
+     "reason": "Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible.",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "rejected": true,
+   "report": "Rejected: fails \"Location every 10 seconds; panic alert reaches control room in under 30 seconds\" and 1 more. Alert delay (seconds): '20' was not found in Update speed test report\nWatch out: Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible.",
+   "score": 14.8,
+   "startup_id": "TR2",
+   "trust_score": 0.7,
+   "verified_claims": 7
+  }
+ ],
+ "suggestion": {
+  "company_name": "BusTrack Kovai Pvt Ltd",
+  "reason": "Meets all must-have cards; 7 of 10 claims verified, including: Total 3-year cost within Rs 20 lakh; AIS-140 certificate for the exact device model (mock registry).\nNo red flags found.",
+  "score": 36.8,
+  "startup_id": "TR1",
+  "watch_out": [
+   "SecureRide Devices Pvt Ltd: Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
+   "RouteSafe IoT Pvt Ltd: Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible."
+  ]
+ },
+ "titles": {
+  "E-01": "Company is registered and active",
+  "E-02": "Valid DPIIT startup recognition",
+  "E-03": "GST registration active, legal name matches",
+  "E-04": "Not blacklisted or debarred",
+  "E-05": "Registered office in Tamil Nadu (for state startup relaxations)",
+  "R-01": "Location every 10 seconds; panic alert reaches control room in under 30 seconds",
+  "R-02": "Total 3-year cost within Rs 20 lakh",
+  "R-03": "AIS-140 certificate for the exact device model (mock registry)",
+  "R-04": "Internal battery backup at least 8 hours",
+  "R-05": "Open API to the state command centre"
+ }
+}

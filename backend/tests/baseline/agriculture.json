@@ -1,0 +1,2635 @@
+{
+ "as_of": "2026-12-16",
+ "cards": [
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-01",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [
+    "cin"
+   ],
+   "source": "domain_pack",
+   "text": "Company is registered and active",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-02",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [
+    "dpiit_no"
+   ],
+   "source": "domain_pack",
+   "text": "Valid DPIIT startup recognition",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-03",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [
+    "gstin"
+   ],
+   "source": "domain_pack",
+   "text": "GST registration active, legal name matches",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-04",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [],
+   "source": "domain_pack",
+   "text": "Not blacklisted or debarred",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-05",
+   "pass_condition": "Registry record",
+   "priority": "should",
+   "proof_needed": [],
+   "source": "domain_pack",
+   "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+   "type": "eligibility",
+   "weight": 2
+  },
+  {
+   "check": [
+    "spec_compare"
+   ],
+   "id": "R-01",
+   "pass_condition": {
+    "water_saving_pct": {
+     "min": 20.0
+    }
+   },
+   "priority": "must",
+   "proof_needed": [
+    "field_trial_report"
+   ],
+   "source": "department",
+   "text": "Cut irrigation water use by at least 20%",
+   "type": "goal",
+   "weight": 25
+  },
+  {
+   "check": [
+    "cost_math",
+    "reference_prices"
+   ],
+   "id": "R-02",
+   "pass_condition": {
+    "tco_3yr_inr": {
+     "max": 2500000.0
+    }
+   },
+   "priority": "must",
+   "proof_needed": [
+    "cost_sheet"
+   ],
+   "source": "department",
+   "text": "Total 3-year cost within Rs 25 lakh for 500 farms",
+   "type": "budget",
+   "weight": 15
+  },
+  {
+   "check": [
+    "spec_compare"
+   ],
+   "id": "R-03",
+   "pass_condition": {
+    "accuracy_pct": {
+     "max": 3.0
+    }
+   },
+   "priority": "must",
+   "proof_needed": [
+    "datasheet",
+    "lab_test_report"
+   ],
+   "source": "department",
+   "text": "Soil moisture sensor accuracy within +/-3%",
+   "type": "component",
+   "weight": 15
+  },
+  {
+   "check": [
+    "document_present"
+   ],
+   "id": "R-04",
+   "pass_condition": {
+    "offline": true
+   },
+   "priority": "should",
+   "proof_needed": [
+    "demo_video_or_photos"
+   ],
+   "source": "domain_pack",
+   "text": "Works with weak or no internet (SMS fallback)",
+   "type": "deployment",
+   "weight": 8
+  },
+  {
+   "check": [
+    "document_present"
+   ],
+   "id": "R-05",
+   "pass_condition": {
+    "languages_include": "Tamil"
+   },
+   "priority": "should",
+   "proof_needed": [
+    "screenshots"
+   ],
+   "source": "domain_pack",
+   "text": "App and SMS in Tamil",
+   "type": "deployment",
+   "weight": 6
+  },
+  {
+   "check": [
+    "physics_battery"
+   ],
+   "id": "R-06",
+   "pass_condition": {
+    "battery_months": {
+     "min": 12.0
+    }
+   },
+   "priority": "should",
+   "proof_needed": [
+    "datasheet"
+   ],
+   "source": "domain_pack",
+   "text": "Sensor battery lasts at least 12 months",
+   "type": "component",
+   "weight": 8
+  },
+  {
+   "check": [
+    "patent_agent"
+   ],
+   "id": "R-07",
+   "pass_condition": {
+    "patent_rule": "preferred"
+   },
+   "priority": "nice",
+   "proof_needed": [
+    "patent_status"
+   ],
+   "source": "department",
+   "text": "Patent preferred, not required",
+   "type": "patent",
+   "weight": 5
+  },
+  {
+   "check": [
+    "document_present"
+   ],
+   "id": "R-08",
+   "pass_condition": {
+    "consent": true
+   },
+   "priority": "must",
+   "proof_needed": [
+    "consent_form_sample"
+   ],
+   "source": "domain_pack",
+   "text": "Farmer data used only with consent",
+   "type": "data",
+   "weight": 6
+  }
+ ],
+ "log": [
+  {
+   "agent": "Intake agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "AG1"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "AG1"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 7,
+   "message": "7 checks passed",
+   "problems": 0,
+   "startup_id": "AG1"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 1,
+   "message": "1 checks passed",
+   "problems": 0,
+   "startup_id": "AG1"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "AG1"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 13,
+   "message": "Score 66.6",
+   "problems": 0,
+   "startup_id": "AG1"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "AG1"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "The startup did not answer this card",
+   "problems": 1,
+   "startup_id": "AG2"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "AG2"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 7,
+   "message": "Claimed only ('Works offline'), no proof uploaded",
+   "problems": 1,
+   "startup_id": "AG2"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "AG2"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "AG2"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 13,
+   "message": "Score 35.9",
+   "problems": 0,
+   "startup_id": "AG2"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "AG2"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "The startup did not answer this card",
+   "problems": 1,
+   "startup_id": "AG3"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "DPIIT number DIPP150633 is not in the DPIIT registry",
+   "problems": 1,
+   "startup_id": "AG3"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 7,
+   "message": "7 checks passed",
+   "problems": 0,
+   "startup_id": "AG3"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "AG3"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "AG3"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 13,
+   "message": "Score 63.1, fails a must-have gate",
+   "problems": 1,
+   "startup_id": "AG3"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "AG3"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "The startup did not answer this card",
+   "problems": 1,
+   "startup_id": "AG4"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "Registered office is in Karnataka",
+   "problems": 1,
+   "startup_id": "AG4"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 8,
+   "message": "3-year cost Rs 38.75 lakh (one-time Rs 16.25 lakh + 3 x Rs 7.50 lakh per year), OVER the Rs 25.00 lakh budget",
+   "problems": 2,
+   "startup_id": "AG4"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "AG4"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "AG4"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 14,
+   "message": "Score 46.2, fails a must-have gate",
+   "problems": 1,
+   "startup_id": "AG4"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "AG4"
+  }
+ ],
+ "results": [
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Kovai Soil Sense Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Kovai Soil Sense Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2022PTC100137 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2022PTC100137 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Kovai Soil Sense Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Kovai Soil Sense Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP150211 valid till 2032-06-15",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP150211 valid till 2032-06-15",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Kovai Soil Sense Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Kovai Soil Sense Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AAKCK1234F1ZX passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AAKCK1234F1ZX passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "field_trial_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Water use fell 24% across 120 farms over one season vs. 40 control",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "field_trial_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: Water use fell 24% across 120 farms over one season vs. 40 control",
+       "mismatch": false,
+       "reason": "24% water saved in a 120-farm trial: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "24% water saved in a 120-farm trial: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 24.15 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 24.15 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 24.15 lakh (one-time Rs 17.25 lakh + 3 x Rs 2.30 lakh per year), within the Rs 25.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 24.15 lakh (one-time Rs 17.25 lakh + 3 x Rs 2.30 lakh per year), within the Rs 25.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Measured accuracy +/-2.1% across 3 soil types",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "lab_test_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: Measured accuracy +/-2.1% across 3 soil types",
+       "mismatch": false,
+       "reason": "Accuracy +/-2%: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Accuracy +/-2%: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "SMS fallback when no internet: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "SMS fallback when no internet: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Tamil app and SMS: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Tamil app and SMS: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 19,000 mAh, average current 1.5 mA",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Battery 19,000 mAh, average current 1.5 mA",
+       "mismatch": false,
+       "reason": "19,000 mAh / 1.5 mA = 17.6 months, supports the claim of 16 months",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "19,000 mAh / 1.5 mA = 17.6 months, supports the claim of 16 months",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "patent_status.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Applicant: Kovai Soil Sense Pvt Ltd; Status: Published",
+     "findings": [
+      {
+       "agent": "Patent agent",
+       "card_id": "R-07",
+       "code": "",
+       "evidence_file": "patent_status.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Applicant: Kovai Soil Sense Pvt Ltd; Status: Published",
+       "mismatch": false,
+       "reason": "Patent 202641000101 is published, in force, owned by the startup and fits the problem",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Patent 202641000101 is published, in force, owned by the startup and fits the problem",
+     "status": "met"
+    },
+    "R-08": {
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Consent form sample",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-08",
+       "code": "",
+       "evidence_file": "consent_form_sample.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Consent form sample",
+       "mismatch": false,
+       "reason": "Consent form in Tamil: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Consent form in Tamil: shown only in the startup's own file",
+     "status": "met"
+    }
+   },
+   "claims": 13,
+   "company_name": "Kovai Soil Sense Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 2500000,
+    "one_time": [
+     {
+      "amount_inr": 850000,
+      "item": "Soil moisture sensor node",
+      "qty": 500,
+      "unit_price_inr": 1700
+     },
+     {
+      "amount_inr": 725000,
+      "item": "LoRa/GSM gateway",
+      "qty": 50,
+      "unit_price_inr": 14500
+     },
+     {
+      "amount_inr": 150000,
+      "item": "Training and onboarding",
+      "qty": 1,
+      "unit_price_inr": 150000
+     }
+    ],
+    "one_time_total": 1725000,
+    "price_checks": [
+     {
+      "item": "Soil moisture sensor node",
+      "overpriced": false,
+      "ratio": 0.77,
+      "ref_price_inr": 2200,
+      "unit_price_inr": 1700
+     },
+     {
+      "item": "LoRa/GSM gateway",
+      "overpriced": false,
+      "ratio": 0.97,
+      "ref_price_inr": 15000,
+      "unit_price_inr": 14500
+     },
+     {
+      "item": "Training and onboarding",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 150000,
+      "unit_price_inr": 150000
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.92,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 110000
+     },
+     {
+      "item": "SIM data plan x 50 gateways",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 600,
+      "unit_price_inr": 600
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 0.9,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 90000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 110000,
+      "item": "Cloud hosting"
+     },
+     {
+      "amount_inr": 30000,
+      "item": "SIM data plan x 50 gateways"
+     },
+     {
+      "amount_inr": 90000,
+      "item": "Annual maintenance"
+     }
+    ],
+    "running_total_per_year": 230000,
+    "tco_3yr": 2415000,
+    "within_budget": true
+   },
+   "documents": [
+    "client_letter.pdf",
+    "consent_form_sample.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "demo_photos.pdf",
+    "field_trial_report.pdf",
+    "lab_test_report.pdf",
+    "patent_status.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Kovai Soil Sense Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2022PTC100137 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Kovai Soil Sense Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP150211 valid till 2032-06-15",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Kovai Soil Sense Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AAKCK1234F1ZX passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "field_trial_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Water use fell 24% across 120 farms over one season vs. 40 control",
+     "mismatch": false,
+     "reason": "24% water saved in a 120-farm trial: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 24.15 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 24.15 lakh (one-time Rs 17.25 lakh + 3 x Rs 2.30 lakh per year), within the Rs 25.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Measured accuracy +/-2.1% across 3 soil types",
+     "mismatch": false,
+     "reason": "Accuracy +/-2%: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "SMS fallback when no internet: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Tamil app and SMS: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 19,000 mAh, average current 1.5 mA",
+     "mismatch": false,
+     "reason": "19,000 mAh / 1.5 mA = 17.6 months, supports the claim of 16 months",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-08",
+     "code": "",
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Consent form sample",
+     "mismatch": false,
+     "reason": "Consent form in Tamil: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Patent agent",
+     "card_id": "R-07",
+     "code": "",
+     "evidence_file": "patent_status.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Applicant: Kovai Soil Sense Pvt Ltd; Status: Published",
+     "mismatch": false,
+     "reason": "Patent 202641000101 is published, in force, owned by the startup and fits the problem",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [],
+   "manual_checks": [],
+   "max_points": 90.0,
+   "points": 66.6,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from Kovai Soil Sense Pvt Ltd\n\nWe provide solar-free, long-battery soil moisture nodes with Tamil SMS and app alerts. A field trial with an agricultural research station showed 24% water saving.\n",
+   "rank": 1,
+   "red_flags": [],
+   "rejected": false,
+   "report": "Meets all must-have cards; 9 of 13 claims verified, including: Cut irrigation water use by at least 20%; Total 3-year cost within Rs 25 lakh for 500 farms.\nNo red flags found.",
+   "score": 66.6,
+   "startup_id": "AG1",
+   "trust_score": 0.69,
+   "verified_claims": 9
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "GreenDrip Analytics Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "GreenDrip Analytics Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2023PTC100274 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2023PTC100274 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "GreenDrip Analytics Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "GreenDrip Analytics Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP150422 valid till 2033-02-01",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP150422 valid till 2033-02-01",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "GreenDrip Analytics Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "GreenDrip Analytics Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AABCG5678H1ZI passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AABCG5678H1ZI passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "field_trial_report.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Result: Internal study: 22% average saving on 15 farms (measured by our team)",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "field_trial_report.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Result: Internal study: 22% average saving on 15 farms (measured by our team)",
+       "mismatch": false,
+       "reason": "About 20-25% water saving: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "About 20-25% water saving: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 24.32 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 24.32 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 24.32 lakh (one-time Rs 16.70 lakh + 3 x Rs 2.54 lakh per year), within the Rs 25.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 24.32 lakh (one-time Rs 16.70 lakh + 3 x Rs 2.54 lakh per year), within the Rs 25.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Accuracy: +/-3%",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Accuracy: +/-3%",
+       "mismatch": false,
+       "reason": "Accuracy +/-3%: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Accuracy +/-3%: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "no_proof",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Claimed only ('Works offline'), no proof uploaded",
+       "red_flag": false,
+       "status": "not_met"
+      }
+     ],
+     "reason": "Claimed only ('Works offline'), no proof uploaded",
+     "status": "not_met"
+    },
+    "R-05": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Tamil and English app: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Tamil and English app: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 12,000 mAh, average current 1.3 mA",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Battery 12,000 mAh, average current 1.3 mA",
+       "mismatch": false,
+       "reason": "12,000 mAh / 1.3 mA = 12.8 months, supports the claim of 12 months",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "12,000 mAh / 1.3 mA = 12.8 months, supports the claim of 12 months",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-07",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    },
+    "R-08": {
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Consent form sample",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-08",
+       "code": "",
+       "evidence_file": "consent_form_sample.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Consent form sample",
+       "mismatch": false,
+       "reason": "Consent taken in app: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Consent taken in app: shown only in the startup's own file",
+     "status": "met"
+    }
+   },
+   "claims": 12,
+   "company_name": "GreenDrip Analytics Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 2500000,
+    "one_time": [
+     {
+      "amount_inr": 1050000,
+      "item": "Soil moisture sensor node",
+      "qty": 500,
+      "unit_price_inr": 2100
+     },
+     {
+      "amount_inr": 620000,
+      "item": "LoRa/GSM gateway",
+      "qty": 40,
+      "unit_price_inr": 15500
+     }
+    ],
+    "one_time_total": 1670000,
+    "price_checks": [
+     {
+      "item": "Soil moisture sensor node",
+      "overpriced": false,
+      "ratio": 0.95,
+      "ref_price_inr": 2200,
+      "unit_price_inr": 2100
+     },
+     {
+      "item": "LoRa/GSM gateway",
+      "overpriced": false,
+      "ratio": 1.03,
+      "ref_price_inr": 15000,
+      "unit_price_inr": 15500
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 1.08,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 130000
+     },
+     {
+      "item": "SIM data plan x 40 gateways",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 600,
+      "unit_price_inr": 600
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 100000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 130000,
+      "item": "Cloud hosting"
+     },
+     {
+      "amount_inr": 24000,
+      "item": "SIM data plan x 40 gateways"
+     },
+     {
+      "amount_inr": 100000,
+      "item": "Annual maintenance"
+     }
+    ],
+    "running_total_per_year": 254000,
+    "tco_3yr": 2432000,
+    "within_budget": true
+   },
+   "documents": [
+    "consent_form_sample.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "demo_photos.pdf",
+    "field_trial_report.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-07",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "GreenDrip Analytics Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2023PTC100274 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "GreenDrip Analytics Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP150422 valid till 2033-02-01",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "GreenDrip Analytics Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AABCG5678H1ZI passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "field_trial_report.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Result: Internal study: 22% average saving on 15 farms (measured by our team)",
+     "mismatch": false,
+     "reason": "About 20-25% water saving: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 24.32 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 24.32 lakh (one-time Rs 16.70 lakh + 3 x Rs 2.54 lakh per year), within the Rs 25.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Accuracy: +/-3%",
+     "mismatch": false,
+     "reason": "Accuracy +/-3%: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "no_proof",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Claimed only ('Works offline'), no proof uploaded",
+     "red_flag": false,
+     "status": "not_met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Tamil and English app: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 12,000 mAh, average current 1.3 mA",
+     "mismatch": false,
+     "reason": "12,000 mAh / 1.3 mA = 12.8 months, supports the claim of 12 months",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-08",
+     "code": "",
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Consent form sample",
+     "mismatch": false,
+     "reason": "Consent taken in app: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [],
+   "manual_checks": [],
+   "max_points": 90.0,
+   "points": 35.9,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from GreenDrip Analytics Pvt Ltd\n\nAffordable GSM soil sensors with an app in Tamil and English. Our own study on 15 farms showed 22% saving.\n",
+   "rank": 2,
+   "red_flags": [],
+   "rejected": false,
+   "report": "Meets all must-have cards; 6 of 12 claims verified, including: Total 3-year cost within Rs 25 lakh for 500 farms.\nNo red flags found.",
+   "score": 35.9,
+   "startup_id": "AG2",
+   "trust_score": 0.5,
+   "verified_claims": 6
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "AquaFarm Robotics Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "AquaFarm Robotics Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2024PTC100411 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2024PTC100411 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "dpiit",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "DPIIT number DIPP150633 is not in the DPIIT registry",
+       "red_flag": false,
+       "status": "not_met"
+      }
+     ],
+     "reason": "DPIIT number DIPP150633 is not in the DPIIT registry",
+     "status": "not_met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "AquaFarm Robotics Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "AquaFarm Robotics Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AADCF9012J1ZS passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AADCF9012J1ZS passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "field_trial_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: 30% saving on 60 farms",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "field_trial_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: 30% saving on 60 farms",
+       "mismatch": false,
+       "reason": "30% water saving: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "30% water saving: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 23.60 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 23.60 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 23.60 lakh (one-time Rs 17.00 lakh + 3 x Rs 2.20 lakh per year), within the Rs 25.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 23.60 lakh (one-time Rs 17.00 lakh + 3 x Rs 2.20 lakh per year), within the Rs 25.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Measured accuracy +/-1.6%",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "lab_test_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: Measured accuracy +/-1.6%",
+       "mismatch": false,
+       "reason": "Accuracy +/-1.5%: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Accuracy +/-1.5%: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "SMS fallback: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "SMS fallback: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Tamil: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Tamil: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 15,000 mAh, average current 1.4 mA",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Battery 15,000 mAh, average current 1.4 mA",
+       "mismatch": false,
+       "reason": "15,000 mAh / 1.4 mA = 14.9 months, supports the claim of 14 months",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "15,000 mAh / 1.4 mA = 14.9 months, supports the claim of 14 months",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-07",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    },
+    "R-08": {
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Consent form sample",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-08",
+       "code": "",
+       "evidence_file": "consent_form_sample.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Consent form sample",
+       "mismatch": false,
+       "reason": "Consent form: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Consent form: shown only in the startup's own file",
+     "status": "met"
+    }
+   },
+   "claims": 12,
+   "company_name": "AquaFarm Robotics Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 2500000,
+    "one_time": [
+     {
+      "amount_inr": 1000000,
+      "item": "Soil moisture sensor node",
+      "qty": 500,
+      "unit_price_inr": 2000
+     },
+     {
+      "amount_inr": 700000,
+      "item": "LoRa/GSM gateway",
+      "qty": 50,
+      "unit_price_inr": 14000
+     }
+    ],
+    "one_time_total": 1700000,
+    "price_checks": [
+     {
+      "item": "Soil moisture sensor node",
+      "overpriced": false,
+      "ratio": 0.91,
+      "ref_price_inr": 2200,
+      "unit_price_inr": 2000
+     },
+     {
+      "item": "LoRa/GSM gateway",
+      "overpriced": false,
+      "ratio": 0.93,
+      "ref_price_inr": 15000,
+      "unit_price_inr": 14000
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.83,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 100000
+     },
+     {
+      "item": "SIM data plan x 50 gateways",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 600,
+      "unit_price_inr": 600
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 0.9,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 90000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 100000,
+      "item": "Cloud hosting"
+     },
+     {
+      "amount_inr": 30000,
+      "item": "SIM data plan x 50 gateways"
+     },
+     {
+      "amount_inr": 90000,
+      "item": "Annual maintenance"
+     }
+    ],
+    "running_total_per_year": 220000,
+    "tco_3yr": 2360000,
+    "within_budget": true
+   },
+   "documents": [
+    "client_letter.pdf",
+    "consent_form_sample.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "demo_photos.pdf",
+    "field_trial_report.pdf",
+    "lab_test_report.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-07",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "AquaFarm Robotics Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2024PTC100411 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "dpiit",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "DPIIT number DIPP150633 is not in the DPIIT registry",
+     "red_flag": false,
+     "status": "not_met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "AquaFarm Robotics Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AADCF9012J1ZS passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "field_trial_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: 30% saving on 60 farms",
+     "mismatch": false,
+     "reason": "30% water saving: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 23.60 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 23.60 lakh (one-time Rs 17.00 lakh + 3 x Rs 2.20 lakh per year), within the Rs 25.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Measured accuracy +/-1.6%",
+     "mismatch": false,
+     "reason": "Accuracy +/-1.5%: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "SMS fallback: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Tamil: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 15,000 mAh, average current 1.4 mA",
+     "mismatch": false,
+     "reason": "15,000 mAh / 1.4 mA = 14.9 months, supports the claim of 14 months",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-08",
+     "code": "",
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Consent form sample",
+     "mismatch": false,
+     "reason": "Consent form: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [
+    {
+     "card_id": "E-02",
+     "reason": "DPIIT number DIPP150633 is not in the DPIIT registry",
+     "requirement": "Valid DPIIT startup recognition"
+    }
+   ],
+   "manual_checks": [],
+   "max_points": 90.0,
+   "points": 63.1,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from AquaFarm Robotics Pvt Ltd\n\nBest accuracy in the market with strong trial results.\n",
+   "rank": 3,
+   "red_flags": [],
+   "rejected": true,
+   "report": "Rejected: fails \"Valid DPIIT startup recognition\". DPIIT number DIPP150633 is not in the DPIIT registry\nNo red flags found.",
+   "score": 63.1,
+   "startup_id": "AG3",
+   "trust_score": 0.58,
+   "verified_claims": 7
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SmartKisan Cloud Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "SmartKisan Cloud Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900KA2021PTC100548 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900KA2021PTC100548 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SmartKisan Cloud Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "SmartKisan Cloud Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP150844 valid till 2031-09-09",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP150844 valid till 2031-09-09",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SmartKisan Cloud Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "SmartKisan Cloud Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 29AAECS3456K1ZX passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 29AAECS3456K1ZX passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 0,
+     "evidence_quote": "Karnataka",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "outside_tn",
+       "evidence_file": "companies.csv",
+       "evidence_level": 0,
+       "evidence_quote": "Karnataka",
+       "mismatch": false,
+       "reason": "Registered office is in Karnataka",
+       "red_flag": false,
+       "status": "not_met"
+      }
+     ],
+     "reason": "Registered office is in Karnataka",
+     "status": "not_met"
+    },
+    "R-01": {
+     "evidence_file": "field_trial_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: 21% saving on 80 farms",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "field_trial_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: 21% saving on 80 farms",
+       "mismatch": false,
+       "reason": "21% water saving: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "21% water saving: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "reference_prices.csv",
+     "evidence_level": 0,
+     "evidence_quote": "reference Rs 120,000",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "over_budget",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 0,
+       "evidence_quote": "Rs 38.75 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 38.75 lakh (one-time Rs 16.25 lakh + 3 x Rs 7.50 lakh per year), OVER the Rs 25.00 lakh budget",
+       "red_flag": false,
+       "status": "not_met"
+      },
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "overpriced",
+       "evidence_file": "reference_prices.csv",
+       "evidence_level": 0,
+       "evidence_quote": "reference Rs 120,000",
+       "mismatch": false,
+       "reason": "Cloud hosting (premium AI analytics) priced Rs 600,000 each, 5x the reference price of Rs 120,000",
+       "red_flag": true,
+       "status": "red_flag"
+      }
+     ],
+     "reason": "3-year cost Rs 38.75 lakh (one-time Rs 16.25 lakh + 3 x Rs 7.50 lakh per year), OVER the Rs 25.00 lakh budget | Cloud hosting (premium AI analytics) priced Rs 600,000 each, 5x the reference price of Rs 120,000",
+     "status": "red_flag"
+    },
+    "R-03": {
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Measured accuracy +/-2.9%",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "lab_test_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: Measured accuracy +/-2.9%",
+       "mismatch": false,
+       "reason": "Accuracy +/-3%: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Accuracy +/-3%: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "SMS fallback: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "SMS fallback: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Tamil, Kannada, English: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Tamil, Kannada, English: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 13,000 mAh, average current 1.4 mA",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Battery 13,000 mAh, average current 1.4 mA",
+       "mismatch": false,
+       "reason": "13,000 mAh / 1.4 mA = 12.9 months, supports the claim of 12 months",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "13,000 mAh / 1.4 mA = 12.9 months, supports the claim of 12 months",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-07",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    },
+    "R-08": {
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Consent form sample",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-08",
+       "code": "",
+       "evidence_file": "consent_form_sample.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Consent form sample",
+       "mismatch": false,
+       "reason": "Consent form: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Consent form: shown only in the startup's own file",
+     "status": "met"
+    }
+   },
+   "claims": 12,
+   "company_name": "SmartKisan Cloud Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 2500000,
+    "one_time": [
+     {
+      "amount_inr": 950000,
+      "item": "Soil moisture sensor node",
+      "qty": 500,
+      "unit_price_inr": 1900
+     },
+     {
+      "amount_inr": 675000,
+      "item": "LoRa/GSM gateway",
+      "qty": 50,
+      "unit_price_inr": 13500
+     }
+    ],
+    "one_time_total": 1625000,
+    "price_checks": [
+     {
+      "item": "Soil moisture sensor node",
+      "overpriced": false,
+      "ratio": 0.86,
+      "ref_price_inr": 2200,
+      "unit_price_inr": 1900
+     },
+     {
+      "item": "LoRa/GSM gateway",
+      "overpriced": false,
+      "ratio": 0.9,
+      "ref_price_inr": 15000,
+      "unit_price_inr": 13500
+     },
+     {
+      "item": "Cloud hosting (premium AI analytics)",
+      "overpriced": true,
+      "ratio": 5.0,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 600000
+     },
+     {
+      "item": "SIM data plan x 50 gateways",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 600,
+      "unit_price_inr": 600
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 1.2,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 120000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 600000,
+      "item": "Cloud hosting (premium AI analytics)"
+     },
+     {
+      "amount_inr": 30000,
+      "item": "SIM data plan x 50 gateways"
+     },
+     {
+      "amount_inr": 120000,
+      "item": "Annual maintenance"
+     }
+    ],
+    "running_total_per_year": 750000,
+    "tco_3yr": 3875000,
+    "within_budget": false
+   },
+   "documents": [
+    "client_letter.pdf",
+    "consent_form_sample.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "demo_photos.pdf",
+    "field_trial_report.pdf",
+    "lab_test_report.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-07",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SmartKisan Cloud Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900KA2021PTC100548 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SmartKisan Cloud Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP150844 valid till 2031-09-09",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "SmartKisan Cloud Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 29AAECS3456K1ZX passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "outside_tn",
+     "evidence_file": "companies.csv",
+     "evidence_level": 0,
+     "evidence_quote": "Karnataka",
+     "mismatch": false,
+     "reason": "Registered office is in Karnataka",
+     "red_flag": false,
+     "status": "not_met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "field_trial_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: 21% saving on 80 farms",
+     "mismatch": false,
+     "reason": "21% water saving: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "over_budget",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Rs 38.75 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 38.75 lakh (one-time Rs 16.25 lakh + 3 x Rs 7.50 lakh per year), OVER the Rs 25.00 lakh budget",
+     "red_flag": false,
+     "status": "not_met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "overpriced",
+     "evidence_file": "reference_prices.csv",
+     "evidence_level": 0,
+     "evidence_quote": "reference Rs 120,000",
+     "mismatch": false,
+     "reason": "Cloud hosting (premium AI analytics) priced Rs 600,000 each, 5x the reference price of Rs 120,000",
+     "red_flag": true,
+     "status": "red_flag"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Measured accuracy +/-2.9%",
+     "mismatch": false,
+     "reason": "Accuracy +/-3%: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "SMS fallback: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Tamil, Kannada, English: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Battery 13,000 mAh, average current 1.4 mA",
+     "mismatch": false,
+     "reason": "13,000 mAh / 1.4 mA = 12.9 months, supports the claim of 12 months",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-08",
+     "code": "",
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Consent form sample",
+     "mismatch": false,
+     "reason": "Consent form: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [
+    {
+     "card_id": "R-02",
+     "reason": "3-year cost Rs 38.75 lakh (one-time Rs 16.25 lakh + 3 x Rs 7.50 lakh per year), OVER the Rs 25.00 lakh budget | Cloud hosting (premium AI analytics) priced Rs 600,000 each, 5x the reference price of Rs 120,000",
+     "requirement": "Total 3-year cost within Rs 25 lakh for 500 farms"
+    }
+   ],
+   "manual_checks": [],
+   "max_points": 90.0,
+   "points": 51.2,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from SmartKisan Cloud Pvt Ltd\n\nCheapest hardware price in the market: only Rs 16.25 lakh to buy.\n",
+   "rank": 4,
+   "red_flags": [
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "overpriced",
+     "evidence_file": "reference_prices.csv",
+     "evidence_level": 0,
+     "evidence_quote": "reference Rs 120,000",
+     "mismatch": false,
+     "reason": "Cloud hosting (premium AI analytics) priced Rs 600,000 each, 5x the reference price of Rs 120,000",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "rejected": true,
+   "report": "Rejected: fails \"Total 3-year cost within Rs 25 lakh for 500 farms\". 3-year cost Rs 38.75 lakh (one-time Rs 16.25 lakh + 3 x Rs 7.50 lakh per year), OVER the Rs 25.00 lakh budget\nWatch out: Cloud hosting (premium AI analytics) priced Rs 600,000 each, 5x the reference price of Rs 120,000",
+   "score": 46.2,
+   "startup_id": "AG4",
+   "trust_score": 0.5,
+   "verified_claims": 6
+  }
+ ],
+ "suggestion": {
+  "company_name": "Kovai Soil Sense Pvt Ltd",
+  "reason": "Meets all must-have cards; 9 of 13 claims verified, including: Cut irrigation water use by at least 20%; Total 3-year cost within Rs 25 lakh for 500 farms.\nNo red flags found.",
+  "score": 66.6,
+  "startup_id": "AG1",
+  "watch_out": [
+   "SmartKisan Cloud Pvt Ltd: Cloud hosting (premium AI analytics) priced Rs 600,000 each, 5x the reference price of Rs 120,000"
+  ]
+ },
+ "titles": {
+  "E-01": "Company is registered and active",
+  "E-02": "Valid DPIIT startup recognition",
+  "E-03": "GST registration active, legal name matches",
+  "E-04": "Not blacklisted or debarred",
+  "E-05": "Registered office in Tamil Nadu (for state startup relaxations)",
+  "R-01": "Cut irrigation water use by at least 20%",
+  "R-02": "Total 3-year cost within Rs 25 lakh for 500 farms",
+  "R-03": "Soil moisture sensor accuracy within +/-3%",
+  "R-04": "Works with weak or no internet (SMS fallback)",
+  "R-05": "App and SMS in Tamil",
+  "R-06": "Sensor battery lasts at least 12 months",
+  "R-07": "Patent preferred, not required",
+  "R-08": "Farmer data used only with consent"
+ }
+}

@@ -188,7 +188,8 @@ The sample data has 20 startups with problems hidden in them on purpose, such as
 backend/          Server (Python, FastAPI)
   main.py           All the web addresses (API)
   agents/           The individual checkers
-  orchestrator.py   Runs the checkers in order
+  graph/            LangGraph workflows that run the checkers (evaluation) and draft requirements (posting)
+  orchestrator.py   The old step-by-step runner, kept as a fallback (USE_LANGGRAPH=0)
   scoring.py        Points and ranking
   problems.py       Government problems
   portal.py         Startup applications

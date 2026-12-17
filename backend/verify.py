@@ -8,7 +8,16 @@ from agents import documents as docs
 from agents.spec_cost import BATTERY_RE
 from cards import to_agent_card
 from models import Finding
-from orchestrator import evaluate
+import config
+import orchestrator
+
+
+def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bool) -> dict:
+    """The LangGraph workflow, or the old orchestrator when USE_LANGGRAPH=0. Same input, same output."""
+    if config.USE_LANGGRAPH:
+        from graph import evaluation
+        return evaluation.evaluate(problem, cards, startups, use_llm)
+    return orchestrator.evaluate(problem, cards, startups, use_llm)
 
 # Typed values that code can point to in a document, and the label the checks look for.
 LABELS = {"capacity_mah": "Battery capacity", "current_ma": "Average current", "lab_no": "Lab accreditation no.",

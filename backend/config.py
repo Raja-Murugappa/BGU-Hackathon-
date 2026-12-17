@@ -16,6 +16,12 @@ AS_OF = date.fromisoformat(os.getenv("AS_OF_DATE") or "2026-12-16")
 
 LLM_DISABLED = False          # tests set this to True
 
+# ---- Workflow ----
+# USE_LANGGRAPH=0 in .env goes back to the old step-by-step orchestrator (orchestrator.py). Both give the same results.
+USE_LANGGRAPH = os.getenv("USE_LANGGRAPH", "1").strip() != "0"
+# How many graph steps may run at the same time. Lower it if the AI service hits its per-minute limit.
+GRAPH_CONCURRENCY = int(os.getenv("GRAPH_CONCURRENCY") or 4)
+
 
 def llm_key() -> str:
     """Read on every call, so a key added to .env works without a restart."""

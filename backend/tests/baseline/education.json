@@ -1,0 +1,2430 @@
+{
+ "as_of": "2026-12-16",
+ "cards": [
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-01",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [
+    "cin"
+   ],
+   "source": "domain_pack",
+   "text": "Company is registered and active",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-02",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [
+    "dpiit_no"
+   ],
+   "source": "domain_pack",
+   "text": "Valid DPIIT startup recognition",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-03",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [
+    "gstin"
+   ],
+   "source": "domain_pack",
+   "text": "GST registration active, legal name matches",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-04",
+   "pass_condition": "Registry record",
+   "priority": "must",
+   "proof_needed": [],
+   "source": "domain_pack",
+   "text": "Not blacklisted or debarred",
+   "type": "eligibility",
+   "weight": 0
+  },
+  {
+   "check": [
+    "registry"
+   ],
+   "id": "E-05",
+   "pass_condition": "Registry record",
+   "priority": "should",
+   "proof_needed": [],
+   "source": "domain_pack",
+   "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+   "type": "eligibility",
+   "weight": 2
+  },
+  {
+   "check": [
+    "spec_compare"
+   ],
+   "id": "R-01",
+   "pass_condition": {
+    "improvement_pct": {
+     "min": 15.0
+    }
+   },
+   "priority": "must",
+   "proof_needed": [
+    "pilot_report"
+   ],
+   "source": "department",
+   "text": "Reading score improves by at least 15% in a school pilot",
+   "type": "goal",
+   "weight": 25
+  },
+  {
+   "check": [
+    "cost_math",
+    "reference_prices"
+   ],
+   "id": "R-02",
+   "pass_condition": {
+    "tco_3yr_inr": {
+     "max": 1500000.0
+    }
+   },
+   "priority": "must",
+   "proof_needed": [
+    "cost_sheet"
+   ],
+   "source": "department",
+   "text": "Total 3-year cost within Rs 15 lakh",
+   "type": "budget",
+   "weight": 15
+  },
+  {
+   "check": [
+    "spec_compare"
+   ],
+   "id": "R-03",
+   "pass_condition": {
+    "min_ram_gb": {
+     "max": 2.0
+    },
+    "offline": true
+   },
+   "priority": "must",
+   "proof_needed": [
+    "datasheet",
+    "lab_test_report"
+   ],
+   "source": "department",
+   "text": "Works fully offline on phones with 2 GB RAM",
+   "type": "deployment",
+   "weight": 10
+  },
+  {
+   "check": [
+    "document_present"
+   ],
+   "id": "R-04",
+   "pass_condition": {
+    "parental_consent": true
+   },
+   "priority": "must",
+   "proof_needed": [
+    "consent_form_sample"
+   ],
+   "source": "domain_pack",
+   "text": "Verifiable parental consent for children's data (DPDP Act)",
+   "type": "data",
+   "weight": 8
+  },
+  {
+   "check": [
+    "document_present"
+   ],
+   "id": "R-05",
+   "pass_condition": {
+    "syllabus": "TN"
+   },
+   "priority": "should",
+   "proof_needed": [
+    "content_map"
+   ],
+   "source": "department",
+   "text": "Content follows the Tamil Nadu state syllabus",
+   "type": "content",
+   "weight": 6
+  },
+  {
+   "check": [
+    "document_present"
+   ],
+   "id": "R-06",
+   "pass_condition": {
+    "audio": true
+   },
+   "priority": "should",
+   "proof_needed": [
+    "screenshots"
+   ],
+   "source": "domain_pack",
+   "text": "Audio support for children with low vision",
+   "type": "accessibility",
+   "weight": 5
+  },
+  {
+   "check": [
+    "lab_accreditation"
+   ],
+   "id": "R-07",
+   "pass_condition": {
+    "lab_accredited": true
+   },
+   "priority": "should",
+   "proof_needed": [
+    "lab_test_report"
+   ],
+   "source": "department",
+   "text": "App tested by an accredited lab",
+   "type": "quality",
+   "weight": 6
+  }
+ ],
+ "log": [
+  {
+   "agent": "Intake agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "ED1"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "ED1"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 7,
+   "message": "7 checks passed",
+   "problems": 0,
+   "startup_id": "ED1"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "ED1"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "ED1"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 12,
+   "message": "Score 60.5",
+   "problems": 0,
+   "startup_id": "ED1"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "ED1"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "The startup did not answer this card",
+   "problems": 1,
+   "startup_id": "ED2"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "ED2"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 7,
+   "message": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+   "problems": 3,
+   "startup_id": "ED2"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "ED2"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "ED2"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 13,
+   "message": "Score 2.5, fails a must-have gate",
+   "problems": 2,
+   "startup_id": "ED2"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "ED2"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "The startup did not answer this card",
+   "problems": 1,
+   "startup_id": "ED3"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "ED3"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 6,
+   "message": "Lab QC-0099 is not in the accredited lab list",
+   "problems": 1,
+   "startup_id": "ED3"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "ED3"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "ED3"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 12,
+   "message": "Score 31.1",
+   "problems": 0,
+   "startup_id": "ED3"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "ED3"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 2,
+   "message": "The startup did not answer this card",
+   "problems": 2,
+   "startup_id": "ED4"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "ED4"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 5,
+   "message": "Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
+   "problems": 1,
+   "startup_id": "ED4"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "ED4"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "ED4"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 12,
+   "message": "Score 22.5, fails a must-have gate",
+   "problems": 1,
+   "startup_id": "ED4"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "ED4"
+  }
+ ],
+ "results": [
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Ezhuthu Learning Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Ezhuthu Learning Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2021PTC102329 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2021PTC102329 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Ezhuthu Learning Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Ezhuthu Learning Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP153587 valid till 2031-01-26",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP153587 valid till 2031-01-26",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Ezhuthu Learning Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Ezhuthu Learning Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AATCZ0246Y1Z4 passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AATCZ0246Y1Z4 passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Average reading score rose 19% over 6 months in 12 schools vs. 6",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "pilot_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: Average reading score rose 19% over 6 months in 12 schools vs. 6",
+       "mismatch": false,
+       "reason": "Reading scores up 19% in 12 schools: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Reading scores up 19% in 12 schools: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 11.00 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 11.00 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 11.00 lakh (one-time Rs 5.90 lakh + 3 x Rs 1.70 lakh per year), within the Rs 15.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 11.00 lakh (one-time Rs 5.90 lakh + 3 x Rs 1.70 lakh per year), within the Rs 15.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Offline: Full content offline, sync weekly",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Offline: Full content offline, sync weekly",
+       "mismatch": false,
+       "reason": "Offline, runs on 2 GB RAM phones: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Offline, runs on 2 GB RAM phones: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "consent_form_sample.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Parent OTP consent: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Parent OTP consent: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "content_map.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Syllabus content map",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "content_map.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Syllabus content map",
+       "mismatch": false,
+       "reason": "Mapped to TN syllabus classes 1-5: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Mapped to TN syllabus classes 1-5: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "RAM phones; Parent OTP consent; Mapped to TN syllabus classes 1-5; Read-aloud audio mode; Lab",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "RAM phones; Parent OTP consent; Mapped to TN syllabus classes 1-5; Read-aloud audio mode; Lab",
+       "mismatch": false,
+       "reason": "Read-aloud audio mode: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Read-aloud audio mode: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Lab accreditation no.: LAB-DEMO-4404",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-07",
+       "code": "",
+       "evidence_file": "lab_test_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Lab accreditation no.: LAB-DEMO-4404",
+       "mismatch": false,
+       "reason": "Report is from an accredited lab (LAB-DEMO-4404)",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Report is from an accredited lab (LAB-DEMO-4404)",
+     "status": "met"
+    }
+   },
+   "claims": 12,
+   "company_name": "Ezhuthu Learning Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 1500000,
+    "one_time": [
+     {
+      "amount_inr": 440000,
+      "item": "Tablet for teachers",
+      "qty": 50,
+      "unit_price_inr": 8800
+     },
+     {
+      "amount_inr": 150000,
+      "item": "Training and onboarding",
+      "qty": 1,
+      "unit_price_inr": 150000
+     }
+    ],
+    "one_time_total": 590000,
+    "price_checks": [
+     {
+      "item": "Tablet for teachers",
+      "overpriced": false,
+      "ratio": 0.98,
+      "ref_price_inr": 9000,
+      "unit_price_inr": 8800
+     },
+     {
+      "item": "Training and onboarding",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 150000,
+      "unit_price_inr": 150000
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.75,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 90000
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 0.8,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 80000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 90000,
+      "item": "Cloud hosting"
+     },
+     {
+      "amount_inr": 80000,
+      "item": "Annual maintenance"
+     }
+    ],
+    "running_total_per_year": 170000,
+    "tco_3yr": 1100000,
+    "within_budget": true
+   },
+   "documents": [
+    "client_letter.pdf",
+    "consent_form_sample.pdf",
+    "content_map.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "demo_photos.pdf",
+    "lab_test_report.pdf",
+    "pilot_report.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Ezhuthu Learning Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2021PTC102329 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Ezhuthu Learning Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP153587 valid till 2031-01-26",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Ezhuthu Learning Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AATCZ0246Y1Z4 passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Average reading score rose 19% over 6 months in 12 schools vs. 6",
+     "mismatch": false,
+     "reason": "Reading scores up 19% in 12 schools: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 11.00 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 11.00 lakh (one-time Rs 5.90 lakh + 3 x Rs 1.70 lakh per year), within the Rs 15.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Offline: Full content offline, sync weekly",
+     "mismatch": false,
+     "reason": "Offline, runs on 2 GB RAM phones: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Parent OTP consent: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "content_map.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Syllabus content map",
+     "mismatch": false,
+     "reason": "Mapped to TN syllabus classes 1-5: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "RAM phones; Parent OTP consent; Mapped to TN syllabus classes 1-5; Read-aloud audio mode; Lab",
+     "mismatch": false,
+     "reason": "Read-aloud audio mode: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-07",
+     "code": "",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Lab accreditation no.: LAB-DEMO-4404",
+     "mismatch": false,
+     "reason": "Report is from an accredited lab (LAB-DEMO-4404)",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [],
+   "manual_checks": [],
+   "max_points": 77.0,
+   "points": 60.5,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from Ezhuthu Learning Pvt Ltd\n\nOffline Tamil reading app with audio, parental consent and proven results.\n",
+   "rank": 1,
+   "red_flags": [],
+   "rejected": false,
+   "report": "Meets all must-have cards; 9 of 12 claims verified, including: Reading score improves by at least 15% in a school pilot; Total 3-year cost within Rs 15 lakh.\nNo red flags found.",
+   "score": 60.5,
+   "startup_id": "ED1",
+   "trust_score": 0.75,
+   "verified_claims": 9
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "PadippoTech Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "PadippoTech Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2023PTC102603 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2023PTC102603 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "PadippoTech Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "PadippoTech Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP154009 valid till 2033-06-06",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP154009 valid till 2033-06-06",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "PadippoTech Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "PadippoTech Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AAVCB2468A1ZR passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AAVCB2468A1ZR passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Result: 16% improvement in 5 schools (teacher feedback survey)",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "pilot_report.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Result: 16% improvement in 5 schools (teacher feedback survey)",
+       "mismatch": false,
+       "reason": "Reading scores up 16%: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Reading scores up 16%: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 8.75 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 8.75 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 8.75 lakh (one-time Rs 4.25 lakh + 3 x Rs 1.50 lakh per year), within the Rs 15.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 8.75 lakh (one-time Rs 4.25 lakh + 3 x Rs 1.50 lakh per year), within the Rs 15.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Offline: Yes",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Offline: Yes",
+       "mismatch": false,
+       "reason": "Offline on 2 GB phones: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Offline on 2 GB phones: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "consent_form_sample.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Parental consent: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Parental consent: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-05",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    },
+    "R-06": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "consent; Audio mode; Lab tested",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "consent; Audio mode; Lab tested",
+       "mismatch": false,
+       "reason": "Audio mode: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Audio mode: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Issued by: QuickCert Labs (fictional, NOT accredited)",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-07",
+       "code": "unaccredited_lab",
+       "evidence_file": "lab_test_report.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Issued by: QuickCert Labs (fictional, NOT accredited)",
+       "mismatch": false,
+       "reason": "Lab QC-0099 is not in the accredited lab list",
+       "red_flag": false,
+       "status": "not_met"
+      }
+     ],
+     "reason": "Lab QC-0099 is not in the accredited lab list",
+     "status": "not_met"
+    }
+   },
+   "claims": 11,
+   "company_name": "PadippoTech Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 1500000,
+    "one_time": [
+     {
+      "amount_inr": 425000,
+      "item": "Tablet for teachers",
+      "qty": 50,
+      "unit_price_inr": 8500
+     }
+    ],
+    "one_time_total": 425000,
+    "price_checks": [
+     {
+      "item": "Tablet for teachers",
+      "overpriced": false,
+      "ratio": 0.94,
+      "ref_price_inr": 9000,
+      "unit_price_inr": 8500
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.67,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 80000
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 0.7,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 70000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 80000,
+      "item": "Cloud hosting"
+     },
+     {
+      "amount_inr": 70000,
+      "item": "Annual maintenance"
+     }
+    ],
+    "running_total_per_year": 150000,
+    "tco_3yr": 875000,
+    "within_budget": true
+   },
+   "documents": [
+    "consent_form_sample.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "demo_photos.pdf",
+    "lab_test_report.pdf",
+    "pilot_report.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-05",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "PadippoTech Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2023PTC102603 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "PadippoTech Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP154009 valid till 2033-06-06",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "PadippoTech Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AAVCB2468A1ZR passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Result: 16% improvement in 5 schools (teacher feedback survey)",
+     "mismatch": false,
+     "reason": "Reading scores up 16%: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 8.75 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 8.75 lakh (one-time Rs 4.25 lakh + 3 x Rs 1.50 lakh per year), within the Rs 15.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Offline: Yes",
+     "mismatch": false,
+     "reason": "Offline on 2 GB phones: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Parental consent: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "consent; Audio mode; Lab tested",
+     "mismatch": false,
+     "reason": "Audio mode: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-07",
+     "code": "unaccredited_lab",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Issued by: QuickCert Labs (fictional, NOT accredited)",
+     "mismatch": false,
+     "reason": "Lab QC-0099 is not in the accredited lab list",
+     "red_flag": false,
+     "status": "not_met"
+    }
+   ],
+   "gate_failures": [],
+   "manual_checks": [],
+   "max_points": 77.0,
+   "points": 31.1,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from PadippoTech Pvt Ltd\n\nAffordable and tested reading app.\n",
+   "rank": 2,
+   "red_flags": [],
+   "rejected": false,
+   "report": "Meets all must-have cards; 6 of 11 claims verified, including: Total 3-year cost within Rs 15 lakh.\nNo red flags found.",
+   "score": 31.1,
+   "startup_id": "ED3",
+   "trust_score": 0.55,
+   "verified_claims": 6
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "KuzhanthaiKatral Apps Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "KuzhanthaiKatral Apps Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2025PTC102740 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2025PTC102740 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "KuzhanthaiKatral Apps Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "KuzhanthaiKatral Apps Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP154220 valid till 2035-08-01",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP154220 valid till 2035-08-01",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "KuzhanthaiKatral Apps Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "KuzhanthaiKatral Apps Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AAWCC3579B1ZH passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AAWCC3579B1ZH passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Report date: 2025-03-31",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "date_before_incorporation",
+       "evidence_file": "pilot_report.pdf",
+       "evidence_level": 0,
+       "evidence_quote": "Report date: 2025-03-31",
+       "mismatch": false,
+       "reason": "Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
+       "red_flag": true,
+       "status": "red_flag"
+      }
+     ],
+     "reason": "Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
+     "status": "red_flag"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 9.45 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 9.45 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 9.45 lakh (one-time Rs 4.35 lakh + 3 x Rs 1.70 lakh per year), within the Rs 15.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 9.45 lakh (one-time Rs 4.35 lakh + 3 x Rs 1.70 lakh per year), within the Rs 15.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Offline: Yes",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Offline: Yes",
+       "mismatch": false,
+       "reason": "Offline on 2 GB phones: confirmed by an independent source",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Offline on 2 GB phones: confirmed by an independent source",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "consent_form_sample.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Parental consent: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Parental consent: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "content_map.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Syllabus content map",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "content_map.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Syllabus content map",
+       "mismatch": false,
+       "reason": "TN syllabus: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "TN syllabus: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-06",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    },
+    "R-07": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-07",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    }
+   },
+   "claims": 10,
+   "company_name": "KuzhanthaiKatral Apps Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 1500000,
+    "one_time": [
+     {
+      "amount_inr": 435000,
+      "item": "Tablet for teachers",
+      "qty": 50,
+      "unit_price_inr": 8700
+     }
+    ],
+    "one_time_total": 435000,
+    "price_checks": [
+     {
+      "item": "Tablet for teachers",
+      "overpriced": false,
+      "ratio": 0.97,
+      "ref_price_inr": 9000,
+      "unit_price_inr": 8700
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.75,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 90000
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 0.8,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 80000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 90000,
+      "item": "Cloud hosting"
+     },
+     {
+      "amount_inr": 80000,
+      "item": "Annual maintenance"
+     }
+    ],
+    "running_total_per_year": 170000,
+    "tco_3yr": 945000,
+    "within_budget": true
+   },
+   "documents": [
+    "consent_form_sample.pdf",
+    "content_map.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "lab_test_report.pdf",
+    "pilot_report.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-06",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Intake agent",
+     "card_id": "R-07",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "KuzhanthaiKatral Apps Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2025PTC102740 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "KuzhanthaiKatral Apps Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP154220 valid till 2035-08-01",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "KuzhanthaiKatral Apps Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AAWCC3579B1ZH passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "date_before_incorporation",
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Report date: 2025-03-31",
+     "mismatch": false,
+     "reason": "Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 9.45 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 9.45 lakh (one-time Rs 4.35 lakh + 3 x Rs 1.70 lakh per year), within the Rs 15.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Offline: Yes",
+     "mismatch": false,
+     "reason": "Offline on 2 GB phones: confirmed by an independent source",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Parental consent: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "content_map.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Syllabus content map",
+     "mismatch": false,
+     "reason": "TN syllabus: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [
+    {
+     "card_id": "R-01",
+     "reason": "Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
+     "requirement": "Reading score improves by at least 15% in a school pilot"
+    }
+   ],
+   "manual_checks": [],
+   "max_points": 77.0,
+   "points": 27.5,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from KuzhanthaiKatral Apps Pvt Ltd\n\nBest results of any reading app.\n",
+   "rank": 3,
+   "red_flags": [
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "date_before_incorporation",
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Report date: 2025-03-31",
+     "mismatch": false,
+     "reason": "Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "rejected": true,
+   "report": "Rejected: fails \"Reading score improves by at least 15% in a school pilot\". Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.\nWatch out: Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
+   "score": 22.5,
+   "startup_id": "ED4",
+   "trust_score": 0.7,
+   "verified_claims": 7
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "VidyaBright EdTech Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "VidyaBright EdTech Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "CIN U72900TN2022PTC102466 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2022PTC102466 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "VidyaBright EdTech Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "VidyaBright EdTech Pvt Ltd, Recognised",
+       "mismatch": false,
+       "reason": "DPIIT DIPP153798 valid till 2032-07-01",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP153798 valid till 2032-07-01",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "VidyaBright EdTech Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "VidyaBright EdTech Pvt Ltd, Active",
+       "mismatch": false,
+       "reason": "GSTIN 33AAUCA1357Z1ZK passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AAUCA1357Z1ZK passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Conducted for: BrightPath Learning Solutions Pvt Ltd",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "name_mismatch",
+       "evidence_file": "pilot_report.pdf",
+       "evidence_level": 0,
+       "evidence_quote": "Conducted for: BrightPath Learning Solutions Pvt Ltd",
+       "mismatch": false,
+       "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+       "red_flag": true,
+       "status": "red_flag"
+      }
+     ],
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "status": "red_flag"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 10.20 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "Rs 10.20 lakh",
+       "mismatch": false,
+       "reason": "3-year cost Rs 10.20 lakh (one-time Rs 4.50 lakh + 3 x Rs 1.90 lakh per year), within the Rs 15.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 10.20 lakh (one-time Rs 4.50 lakh + 3 x Rs 1.90 lakh per year), within the Rs 15.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Tested for: BrightPath Learning Solutions Pvt Ltd",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "name_mismatch",
+       "evidence_file": "lab_test_report.pdf",
+       "evidence_level": 0,
+       "evidence_quote": "Tested for: BrightPath Learning Solutions Pvt Ltd",
+       "mismatch": false,
+       "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+       "red_flag": true,
+       "status": "red_flag"
+      },
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "datasheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Offline: Yes",
+       "mismatch": false,
+       "reason": "Offline on 2 GB phones: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted. | Offline on 2 GB phones: shown only in the startup's own file",
+     "status": "red_flag"
+    },
+    "R-04": {
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "consent_form_sample.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "Parental consent: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Parental consent: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "content_map.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Syllabus content map",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "content_map.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Syllabus content map",
+       "mismatch": false,
+       "reason": "TN syllabus: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "TN syllabus: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-06",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    },
+    "R-07": {
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Tested for: BrightPath Learning Solutions Pvt Ltd",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-07",
+       "code": "name_mismatch",
+       "evidence_file": "lab_test_report.pdf",
+       "evidence_level": 0,
+       "evidence_quote": "Tested for: BrightPath Learning Solutions Pvt Ltd",
+       "mismatch": false,
+       "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+       "red_flag": true,
+       "status": "red_flag"
+      }
+     ],
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "status": "red_flag"
+    }
+   },
+   "claims": 11,
+   "company_name": "VidyaBright EdTech Pvt Ltd",
+   "cost": {
+    "all_items_priced": true,
+    "budget": 1500000,
+    "one_time": [
+     {
+      "amount_inr": 450000,
+      "item": "Tablet for teachers",
+      "qty": 50,
+      "unit_price_inr": 9000
+     }
+    ],
+    "one_time_total": 450000,
+    "price_checks": [
+     {
+      "item": "Tablet for teachers",
+      "overpriced": false,
+      "ratio": 1.0,
+      "ref_price_inr": 9000,
+      "unit_price_inr": 9000
+     },
+     {
+      "item": "Cloud hosting",
+      "overpriced": false,
+      "ratio": 0.83,
+      "ref_price_inr": 120000,
+      "unit_price_inr": 100000
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 0.9,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 90000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 100000,
+      "item": "Cloud hosting"
+     },
+     {
+      "amount_inr": 90000,
+      "item": "Annual maintenance"
+     }
+    ],
+    "running_total_per_year": 190000,
+    "tco_3yr": 1020000,
+    "within_budget": true
+   },
+   "documents": [
+    "consent_form_sample.pdf",
+    "content_map.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "lab_test_report.pdf",
+    "pilot_report.pdf"
+   ],
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-06",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "VidyaBright EdTech Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "CIN U72900TN2022PTC102466 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "VidyaBright EdTech Pvt Ltd, Recognised",
+     "mismatch": false,
+     "reason": "DPIIT DIPP153798 valid till 2032-07-01",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "VidyaBright EdTech Pvt Ltd, Active",
+     "mismatch": false,
+     "reason": "GSTIN 33AAUCA1357Z1ZK passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "name_mismatch",
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Conducted for: BrightPath Learning Solutions Pvt Ltd",
+     "mismatch": false,
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "Rs 10.20 lakh",
+     "mismatch": false,
+     "reason": "3-year cost Rs 10.20 lakh (one-time Rs 4.50 lakh + 3 x Rs 1.90 lakh per year), within the Rs 15.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "name_mismatch",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Tested for: BrightPath Learning Solutions Pvt Ltd",
+     "mismatch": false,
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Offline: Yes",
+     "mismatch": false,
+     "reason": "Offline on 2 GB phones: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "consent_form_sample.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "reason": "Parental consent: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "content_map.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Syllabus content map",
+     "mismatch": false,
+     "reason": "TN syllabus: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-07",
+     "code": "name_mismatch",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Tested for: BrightPath Learning Solutions Pvt Ltd",
+     "mismatch": false,
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "gate_failures": [
+    {
+     "card_id": "R-01",
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "requirement": "Reading score improves by at least 15% in a school pilot"
+    },
+    {
+     "card_id": "R-03",
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted. | Offline on 2 GB phones: shown only in the startup's own file",
+     "requirement": "Works fully offline on phones with 2 GB RAM"
+    }
+   ],
+   "manual_checks": [],
+   "max_points": 77.0,
+   "points": 17.5,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from VidyaBright EdTech Pvt Ltd\n\nProven reading app with lab-tested quality.\n",
+   "rank": 4,
+   "red_flags": [
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "name_mismatch",
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Conducted for: BrightPath Learning Solutions Pvt Ltd",
+     "mismatch": false,
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "name_mismatch",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Tested for: BrightPath Learning Solutions Pvt Ltd",
+     "mismatch": false,
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-07",
+     "code": "name_mismatch",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Tested for: BrightPath Learning Solutions Pvt Ltd",
+     "mismatch": false,
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "rejected": true,
+   "report": "Rejected: fails \"Reading score improves by at least 15% in a school pilot\" and 1 more. Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.\nWatch out: Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+   "score": 2.5,
+   "startup_id": "ED2",
+   "trust_score": 0.55,
+   "verified_claims": 6
+  }
+ ],
+ "suggestion": {
+  "company_name": "Ezhuthu Learning Pvt Ltd",
+  "reason": "Meets all must-have cards; 9 of 12 claims verified, including: Reading score improves by at least 15% in a school pilot; Total 3-year cost within Rs 15 lakh.\nNo red flags found.",
+  "score": 60.5,
+  "startup_id": "ED1",
+  "watch_out": [
+   "KuzhanthaiKatral Apps Pvt Ltd: Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
+   "VidyaBright EdTech Pvt Ltd: Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted."
+  ]
+ },
+ "titles": {
+  "E-01": "Company is registered and active",
+  "E-02": "Valid DPIIT startup recognition",
+  "E-03": "GST registration active, legal name matches",
+  "E-04": "Not blacklisted or debarred",
+  "E-05": "Registered office in Tamil Nadu (for state startup relaxations)",
+  "R-01": "Reading score improves by at least 15% in a school pilot",
+  "R-02": "Total 3-year cost within Rs 15 lakh",
+  "R-03": "Works fully offline on phones with 2 GB RAM",
+  "R-04": "Verifiable parental consent for children's data (DPDP Act)",
+  "R-05": "Content follows the Tamil Nadu state syllabus",
+  "R-06": "Audio support for children with low vision",
+  "R-07": "App tested by an accredited lab"
+ }
+}
