@@ -14,7 +14,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 import config
 import scoring
-from agents import intake, patent, record, report, skeptic, spec_cost
+from agents import collusion, intake, patent, record, report, skeptic, spec_cost
 from models import Finding
 from orchestrator import rank as rank_results, suggest
 
@@ -78,7 +78,8 @@ def earlier(s: StartupState) -> list[Finding]:
 
 
 def run_skeptic(s: StartupState) -> dict:
-    return {"skeptic": skeptic.run(s["startup"], s["startups"], earlier(s))}
+    return {"skeptic": skeptic.run(s["startup"], s["startups"], earlier(s))
+            + collusion.run(s["startup"], s["startups"], s["problem"])}
 
 
 def run_score(s: StartupState) -> dict:

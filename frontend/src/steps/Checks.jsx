@@ -9,6 +9,7 @@ const CHECKS = [
   ['Spec and cost agent', '3-year cost, reference prices, battery maths, licences, audits, labs, measured values'],
   ['Patent agent', 'Patent owner, status and fit'],
   ['Skeptic agent', 'Names and dates across documents, hidden instructions, copied proposals'],
+  ['Collusion check', 'Across applicants: shared PDF author, identical or scaled cost sheets, bids packed under the budget cap, reused test results. A manual check for the officer, never a rejection'],
   ['Scoring', 'Must-have requirements are gates; points = weight x strength of proof'],
   ['Report agent', 'A short reason from verified facts only'],
 ]

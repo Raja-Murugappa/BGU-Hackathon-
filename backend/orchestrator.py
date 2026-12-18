@@ -1,7 +1,7 @@
 """Runs the agents in order for every startup, then scores and ranks them."""
 import config
 import scoring
-from agents import intake, record, spec_cost, patent, skeptic, report
+from agents import collusion, intake, record, spec_cost, patent, skeptic, report
 
 
 def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bool) -> dict:
@@ -23,7 +23,7 @@ def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bo
         step("Record agent", [f for f in record.run(startup) if f.card_id in by_id])
         step("Spec and cost agent", spec_cost.run(startup, problem, cards))
         step("Patent agent", patent.run(startup, problem, cards, use_llm))
-        step("Skeptic agent", skeptic.run(startup, startups, findings))
+        step("Skeptic agent", skeptic.run(startup, startups, findings) + collusion.run(startup, startups, problem))
         result = scoring.score(cards, findings)
         result.update(startup_id=sid, company_name=startup["company_name"],
                       label=startup.get("label", ""),
@@ -129,6 +129,8 @@ def suggest(results: list[dict], cards: list[dict] | None = None, problem: dict 
     watch = [f"{name}: {f['reason']}" for f in winner["red_flags"]]
     watch += [f"{name}: {c['reason']}" for c in winner["cells"].values() if c["status"] != "met"]
     watch += [f"{r['company_name']}: {r['red_flags'][0]['reason']}" for r in results if r is not winner and r["red_flags"]]
+    watch += [f"{r['company_name']}: {f['reason']}" for r in results for f in r["findings"]
+              if f["agent"] == "Collusion check" and f["status"] != "met"]
 
     runner = candidates[1] if len(candidates) > 1 else None
     gap = round(winner["final"] - runner["final"], 1) if runner else None

@@ -79,6 +79,20 @@ def cross_check(startup: dict, cards: list[dict], slots: list[dict], stored: dic
     return out
 
 
+def pdf_meta(startup: dict) -> dict:
+    """{file name: {author, creator}} for the startup's PDFs, for the collusion check. Unreadable files are skipped."""
+    from pypdf import PdfReader
+    out = {}
+    for doc in db.rows("documents", startup["id"]):
+        try:
+            meta = PdfReader(str(storage.path(startup, doc["filename"]))).metadata or {}
+        except Exception:
+            continue
+        out[doc["filename"]] = {"author": str(meta.get("/Author") or ""), "creator": str(meta.get("/Creator") or ""),
+                                "created": str(meta.get("/CreationDate") or "")}
+    return out
+
+
 def agent_startup(problem: dict, startup: dict, cards: list[dict], slots: list[dict], use_llm: bool = False) -> dict:
     stored = storage.files(startup)
     texts = {name: text for name, text in stored.values() if text}
@@ -134,7 +148,7 @@ def agent_startup(problem: dict, startup: dict, cards: list[dict], slots: list[d
             "incorporated": company["incorporated"] if company else details.get("incorporated", ""),
             "documents": texts, "images": images, "readings": readings, "answers": answers, "cost_sheet": startup["cost"],
             "proposal": startup["proposal"], "application": "", "records_complete": problem["records_complete"],
-            "ai_reader": use_llm,
+            "ai_reader": use_llm, "pdf_meta": pdf_meta(startup),
             "extra_findings": extra, "label": startup.get("label", "")}
 
 

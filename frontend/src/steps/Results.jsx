@@ -20,7 +20,7 @@ export default function Results({ project, sid }) {
   const manual = results.reduce((s, r) => s + r.manual_checks.length, 0)
   const verified = results.reduce((s, r) => s + r.verified_claims, 0)
   const claims = results.reduce((s, r) => s + r.claims, 0)
-  const general = results.flatMap((r) => r.red_flags.filter((f) => f.card_id === 'GENERAL').map((f) => ({ ...f, who: r })))
+  const general = results.flatMap((r) => r.findings.filter((f) => f.card_id === 'GENERAL' && f.status !== 'met').map((f) => ({ ...f, who: r })))
   const cell = open && { card: cards.find((c) => c.id === open.card), r: results.find((r) => r.startup_id === open.sid) }
 
   return (
@@ -78,7 +78,7 @@ export default function Results({ project, sid }) {
           <table className="table">
             <thead><tr><th>Startup</th><th>Finding</th><th>Source</th></tr></thead>
             <tbody>{general.map((f, i) => (
-              <tr key={i}><td>{f.who.company_name}</td><td>{f.reason}{f.evidence_quote && <div className="small">"{f.evidence_quote}"</div>}</td>
+              <tr key={i}><td>{f.who.company_name}</td><td><Tag tone={f.status === 'manual' ? 'amber' : 'red'}>{f.agent}</Tag> {f.reason}{f.evidence_quote && <div className="small">"{f.evidence_quote}"</div>}</td>
                 <td><Source pid={project.id} sid={f.who.startup_id} file={f.evidence_file} /></td></tr>))}</tbody>
           </table>
         </>
