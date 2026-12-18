@@ -5,7 +5,7 @@ import threading
 import config
 
 TABLES = ("problems", "cards", "slots", "startups", "documents", "results", "registry",
-          "sellers", "products", "recognitions")
+          "sellers", "products", "recognitions", "patent_checks", "accounts", "sessions")
 _local = threading.local()
 
 

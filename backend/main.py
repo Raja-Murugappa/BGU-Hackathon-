@@ -3,11 +3,12 @@ import re
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Literal
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 import answer_key
+import auth
 import cards as card_tools
 import config
 import data_loader as data
@@ -29,6 +30,7 @@ async def lifespan(_app):
     """The 5 sample problems and 20 sample startups are always there."""
     if not import_demo.current():
         import_demo.run()
+    auth.seed()
     yield
 
 
@@ -36,6 +38,7 @@ app = FastAPI(title="StartupBridge (SAMPLE DATA - FICTIONAL)", lifespan=lifespan
 app.add_middleware(CORSMiddleware, allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
                    allow_methods=["*"], allow_headers=["*"])
 MAX_PROBLEM_FILE = 5 * 1024 * 1024
+Gov = Depends(auth.government)          # officer-only: put in a route's dependencies
 
 
 @app.exception_handler(KeyError)
@@ -54,6 +57,49 @@ def status():
             "domains": [{"key": d, "label": domain.LABELS[d]} for d in data.DOMAINS]}
 
 
+# ---------------- logins ----------------
+class Login(BaseModel):
+    role: Literal["government", "startup"]
+    username: str = Field(max_length=60)
+    password: str = Field(max_length=500)
+
+
+class Signup(BaseModel):
+    username: str = Field(max_length=60)
+    password: str = Field(max_length=500)
+    company_name: str = Field(min_length=2, max_length=120)
+    about: str = Field(default="", max_length=2000)
+
+
+@app.post("/api/auth/login")
+def log_in(body: Login):
+    token, user = auth.login(body.role, body.username, body.password)
+    return {"token": token, "user": user}
+
+
+@app.post("/api/auth/register")
+def sign_up(body: Signup):
+    """A startup makes its own account and company in one step. Officers are added by the administrator."""
+    token, user = auth.register(body.username, body.password, body.company_name.strip(), body.about)
+    return {"token": token, "user": user}
+
+
+@app.get("/api/auth/me")
+def me(user: dict = Depends(auth.signed_in)):
+    return user
+
+
+@app.post("/api/auth/logout")
+def log_out(request: Request):
+    auth.logout(request)
+    return {"ok": True}
+
+
+@app.get("/api/auth/samples")
+def sample_logins():
+    return auth.samples()
+
+
 # ---------------- officer: problems ----------------
 def summary(problem: dict) -> dict:
     startups = db.rows("startups", problem["id"])
@@ -62,7 +108,7 @@ def summary(problem: dict) -> dict:
         "sample": problem["id"].startswith("demo-")}
 
 
-@app.get("/api/problems")
+@app.get("/api/problems", dependencies=[Gov])
 def list_problems():
     return [summary(p) for p in sorted(db.rows("problems"), key=lambda p: p["created_at"], reverse=True)]
 
@@ -78,12 +124,12 @@ class NewProblem(BaseModel):
     deadline: str = Field(default="", pattern=r"^(\d{4}-\d{2}-\d{2})?$")
 
 
-@app.post("/api/problems")
+@app.post("/api/problems", dependencies=[Gov])
 def create_problem(body: NewProblem):
     return problems.view(problems.create(body.model_dump()))
 
 
-@app.post("/api/problem-text")
+@app.post("/api/problem-text", dependencies=[Gov])
 def problem_text(file: UploadFile = File(...)):
     """Text of an uploaded problem document. The officer checks it before it is converted to cards."""
     content = file.file.read(MAX_PROBLEM_FILE + 1)
@@ -93,14 +139,14 @@ def problem_text(file: UploadFile = File(...)):
     return {"text": text[:4000], "cut": len(text) > 4000}
 
 
-@app.get("/api/problems/{pid}")
+@app.get("/api/problems/{pid}", dependencies=[Gov])
 def get_problem(pid: str):
     problem = problems.view(problems.load(pid))
     problem["startups"] = [portal.officer_summary(s) for s in db.rows("startups", pid)]
     return problem
 
 
-@app.delete("/api/problems/{pid}")
+@app.delete("/api/problems/{pid}", dependencies=[Gov])
 def delete_problem(pid: str):
     if pid.startswith("demo-"):
         raise HTTPException(400, "Sample problems cannot be deleted. Use Reset sample data instead.")
@@ -112,20 +158,20 @@ class Cards(BaseModel):
     cards: list[card_tools.Card] = Field(max_length=40)
 
 
-@app.put("/api/problems/{pid}/cards")
+@app.put("/api/problems/{pid}/cards", dependencies=[Gov])
 def put_cards(pid: str, body: Cards):
     problem = problems.load(pid)
     problems.set_cards(problem, [c.model_dump() for c in body.cards])
     return get_problem(pid)
 
 
-@app.post("/api/problems/{pid}/publish")
+@app.post("/api/problems/{pid}/publish", dependencies=[Gov])
 def publish(pid: str):
     problems.publish(problems.load(pid))
     return get_problem(pid)
 
 
-@app.post("/api/problems/{pid}/run")
+@app.post("/api/problems/{pid}/run", dependencies=[Gov])
 def run(pid: str):
     problem = problems.load(pid)
     if problem["status"] != "published":
@@ -139,13 +185,31 @@ def run(pid: str):
     return last_run(pid)
 
 
-@app.get("/api/problems/{pid}/run")
+@app.get("/api/problems/{pid}/run", dependencies=[Gov])
 def last_run(pid: str):
     problem = problems.load(pid)
     result = db.get("results", pid)
     if not result:
         raise HTTPException(409, "The checks have not run yet, or something changed since the last run")
-    return {**result, "choice": problem["choice"]}
+    checks = {f"{c['startup_id']}:{c['number']}": c for c in db.rows("patent_checks", pid)}
+    return {**result, "choice": problem["choice"], "patent_checks": checks}
+
+
+class PatentCheck(BaseModel):
+    """What the officer saw on InPASS. The app never opens or reads that site itself."""
+    number: str = Field(min_length=1, max_length=40)
+    result: Literal["matches", "does_not_match"]
+    officer: str = Field(min_length=2, max_length=80)
+    notes: str = Field(default="", max_length=1000)
+
+
+@app.put("/api/problems/{pid}/patent-checks/{sid}", dependencies=[Gov])
+def patent_check(pid: str, sid: str, body: PatentCheck):
+    if not any(r["startup_id"] == sid for r in last_run(pid)["results"]):
+        raise KeyError(sid)
+    check = {**body.model_dump(), "startup_id": sid, "checked_at": problems.now()}
+    db.put("patent_checks", f"{pid}:{sid}:{body.number}", check, pid)
+    return check
 
 
 class Choice(BaseModel):
@@ -153,7 +217,7 @@ class Choice(BaseModel):
     note: str = Field(default="", max_length=1000)
 
 
-@app.post("/api/problems/{pid}/choice")
+@app.post("/api/problems/{pid}/choice", dependencies=[Gov])
 def choose(pid: str, body: Choice):
     """The officer makes the final choice. The checks only suggest."""
     result = last_run(pid)
@@ -169,10 +233,12 @@ def choose(pid: str, body: Choice):
 
 
 @app.get("/api/problems/{pid}/documents/{sid}/{filename}")
-def document(pid: str, sid: str, filename: str):
+def document(pid: str, sid: str, filename: str, user: dict = Depends(auth.signed_in)):
     startup = portal.load(sid)
     if startup["problem_id"] != pid:
         raise KeyError(sid)
+    if user["role"] != "government" and not auth.owns(user, startup.get("seller_id", "")):
+        raise HTTPException(403, "These documents belong to another company")
     try:
         path = storage.path(startup, filename)
     except KeyError:
@@ -196,36 +262,46 @@ def open_problems():
 
 
 @app.get("/api/portal/problems/{pid}/applications")
-def applications(pid: str):
+def applications(pid: str, user: dict = Depends(auth.startup)):
+    """The signed-in company's own applications for this problem."""
     problems.load(pid)
-    return [{"id": s["id"], "company_name": s["company_name"], "submitted": s["submitted"]} for s in db.rows("startups", pid)]
+    return [{"id": s["id"], "company_name": s["company_name"], "submitted": s["submitted"]}
+            for s in db.rows("startups", pid) if s.get("seller_id") == user["seller_id"]]
 
 
 class Applicant(BaseModel):
-    """Either a registered company with one of its listed products, or just a company name."""
-    seller_id: str = ""
+    """The company is the one signed in. It may start from one of its listed products, which fills in the documents and price."""
     product_id: str = ""
-    company_name: str = Field(default="", max_length=120)
 
 
 @app.post("/api/portal/problems/{pid}/applications")
-def start_application(pid: str, body: Applicant):
-    problem = problems.load(pid)
-    if body.seller_id:
-        seller, product = sellers.load(body.seller_id), products.load(body.product_id)
+def start_application(pid: str, body: Applicant, user: dict = Depends(auth.startup)):
+    problem, seller = problems.load(pid), sellers.load(user["seller_id"])
+    if body.product_id:
+        product = products.load(body.product_id)
         if product["seller_id"] != seller["id"]:
-            raise ValueError("That product belongs to another company")
+            raise HTTPException(403, "That product belongs to another company")
         if product["status"] != "listed":
             raise ValueError("Publish the product in the catalogue first")
         return portal.view(portal.create(problem, seller=seller, product=product))
-    if len(body.company_name.strip()) < 2:
-        raise ValueError("Give the company name")
-    return portal.view(portal.create(problem, body.company_name))
+    started = portal.create(problem, seller["company_name"])
+    started["seller_id"] = seller["id"]
+    portal.save(started)
+    return portal.view(started)
+
+
+def own_application(sid: str, user: dict) -> dict:
+    """An application of the signed-in company."""
+    startup = portal.load(sid)
+    if not auth.owns(user, startup.get("seller_id", "")):
+        raise HTTPException(403, "This application belongs to another company")
+    return startup
 
 
 @app.get("/api/portal/applications/{sid}")
-def get_application(sid: str):
-    return portal.view(portal.load(sid))
+def get_application(sid: str, user: dict = Depends(auth.signed_in)):
+    """The company that wrote it, or an officer reading it."""
+    return portal.view(portal.load(sid) if user["role"] == "government" else own_application(sid, user))
 
 
 class CostOnce(BaseModel):
@@ -253,8 +329,8 @@ class Application(BaseModel):
 
 
 @app.put("/api/portal/applications/{sid}")
-def save_application(sid: str, body: Application):
-    startup = portal.load(sid)
+def save_application(sid: str, body: Application, user: dict = Depends(auth.startup)):
+    startup = own_application(sid, user)
     portal.editable(startup)
     keys = {k for k, _ in portal.COMPANY_FIELDS}
     slots = {s["key"]: {f["key"] for f in s["fields"]} for s in db.rows("slots", startup["problem_id"])}
@@ -270,21 +346,22 @@ def save_application(sid: str, body: Application):
 
 
 @app.post("/api/portal/applications/{sid}/files/{slot}")
-def upload_file(sid: str, slot: str, file: UploadFile = File(...)):
-    startup = portal.load(sid)
+def upload_file(sid: str, slot: str, file: UploadFile = File(...), user: dict = Depends(auth.startup)):
+    startup = own_application(sid, user)
     portal.add_file(startup, slot, file.file.read(portal.slot_rules.MAX_BYTES + 1))
     return portal.view(startup)
 
 
 @app.post("/api/portal/applications/{sid}/submit")
-def submit(sid: str):
-    startup = portal.load(sid)
+def submit(sid: str, user: dict = Depends(auth.startup)):
+    startup = own_application(sid, user)
     portal.submit(startup)
     return portal.view(startup)
 
 
 @app.delete("/api/portal/applications/{sid}")
-def withdraw(sid: str):
+def withdraw(sid: str, user: dict = Depends(auth.startup)):
+    own_application(sid, user)
     portal.delete(sid)
     return {"ok": True}
 
@@ -296,9 +373,25 @@ class CompanyForm(BaseModel):
     about: str = Field(default="", max_length=2000)
 
 
-def company_page(seller: dict) -> dict:
-    return {**sellers.view(seller), "products": [products.card(p, seller) for p in products.of_seller(seller["id"])],
-            "applications": portal.of_seller(seller["id"]), "recognitions": recognition.of_seller(seller["id"])}
+def company_page(seller: dict, user: dict | None = None) -> dict:
+    """The company page. Its own login also sees the unlisted products and the applications; everyone else sees neither."""
+    mine = auth.owns(user, seller["id"])
+    return {**sellers.view(seller),
+            "products": [products.card(p, seller) for p in products.of_seller(seller["id"]) if mine or p["status"] == "listed"],
+            "applications": portal.of_seller(seller["id"]) if mine else [], "recognitions": recognition.of_seller(seller["id"])}
+
+
+def own_seller(cid: str, user: dict) -> dict:
+    if not auth.owns(user, cid):
+        raise HTTPException(403, "This is another company's page")
+    return sellers.load(cid)
+
+
+def own_product(pid: str, user: dict) -> dict:
+    product = products.load(pid)
+    if not auth.owns(user, product["seller_id"]):
+        raise HTTPException(403, "This product belongs to another company")
+    return product
 
 
 @app.get("/api/sellers")
@@ -307,26 +400,21 @@ def list_sellers():
     return sorted(rows, key=lambda s: (s["sample"], s["company_name"]))
 
 
-@app.post("/api/sellers")
-def register_seller(body: CompanyForm):
-    return company_page(sellers.create(body.model_dump()))
-
-
 @app.get("/api/sellers/{cid}")
-def get_seller(cid: str):
-    return company_page(sellers.load(cid))
+def get_seller(cid: str, request: Request):
+    return company_page(sellers.load(cid), auth.current(request))
 
 
 @app.put("/api/sellers/{cid}")
-def edit_seller(cid: str, body: CompanyForm):
-    return company_page(sellers.update(sellers.load(cid), body.model_dump()))
+def edit_seller(cid: str, body: CompanyForm, user: dict = Depends(auth.startup)):
+    return company_page(sellers.update(own_seller(cid, user), body.model_dump()), user)
 
 
 @app.post("/api/sellers/{cid}/certificate")
-def upload_certificate(cid: str, file: UploadFile = File(...)):
-    seller = sellers.load(cid)
+def upload_certificate(cid: str, file: UploadFile = File(...), user: dict = Depends(auth.startup)):
+    seller = own_seller(cid, user)
     sellers.add_certificate(seller, file.file.read(portal.slot_rules.MAX_BYTES + 1))
-    return company_page(seller)
+    return company_page(seller, user)
 
 
 class NewProduct(BaseModel):
@@ -347,57 +435,60 @@ class ProductForm(NewProduct):
 
 
 @app.post("/api/sellers/{cid}/products")
-def add_product(cid: str, body: NewProduct):
-    return products.view(products.create(sellers.load(cid), body.model_dump()))
+def add_product(cid: str, body: NewProduct, user: dict = Depends(auth.startup)):
+    return products.view(products.create(own_seller(cid, user), body.model_dump()))
 
 
 @app.get("/api/products/{pid}")
-def get_product(pid: str):
-    return products.view(products.load(pid))
+def get_product(pid: str, request: Request):
+    product = products.load(pid)
+    if product["status"] != "listed" and not auth.owns(auth.current(request), product["seller_id"]):
+        raise KeyError(pid)                          # a product that is not in the catalogue is only seen by its company
+    return products.view(product)
 
 
 @app.put("/api/products/{pid}")
-def edit_product(pid: str, body: ProductForm):
-    return products.view(products.update(products.load(pid), body.model_dump()))
+def edit_product(pid: str, body: ProductForm, user: dict = Depends(auth.startup)):
+    return products.view(products.update(own_product(pid, user), body.model_dump()))
 
 
 @app.delete("/api/products/{pid}")
-def delete_product(pid: str):
-    products.delete(products.load(pid))
+def delete_product(pid: str, user: dict = Depends(auth.startup)):
+    products.delete(own_product(pid, user))
     return {"ok": True}
 
 
 @app.post("/api/products/{pid}/files/{slot}")
-def upload_product_file(pid: str, slot: str, file: UploadFile = File(...)):
-    product = products.load(pid)
+def upload_product_file(pid: str, slot: str, file: UploadFile = File(...), user: dict = Depends(auth.startup)):
+    product = own_product(pid, user)
     products.add_file(product, slot, file.file.read(portal.slot_rules.MAX_BYTES + 1))
     return products.view(product)
 
 
 @app.post("/api/products/{pid}/photos")
-def upload_photo(pid: str, file: UploadFile = File(...)):
-    product = products.load(pid)
+def upload_photo(pid: str, file: UploadFile = File(...), user: dict = Depends(auth.startup)):
+    product = own_product(pid, user)
     products.add_photo(product, file.file.read(products.PHOTO_BYTES + 1))
     return products.view(product)
 
 
 @app.delete("/api/products/{pid}/photos/{index}")
-def delete_photo(pid: str, index: int):
-    product = products.load(pid)
+def delete_photo(pid: str, index: int, user: dict = Depends(auth.startup)):
+    product = own_product(pid, user)
     products.remove_photo(product, index)
     return products.view(product)
 
 
 @app.post("/api/products/{pid}/publish")
-def publish_product(pid: str):
-    product = products.load(pid)
+def publish_product(pid: str, user: dict = Depends(auth.startup)):
+    product = own_product(pid, user)
     products.publish(product)
     return products.view(product)
 
 
 @app.post("/api/products/{pid}/unpublish")
-def unpublish_product(pid: str):
-    product = products.load(pid)
+def unpublish_product(pid: str, user: dict = Depends(auth.startup)):
+    product = own_product(pid, user)
     products.unpublish(product)
     return products.view(product)
 
@@ -430,34 +521,35 @@ def recognitions():
 
 
 # ---------------- admin: records ----------------
-@app.get("/api/records")
+@app.get("/api/records", dependencies=[Gov])
 def record_tables():
     return [{"name": n, "columns": records.columns(n), "rows": records.rows(n)} for n in records.NAMES]
 
 
-@app.post("/api/records/{name}")
+@app.post("/api/records/{name}", dependencies=[Gov])
 def add_record(name: str, row: dict[str, str]):
     return records.save(name, row)
 
 
-@app.put("/api/records/{name}/{row_id}")
+@app.put("/api/records/{name}/{row_id}", dependencies=[Gov])
 def edit_record(name: str, row_id: str, row: dict[str, str]):
     return records.save(name, row, row_id)
 
 
-@app.delete("/api/records/{name}/{row_id}")
+@app.delete("/api/records/{name}/{row_id}", dependencies=[Gov])
 def delete_record(name: str, row_id: str):
     records.remove(name, row_id)
     return {"ok": True}
 
 
-@app.post("/api/demo/reset")
+@app.post("/api/demo/reset", dependencies=[Gov])
 def reset_demo():
     """Loads the 5 sample problems and 20 sample startups again. Records and new problems are kept."""
     import_demo.run()
+    auth.seed()
     return {"ok": True}
 
 
-@app.get("/api/answer-key")
+@app.get("/api/answer-key", dependencies=[Gov])
 def answers():
     return answer_key.compare()

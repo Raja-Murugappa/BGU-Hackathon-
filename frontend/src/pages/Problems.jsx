@@ -46,12 +46,11 @@ function Counts({ list }) {
     ['Applications submitted', sum('submitted')], ['Applications in progress', sum('drafts')],
   ]
   return (
-    <dl className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+    <dl className="mb-5 flex flex-wrap gap-x-8 gap-y-2">
       {items.map(([label, value]) => (
-        <div key={label} className="card px-5 py-4">
-          <span className="mb-2 block h-1 w-8 rounded-full bg-sun-400" />
-          <dt className="small">{label}</dt>
-          <dd className="text-2xl font-semibold text-deep-900">{value}</dd>
+        <div key={label} className="flex items-baseline gap-2">
+          <dd className="text-2xl font-bold tabular-nums text-deep-900">{value}</dd>
+          <dt className="small">{label.toLowerCase()}</dt>
         </div>
       ))}
     </dl>

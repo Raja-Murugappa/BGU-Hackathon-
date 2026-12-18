@@ -5,6 +5,12 @@ import { Alert, Heading, useAction } from '../ui.jsx'
 
 const EMPTY = { title: '', department: '', domain: 'transport', text: '', budget_lakh: '', scale: '', patent_rule: 'preferred', deadline: '' }
 
+const NEXT = [
+  ['Check the cards', 'Edit, add or remove any requirement. The list of documents follows from them.'],
+  ['Publish', 'The problem opens on the startup portal and startups send their documents.'],
+  ['Run the checks', 'Read the evidence for each startup, then make the final choice.'],
+]
+
 export default function NewProblem({ ai, domains }) {
   const [form, setForm] = useState(EMPTY)
   const [loaded, setLoaded] = useState('')
@@ -34,7 +40,8 @@ export default function NewProblem({ ai, domains }) {
         {' '}You can change every card before you publish.
       </Heading>
       {error && <Alert>{error}</Alert>}
-      <form onSubmit={create} className="grid max-w-3xl gap-4">
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <form onSubmit={create} className="grid gap-4">
         <div><label className="label" htmlFor="title">Title</label>
           <input id="title" className="field" required minLength={3} maxLength={120} value={form.title} onChange={set('title')} placeholder="Street light fault alerts for 30 wards" /></div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -76,6 +83,15 @@ export default function NewProblem({ ai, domains }) {
         </fieldset>
         <div><button className="btn" disabled={!!busy}>{busy === 'create' ? <><span className="spinner" /> Drafting cards...</> : 'Draft requirement cards'}</button></div>
       </form>
+      <ol aria-label="What happens next" className="border-t border-deep-900">
+        {NEXT.map(([title, text], i) => (
+          <li key={title} className="flex gap-5 border-b border-slate-300 py-5">
+            <span aria-hidden="true" className="font-display w-10 shrink-0 text-6xl leading-none text-sun-600">{i + 1}</span>
+            <div><h2 className="text-lg font-semibold text-deep-900">{title}</h2><p className="small">{text}</p></div>
+          </li>
+        ))}
+      </ol>
+      </div>
     </>
   )
 }

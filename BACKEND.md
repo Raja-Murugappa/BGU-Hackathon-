@@ -204,6 +204,18 @@ A patent owned by someone else, or about something else, is a **red flag**.
 #### 4.9 Report agent (`report.py`)
 **Job:** write a two-line reason for each startup, using **only checked facts**. For example: "Meets all must-have cards; 6 of 7 claims verified." plus the main warning. With a key, the AI only rewords those facts.
 
+The patent agent also reads the number and owner from the uploaded patent PDF. A typed number that is not in the file is a red flag; a picture or scan needs a person. A published application is not a granted patent: it counts as weak proof (level 1), and if it seems to be about something else it is a manual check, not a red flag. Names are compared by `names.py` (punctuation, Pvt/Private, Ltd/Limited and owner order do not matter).
+
+## Patent records
+The patent registry is a **typed copy of public records**, not a live lookup. A real InPASS check is done by an officer:
+the result screen has a **Check on InPASS** button, the number to copy, **Matches** / **Doesn't match**, notes and who
+checked when. The app never fills in the InPASS page or tries to get past its captcha, and the officer's answer does not
+change the score.
+
+Two public patent documents are used for testing: patent 400791 (claimed by GreenDrip Analytics, which does not own it:
+red flag) and application 202641148646 (claimed by CVR College of Engineering, its owner: published, not granted yet).
+CVR's company, DPIIT and GST numbers are **invented** for the test.
+
 ## 5. Scoring and ranking
 This is in `scoring.py`. It is plain code with **no AI**.
 
@@ -297,7 +309,7 @@ The full list with try-it buttons is at http://127.0.0.1:8000/docs while the bac
 - The server only accepts browser requests from your own computer (`localhost`).
 - The AI key stays in `.env`, which is not uploaded to GitHub.
 - "Today" is fixed at **2026-12-16** so expiry results stay the same.
-- **There is no login.** Do not put this online as it is.
+- **Logins** (`auth.py`): government (Officer ID) and startup (username), no email. Officer routes need a government login; company, product and application routes need the owning startup's login. Catalogue photos and files stay public. Sample logins are on unless `SAMPLE_LOGINS=0`. No HTTPS, no password reset, and sign-up is not rate-limited, so put it behind a proper host before real use.
 
 ## 11. File by file
 
@@ -325,7 +337,7 @@ The full list with try-it buttons is at http://127.0.0.1:8000/docs while the bac
 | `models.py` | What a finding looks like |
 
 ## 12. Tests and sample data
-`import_demo.py` loads 5 sample problems and 20 startups when the server starts. Many startups have a problem hidden in them on purpose. The **answer key** checks that the agents catch all of them.
+`import_demo.py` loads 5 sample problems and 20 startups when the server starts. Many startups have a problem hidden in them on purpose. The **answer key** checks that the agents catch all of them. It runs in the tests and at `/api/answer-key`; the website has no page for it.
 
 ```
 cd backend

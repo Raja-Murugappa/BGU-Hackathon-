@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { fileUrl } from '../api.js'
-import { Alert, ChosenBy, CompanyBadges, ProductImage, STATUS, Tag, companyStatus, rupees, useApi } from '../ui.jsx'
+import { Alert, ChosenBy, CompanyBadges, ProductImage, STATUS, Tag, companyStatus, rupees, stockPhoto, useApi, Loading } from '../ui.jsx'
 
 export default function Product({ pid }) {
   const product = useApi(`/api/products/${pid}`)
   const [shown, setShown] = useState(0)
   if (product.error) return <Alert>{product.error}</Alert>
-  if (!product.data) return <span className="spinner" />
+  if (!product.data) return <Loading />
   const p = product.data
   const photo = p.photos[Math.min(shown, p.photos.length - 1)] || ''
   const [company, tone] = companyStatus(p.seller)
+  const stock = !photo && stockPhoto(p.id)
 
   return (
     <>
@@ -26,6 +27,12 @@ export default function Product({ pid }) {
       <div className="mb-10 mt-4 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
           <div className="card aspect-[4/3] overflow-hidden"><ProductImage owner={p.id} photo={photo} name={p.name} model={p.model} category={p.category} /></div>
+          {stock && (
+            <p className="small mt-2">
+              Representative photo, not this company&apos;s own product. {stock.shows}.{' '}
+              <a className="link" href={stock.page} target="_blank" rel="noreferrer">Photo: {stock.author}, {stock.license}</a>
+            </p>
+          )}
           {p.photos.length > 1 && (
             <div className="mt-3 flex gap-2">
               {p.photos.map((f, i) => (
@@ -41,9 +48,9 @@ export default function Product({ pid }) {
         <div>
           <div className="small">{p.category_label}{p.model && ` · Model ${p.model}`}{p.sample && ' · Sample product'}</div>
           <h1 className="page-title mt-1">{p.name}</h1>
-          <p className="mt-3 max-w-2xl">{p.summary}</p>
+          <p className="mt-3 max-w-[60ch]">{p.summary}</p>
 
-          <dl className="card mt-5 grid gap-x-6 gap-y-4 p-5 sm:grid-cols-3">
+          <dl className="ruled mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
             <Fact label="Price" strong>{p.unit_price_inr ? `${rupees(p.unit_price_inr)} ${p.unit}` : 'Not given'}</Fact>
             <Fact label="Yearly running cost">{p.running_cost_per_year_inr ? rupees(p.running_cost_per_year_inr) : 'None given'}</Fact>
             <Fact label="Compared with reference item">{p.price_item || 'Not given'}</Fact>
@@ -52,7 +59,7 @@ export default function Product({ pid }) {
             <Fact label="Delivers to">{p.delivery_area || 'Not given'}</Fact>
           </dl>
 
-          <div className="card mt-4 p-5">
+          <div className="ruled mt-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="small">Sold by</div>

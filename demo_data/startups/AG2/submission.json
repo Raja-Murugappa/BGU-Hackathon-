@@ -60,6 +60,15 @@
       "evidence_files": [
         "consent_form_sample.pdf"
       ]
+    },
+    "R-07": {
+      "claim": "We hold patent 400791",
+      "claimed_values": {
+        "patent_no": "400791"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
     }
   },
   "cost_sheet": {

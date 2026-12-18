@@ -65,7 +65,7 @@ def cross_check(startup: dict, cards: list[dict], slots: list[dict], stored: dic
                 continue
             card = next((i for i in slot["linked"] if key in [c["metric"] for c in by_id[i]["conditions"]]),
                         slot["linked"][0] if slot["linked"] else "")
-            out.append({"card_id": card, "slot": slot["key"], "file": name,
+            out.append({"card_id": card, "slot": slot["key"], "file": name, "key": key,
                         "reason": f"{labels.get(key, key)}: '{value}' was not found in {slot['title']}"})
     return out
 
@@ -117,14 +117,15 @@ def agent_startup(problem: dict, startup: dict, cards: list[dict], slots: list[d
         answers[cid] = {"claim": claim or f"{len(proof)} document(s) uploaded", "claimed_values": claimed, "evidence_files": proof}
 
     extra = [Finding(card_id=p["card_id"], status="not_met", reason=p["reason"], evidence_file=p["file"],
-                     agent="Intake agent", code="value_not_found") for p in cross_check(startup, cards, slots, stored)]
+                     agent="Intake agent", code="value_not_found") for p in cross_check(startup, cards, slots, stored)
+             if p["key"] != "patent_no"]                 # the patent agent reports this one itself
     details = startup["details"]
     company = data.find("companies", "cin", details.get("cin", ""))
     return {**details, "startup_id": startup["id"], "company_name": startup["company_name"],
             "incorporated": company["incorporated"] if company else details.get("incorporated", ""),
             "documents": texts, "images": images, "readings": readings, "answers": answers, "cost_sheet": startup["cost"],
             "proposal": startup["proposal"], "application": "", "records_complete": problem["records_complete"],
-            "extra_findings": extra}
+            "extra_findings": extra, "label": startup.get("label", "")}
 
 
 def check_problem(problem_id: str, use_llm: bool, startup_ids: list[str] | None = None) -> dict:

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { go } from '../App.jsx'
-import { Alert, Heading, Tag, useAction } from '../ui.jsx'
+import { Alert, Heading, Tag, count, useAction } from '../ui.jsx'
 
 const CHECKS = [
   ['Intake agent', 'Links each requirement to the uploaded document and typed values; flags typed values not found in the document'],
@@ -30,7 +30,7 @@ export default function Checks({ project, reload }) {
             {busy ? <><span className="spinner" /> Running checks...</> : run ? 'Run checks again' : 'Run checks'}</button>
           {run && <button className="btn-plain" onClick={() => go(`#/p/${project.id}/results`)}>See the evidence</button>}
         </>}>
-        Checks {submitted} submitted application(s) against the approved requirements.
+        Checks {count(submitted, 'submitted application')} against the approved requirements.
       </Heading>
       {project.status !== 'published' && <Alert tone="amber">Approve and publish the requirements first.</Alert>}
       {error && <Alert>{error}</Alert>}
@@ -47,7 +47,7 @@ export default function Checks({ project, reload }) {
               {run.log.map((s, i) => (
                 <tr key={i}>
                   <td>{names[s.startup_id] || s.startup_id}</td><td>{s.agent}</td>
-                  <td>{s.problems ? <Tag tone="red">{s.problems} problem(s)</Tag> : <Tag tone="green">OK</Tag>} {s.message}</td>
+                  <td>{s.problems ? <Tag tone="red">{count(s.problems, 'problem')}</Tag> : <Tag tone="green">OK</Tag>} {s.message}</td>
                 </tr>
               ))}
             </tbody>

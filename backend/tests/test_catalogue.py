@@ -3,6 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 import config
 from main import app
+from helpers import as_officer, as_startup, new_company
 
 TR1 = config.DATA / "startups" / "TR1" / "documents"
 PDF = {"datasheet": "datasheet.pdf", "licence_copy": "licence_copy.pdf", "lab_test_report": "lab_test_report.pdf",
@@ -21,11 +22,13 @@ def client():
 
 
 def register(client, name="BusTrack Kovai Pvt Ltd", **details):
+    """A new startup account, signed in, with the company's numbers typed on its profile. Returns the company."""
     numbers = {"cin": "U72900TN2020PTC101781", "dpiit_no": "DIPP152743", "gstin": "33AAPCV6802U1ZE",
                "registered_state": "Tamil Nadu"} | details
-    response = client.post("/api/sellers", json={"company_name": name, "details": numbers, "about": "Bus trackers."})
+    user = new_company(client, name)
+    response = client.put(f"/api/sellers/{user['seller_id']}", json={"company_name": name, "details": numbers, "about": "Bus trackers."})
     assert response.status_code == 200, response.text
-    return response.json()
+    return response.json() | {"username": user["username"]}
 
 
 def listed_product(client):
@@ -83,13 +86,15 @@ def test_product_checklist_checks_and_publishing(client):
 
 def test_apply_with_a_product_then_recognition(client):
     seller, pid = listed_product(client)
+    as_officer(client)
     body = {"title": "Bus tracking for Demo Town", "department": "Town transport (fictional)", "domain": "transport",
             "text": "We need live GPS tracking and panic buttons in 200 town buses, sending alerts to our control room. "
                     "Devices must meet the AIS-140 standard and keep working during power cuts.",
             "budget_inr_3yr": 2000000, "scale": "200 buses", "patent_rule": "not_needed", "deadline": "2027-03-31"}
     problem = client.post("/api/problems", json=body).json()
     client.post(f"/api/problems/{problem['id']}/publish")
-    made = client.post(f"/api/portal/problems/{problem['id']}/applications", json={"seller_id": seller["id"], "product_id": pid})
+    as_startup(client, seller["username"])
+    made = client.post(f"/api/portal/problems/{problem['id']}/applications", json={"product_id": pid})
     assert made.status_code == 200, made.text
     app_ = made.json()
     files = {s["key"]: s["file"] for s in app_["slots"]}
@@ -106,6 +111,7 @@ def test_apply_with_a_product_then_recognition(client):
     assert saved.status_code == 200 and not saved.json()["missing"], saved.text
     assert client.post(f"/api/portal/applications/{aid}/submit").status_code == 200
 
+    as_officer(client)
     assert client.post(f"/api/problems/{problem['id']}/run").status_code == 200
     client.post(f"/api/problems/{problem['id']}/choice", json={"startup_id": app_["id"], "note": "Best evidence"})
     found = [r for r in client.get("/api/recognitions").json() if r["problem_id"] == problem["id"]]
@@ -121,6 +127,7 @@ def test_sample_catalogue_and_recognitions(client):
     assert {r["startup_id"] for r in sample} == {"AG1", "ED1", "HC1", "PS1", "TR1"}
     listed = {p["id"] for p in client.get("/api/catalogue").json()}
     assert "PTR1" in listed and "PTR4" not in listed                           # TR4's company is debarred
+    as_startup(client, "tr4")                                                   # a sample company's own login
     assert client.post("/api/products/PTR4/publish").status_code == 400
     tr3 = client.get("/api/products/PTR3").json()
     licence = next(s for s in tr3["slots"] if s["key"] == "licence_copy")

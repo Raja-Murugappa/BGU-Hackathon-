@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 import config
 import llm
 from main import app
+from helpers import as_officer, new_company
 
 DOCS = config.DATA / "startups" / "TR1" / "documents"
 
@@ -16,6 +17,7 @@ def client():
 
 
 def new_problem(client, rule="preferred"):
+    as_officer(client)
     body = {"title": "Bus tracking for Demo Town", "department": "Town transport (fictional)", "domain": "transport",
             "text": "We need live GPS tracking and panic buttons in 200 town buses, sending alerts to our control room. "
                     "Devices must meet the AIS-140 standard and keep working during power cuts.",
@@ -26,6 +28,7 @@ def new_problem(client, rule="preferred"):
 
 
 def test_sample_data_is_loaded(client):
+    as_officer(client)
     listed = {p["id"]: p for p in client.get("/api/problems").json()}
     assert listed["demo-transport"]["submitted"] == 4 and listed["demo-transport"]["status"] == "published"
 
@@ -46,7 +49,8 @@ def test_new_startup_end_to_end(client):
     pid = problem["id"]
     assert all(p["id"] != pid for p in client.get("/api/portal/problems").json())   # drafts are not open to startups
     client.post(f"/api/problems/{pid}/publish")
-    app_ = client.post(f"/api/portal/problems/{pid}/applications", json={"company_name": "BusTrack Kovai Pvt Ltd"}).json()
+    new_company(client, "BusTrack Kovai Pvt Ltd")                 # a startup signs up and applies as its own company
+    app_ = client.post(f"/api/portal/problems/{pid}/applications", json={}).json()
     sid = app_["id"]
     assert client.post(f"/api/portal/applications/{sid}/submit").status_code == 400     # nothing uploaded yet
     assert app_["required_done"] == 0 and app_["missing"]
@@ -78,6 +82,7 @@ def test_new_startup_end_to_end(client):
     assert not view["missing"], view["missing"]
     assert client.post(f"/api/portal/applications/{sid}/submit").status_code == 200
 
+    as_officer(client)
     result = client.post(f"/api/problems/{pid}/run").json()
     mine = result["results"][0]
     codes = {f["code"] for f in mine["findings"]}
@@ -92,11 +97,13 @@ def test_unknown_numbers_need_a_manual_check(client):
     problem = new_problem(client)
     pid = problem["id"]
     client.post(f"/api/problems/{pid}/publish")
-    sid = client.post(f"/api/portal/problems/{pid}/applications", json={"company_name": "New Startup Pvt Ltd"}).json()["id"]
+    new_company(client, "New Startup Pvt Ltd")
+    sid = client.post(f"/api/portal/problems/{pid}/applications", json={}).json()["id"]
     import db
     startup = db.get("startups", sid)
     startup.update(details={"cin": "U72900TN2025PTC999999", "dpiit_no": "DIPP999999", "gstin": "33AAKCK1234F1ZX"}, submitted=True)
     db.put("startups", sid, startup, pid)
+    as_officer(client)
     result = client.post(f"/api/problems/{pid}/run").json()["results"][0]
     statuses = {f["card_id"]: f["status"] for f in result["findings"] if f["agent"] == "Record agent"}
     assert statuses["E-01"] == "manual" and statuses["E-02"] == "manual"
@@ -105,6 +112,7 @@ def test_unknown_numbers_need_a_manual_check(client):
 
 
 def test_records_can_be_added_and_used(client):
+    as_officer(client)
     row = client.post("/api/records/dpiit", json={"dpiit_no": "DIPP777777", "company_name": "New Startup Pvt Ltd",
                                                   "cin": "", "recognised_on": "2026-01-01", "valid_till": "2030-01-01",
                                                   "status": "Recognised"}).json()
@@ -115,6 +123,7 @@ def test_records_can_be_added_and_used(client):
 
 
 def test_answer_key(client):
+    as_officer(client)
     key = client.get("/api/answer-key").json()
     assert key["caught"] == key["total"] == 20
 

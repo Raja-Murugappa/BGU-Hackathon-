@@ -190,6 +190,23 @@
         "third_party"
       ],
       "weight": 8
+    },
+    {
+      "id": "R-07",
+      "type": "patent",
+      "text": "Patent preferred, not required",
+      "pass_condition": {
+        "patent_rule": "preferred"
+      },
+      "priority": "nice",
+      "source": "department",
+      "proof_needed": [
+        "patent_status"
+      ],
+      "check": [
+        "patent_agent"
+      ],
+      "weight": 5
     }
   ],
   "domain": "public_safety",

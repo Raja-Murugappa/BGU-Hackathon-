@@ -26,6 +26,7 @@ def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bo
         step("Skeptic agent", skeptic.run(startup, startups, findings))
         result = scoring.score(cards, findings)
         result.update(startup_id=sid, company_name=startup["company_name"],
+                      label=startup.get("label", ""),
                       findings=[f.model_dump() for f in findings],
                       cost=spec_cost.cost_breakdown(startup, problem.get("budget_inr_3yr")),
                       documents=list(startup["documents"]), proposal=startup["proposal"])

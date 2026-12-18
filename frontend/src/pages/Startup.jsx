@@ -1,83 +1,27 @@
 import { useEffect, useState } from 'react'
 import { api, fileUrl } from '../api.js'
-import { go } from '../App.jsx'
-import { Alert, ChosenBy, CompanyBadges, DOMAINS, DocumentSlot, Heading, Tag, companyStatus, day, useAction, useApi } from '../ui.jsx'
+import { useUser } from '../session.js'
+import { Alert, ChosenBy, CompanyBadges, DOMAINS, DocumentSlot, Heading, Tag, day, useAction, useApi, Loading } from '../ui.jsx'
 
+/* The startup portal: the company of the account that is logged in. Nobody else's company opens here. */
 export default function Startup({ cid }) {
-  return cid ? <Dashboard cid={cid} /> : <Choose />
-}
-
-function Choose() {
-  const list = useApi('/api/sellers')
-  const [name, setName] = useState('')
-  const [about, setAbout] = useState('')
-  const { busy, error, act } = useAction()
-  const register = (e) => {
-    e.preventDefault()
-    act('register', async () => go(`#/startup/${(await api('/api/sellers', { company_name: name, about })).id}`))
+  const user = useUser()
+  if (cid && cid !== user.seller_id) {
+    return <Alert tone="amber">That is another company. <a className="link" href="#/startup">Open my company</a>.</Alert>
   }
-  return (
-    <>
-      <Heading title="For startups">
-        Register your company once. List each product with the documents that prove what it does. When a department
-        publishes a problem, apply with one of your products: its documents, details and price are filled in for you.
-      </Heading>
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <section className="card p-5">
-          <h2 className="section-title">Register a new company</h2>
-          <p className="small mb-4">You add the registration numbers and the certificate on the next page.</p>
-          <form onSubmit={register} className="space-y-3">
-            <div>
-              <label className="label" htmlFor="name">Registered company name</label>
-              <input id="name" className="field" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} />
-            </div>
-            <div>
-              <label className="label" htmlFor="about">What the company does (optional)</label>
-              <textarea id="about" className="field h-24" maxLength={2000} value={about} onChange={(e) => setAbout(e.target.value)} />
-            </div>
-            <button className="btn" disabled={!!busy || name.trim().length < 2}>Register company</button>
-          </form>
-          {error && <div className="mt-3"><Alert>{error}</Alert></div>}
-        </section>
-
-        <section>
-          <h2 className="section-title">Already registered? Choose your company</h2>
-          <p className="small mb-3">This prototype has no login, so any company can be opened.</p>
-          {list.error && <Alert>{list.error}</Alert>}
-          {list.data && (
-            <table className="table">
-              <thead><tr><th>Company</th><th className="w-24">Products</th><th>Records</th></tr></thead>
-              <tbody>
-                {list.data.map((c) => {
-                  const [status, tone] = companyStatus(c)
-                  return (
-                    <tr key={c.id}>
-                      <td><a className="link font-medium" href={`#/startup/${c.id}`}>{c.company_name}</a>{c.sample && <span className="small"> · sample</span>}</td>
-                      <td>{c.products}</td>
-                      <td><Tag tone={tone}>{status}</Tag></td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          )}
-        </section>
-      </div>
-    </>
-  )
+  return <Dashboard cid={user.seller_id} />
 }
 
 function Dashboard({ cid }) {
   const company = useApi(`/api/sellers/${cid}`)
   const open = useApi('/api/portal/problems')
   if (company.error) return <Alert>{company.error}</Alert>
-  if (!company.data) return <span className="spinner" />
+  if (!company.data) return <Loading />
   const c = company.data
   const listed = c.products.filter((p) => p.status === 'listed')
 
   return (
     <>
-      <a className="link text-sm" href="#/startup">All companies</a>
       <Heading title={c.company_name} action={<a className="btn-plain" href={`#/company/${c.id}`}>See the public page</a>}>
         Your company profile, products and applications. {c.missing.length ? `The profile still needs: ${c.missing.join('; ')}.` : 'The profile is complete.'}
       </Heading>
@@ -126,7 +70,7 @@ function Dashboard({ cid }) {
                   <td>{p.department}</td>
                   <td>{DOMAINS[p.domain] || p.domain}</td>
                   <td className="whitespace-nowrap">{p.deadline || '-'}</td>
-                  <td><a className="link" href={`#/portal/${p.id}/${c.id}`}>Apply</a></td>
+                  <td><a className="link" href={`#/portal/${p.id}`}>Apply</a></td>
                 </tr>
               ))}
             </tbody>

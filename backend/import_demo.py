@@ -12,12 +12,13 @@ import portal
 import problems
 import products
 import recognition
+import records
 import sellers
 import slots
 import storage
 import verify
 
-VERSION = 4      # raise when the import changes, so old databases are imported again
+VERSION = 5      # raise when the import changes, so old databases are imported again
 SAMPLE_DATE = "2026-01-01T00:00:00"
 CHOSEN_DATE = "2026-12-01T10:00:00"
 # Product names written from each sample startup's proposal and datasheet (all fictional).
@@ -71,11 +72,16 @@ def catalogue_entry(sent: dict, folder, domain: str, values: dict, texts: dict) 
     storage.remove(product)
     products.save(product)
     for pdf in sorted((folder / "documents").glob("*.pdf")):
-        storage.store(product, pdf.stem, pdf.name, pdf.read_bytes())
+        if pdf.stem != "patent_status" or sent["startup_id"] != "AG2":      # not a certificate AG2 does not own
+            storage.store(product, pdf.stem, pdf.name, pdf.read_bytes())
     return seller, product
 
 
 def run():
+    records.add_missing("patents", "number", ["400791", "202641148646"])
+    records.add_missing("companies", "company_name", ["CVR College of Engineering"])
+    records.add_missing("dpiit", "company_name", ["CVR College of Engineering"])
+    records.add_missing("gst", "legal_name", ["CVR College of Engineering"])
     with open(config.DATA / "expected_results.csv", encoding="utf-8") as f:
         chosen = {row["startup_id"] for row in csv.DictReader(f) if row["expected"] == "CLEAN"}
     for name in data.DOMAINS:
@@ -108,9 +114,12 @@ def run():
                     # On the document that states it; else on the card's main document.
                     home = next((k for k in keys if verify.found_in(texts.get(k, ""), str(value))), keys[0])
                     values.setdefault(home, {})[key] = str(value)
-            seller, product = catalogue_entry(sent, folder, name, values, texts)
+            links = {}
+            if sent["startup_id"] in PRODUCT_NAMES:              # a test record gets no catalogue product
+                seller, product = catalogue_entry(sent, folder, name, values, texts)
+                links = {"seller_id": seller["id"], "product_id": product["id"]}
             startup = {"id": sent["startup_id"], "problem_id": pid, "company_name": sent["company_name"],
-                       "seller_id": seller["id"], "product_id": product["id"],
+                       **links, "label": sent.get("label", ""),
                        "details": {k: sent.get(k, "") for k, _ in portal.COMPANY_FIELDS},
                        "proposal": (folder / "proposal.txt").read_text(encoding="utf-8"), "cost": sent["cost_sheet"],
                        "values": values, "submitted": True, "created_at": problem["created_at"],

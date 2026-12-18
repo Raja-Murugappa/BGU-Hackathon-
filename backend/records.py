@@ -32,6 +32,14 @@ def _load(name: str) -> list[dict]:
     return db.rows("registry", name)
 
 
+def add_missing(name: str, column: str, values: list[str]):
+    """Rows added to a demo CSV after the database was made. Rows already there are left as they are."""
+    have = {row.get(column) for row in rows(name)}
+    for row in pd.read_csv(config.DATA / "registries" / f"{name}.csv", dtype=str).fillna("").to_dict("records"):
+        if row[column] in values and row[column] not in have:
+            save(name, row)
+
+
 def save(name: str, values: dict, row_id: str = "") -> dict:
     rows(name)
     row_id = row_id or f"{name}:{time.time_ns()}"
