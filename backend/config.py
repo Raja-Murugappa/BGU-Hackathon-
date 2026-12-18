@@ -23,6 +23,9 @@ SAMPLE_LOGINS = os.getenv("SAMPLE_LOGINS", "1") != "0"
 USE_LANGGRAPH = os.getenv("USE_LANGGRAPH", "1").strip() != "0"
 # How many graph steps may run at the same time. Lower it if the AI service hits its per-minute limit.
 GRAPH_CONCURRENCY = int(os.getenv("GRAPH_CONCURRENCY") or 4)
+# USE_INVESTIGATOR=1 lets an AI agent look into manual checks and weak proof after the checks run (needs an AI key).
+# It only writes notes for the officer; scores and ranks never change.
+USE_INVESTIGATOR = os.getenv("USE_INVESTIGATOR", "0").strip() == "1"
 
 
 def llm_key() -> str:

@@ -161,7 +161,11 @@ def check_problem(problem_id: str, use_llm: bool, startup_ids: list[str] | None 
     agent_cards = [to_agent_card(c) for c in cards]
     wanted = {"posted_text": problem["text"], "budget_inr_3yr": problem["budget_inr_3yr"], "cards": agent_cards,
               "cost_weight": problem.get("cost_weight"), "quality_bar": problem.get("quality_bar")}
-    result = evaluate(wanted, agent_cards, [agent_startup(problem, s, cards, slots, use_llm) for s in startups], use_llm)
+    agent_startups = [agent_startup(problem, s, cards, slots, use_llm) for s in startups]
+    result = evaluate(wanted, agent_cards, agent_startups, use_llm)
+    if use_llm and config.USE_INVESTIGATOR and config.llm_key():
+        from agents import investigator
+        result["investigations"] = investigator.run_all(result["results"], agent_startups, agent_cards)
     titles = {c["id"]: c["text"] for c in cards}
     result["titles"] = titles
     return result

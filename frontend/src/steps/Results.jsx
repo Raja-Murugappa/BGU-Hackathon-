@@ -13,7 +13,7 @@ export default function Results({ project, sid }) {
   const inpass = { pid: project.id, checks, reload: run.reload }
   const title = (id) => (id === 'GENERAL' ? 'General' : cards.find((c) => c.id === id)?.text || id)
   const startup = results.find((r) => r.startup_id === sid)
-  if (startup) return <Detail pid={project.id} r={startup} title={title} inpass={inpass} />
+  if (startup) return <Detail pid={project.id} r={startup} title={title} inpass={inpass} notes={run.data.investigations?.[sid]} />
 
   const passed = results.filter((r) => !r.rejected).length
   const flags = results.reduce((s, r) => s + r.red_flags.length, 0)
@@ -119,7 +119,7 @@ function Findings({ pid, sid, list, title, inpass }) {
   )
 }
 
-function Detail({ pid, r, title, inpass }) {
+function Detail({ pid, r, title, inpass, notes }) {
   const c = r.cost
   const sheet = r.documents.find((d) => d.startsWith('cost_sheet'))
   const order = { red_flag: 0, not_met: 1, manual: 2, unanswered: 3, met: 4 }
@@ -133,6 +133,8 @@ function Detail({ pid, r, title, inpass }) {
 
       <h2 className="section-title mb-2">Every check</h2>
       <Findings pid={pid} sid={r.startup_id} title={title} inpass={inpass} list={[...r.findings].sort((a, b) => order[a.status] - order[b.status])} />
+
+      {notes?.length > 0 && <Investigation pid={pid} sid={r.startup_id} notes={notes} />}
 
       <h2 className="section-title mb-2 mt-8">3-year cost</h2>
       <p className="mb-2 text-sm">One-time {lakh(c.one_time_total)} + 3 x {lakh(c.running_total_per_year)} per year = <b>{lakh(c.tco_3yr)}</b>
@@ -159,6 +161,32 @@ function Detail({ pid, r, title, inpass }) {
   )
 }
 
+
+/* What the investigator agent found about the open checks. Notes only: they never change a score or a rank. */
+const VERDICT = { supported: ['green', 'Documents back the claim'], contradicted: ['red', 'Documents contradict the claim'], unresolved: ['amber', 'Still open'] }
+
+function Investigation({ pid, sid, notes }) {
+  return (
+    <>
+      <h2 className="section-title mb-1 mt-8">Investigator notes</h2>
+      <p className="small mb-2">An AI agent looked into the open checks with read-only tools. It only writes notes: the score and rank above do not change, and every quote was found in the named file.</p>
+      <div className="grid gap-3">
+        {notes.map((n, i) => (
+          <div key={i} className="box p-3">
+            <div className="flex flex-wrap items-center gap-2"><b>{n.requirement}</b><Tag tone={VERDICT[n.verdict][0]}>{VERDICT[n.verdict][1]}</Tag></div>
+            <p className="mt-1 text-sm">{n.conclusion}</p>
+            {n.citations.map((c, j) => <div key={j} className="small">"{c.line}" in <Source pid={pid} sid={sid} file={c.file} /></div>)}
+            {n.ask_startup && <p className="mt-2 text-sm"><b>Suggested request to the startup:</b> {n.ask_startup}</p>}
+            <details className="mt-2 text-sm">
+              <summary className="cursor-pointer">How it checked ({n.tool_calls} tool {n.tool_calls === 1 ? 'call' : 'calls'})</summary>
+              <ol className="mt-1 list-decimal pl-5">{n.steps.map((s, k) => <li key={k}><code>{s.tool}({Object.values(s.args).join(', ')})</code> {s.result}</li>)}</ol>
+            </details>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
 
 /* The officer looks the patent up on InPASS and records what they saw. The app never fills in or reads that page. */
 function InPass({ pid, sid, number, checks, reload }) {

@@ -10,6 +10,7 @@ const CHECKS = [
   ['Patent agent', 'Patent owner, status and fit'],
   ['Skeptic agent', 'Names and dates across documents, hidden instructions, copied proposals'],
   ['Collusion check', 'Across applicants: shared PDF author, identical or scaled cost sheets, bids packed under the budget cap, reused test results. A manual check for the officer, never a rejection'],
+  ['Investigator (optional)', 'An AI agent with read-only tools looks into manual checks and weak proof and writes notes with verified quotes. Never changes a score or rank'],
   ['Scoring', 'Must-have requirements are gates; points = weight x strength of proof'],
   ['Report agent', 'A short reason from verified facts only'],
 ]
