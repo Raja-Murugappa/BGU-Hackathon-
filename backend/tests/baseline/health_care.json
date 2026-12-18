@@ -519,12 +519,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Sensitivity 93.1%, specificity 86.4% on 4,012 chest X-rays from 6",
        "mismatch": false,
-       "reason": "Sensitivity 93%, specificity 86% on 4,000 X-rays: confirmed by an independent source",
+       "reason": "Sensitivity 93%, specificity 86% on 4,000 X-rays: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Sensitivity 93%, specificity 86% on 4,000 X-rays: confirmed by an independent source",
+     "reason": "Sensitivity 93%, specificity 86% on 4,000 X-rays: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -781,7 +781,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Sensitivity 93.1%, specificity 86.4% on 4,012 chest X-rays from 6",
      "mismatch": false,
-     "reason": "Sensitivity 93%, specificity 86% on 4,000 X-rays: confirmed by an independent source",
+     "reason": "Sensitivity 93%, specificity 86% on 4,000 X-rays: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -998,12 +998,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Sensitivity 91.0%, specificity 84.2% on 2,500 X-rays",
        "mismatch": false,
-       "reason": "Sensitivity 91%, specificity 84%: confirmed by an independent source",
+       "reason": "Sensitivity 91%, specificity 84%: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Sensitivity 91%, specificity 84%: confirmed by an independent source",
+     "reason": "Sensitivity 91%, specificity 84%: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -1259,7 +1259,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Sensitivity 91.0%, specificity 84.2% on 2,500 X-rays",
      "mismatch": false,
-     "reason": "Sensitivity 91%, specificity 84%: confirmed by an independent source",
+     "reason": "Sensitivity 91%, specificity 84%: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -1502,12 +1502,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Sensitivity 92.0%, specificity 81.0% on 1,800 X-rays",
        "mismatch": false,
-       "reason": "Sensitivity 92%, specificity 81%: confirmed by an independent source",
+       "reason": "Sensitivity 92%, specificity 81%: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Sensitivity 92%, specificity 81%: confirmed by an independent source",
+     "reason": "Sensitivity 92%, specificity 81%: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -1780,7 +1780,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Sensitivity 92.0%, specificity 81.0% on 1,800 X-rays",
      "mismatch": false,
-     "reason": "Sensitivity 92%, specificity 81%: confirmed by an independent source",
+     "reason": "Sensitivity 92%, specificity 81%: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -1979,12 +1979,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Sensitivity 90.2%, specificity 82.5% on 3,000 X-rays",
        "mismatch": false,
-       "reason": "Sensitivity 90%, specificity 82%: confirmed by an independent source",
+       "reason": "Sensitivity 90%, specificity 82%: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Sensitivity 90%, specificity 82%: confirmed by an independent source",
+     "reason": "Sensitivity 90%, specificity 82%: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -2271,7 +2271,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Sensitivity 90.2%, specificity 82.5% on 3,000 X-rays",
      "mismatch": false,
-     "reason": "Sensitivity 90%, specificity 82%: confirmed by an independent source",
+     "reason": "Sensitivity 90%, specificity 82%: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },

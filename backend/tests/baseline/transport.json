@@ -915,12 +915,12 @@
        "evidence_level": 3,
        "evidence_quote": "Product: MW-5",
        "mismatch": false,
-       "reason": "Location every 5 s, alert in 10 s: confirmed by an independent source",
+       "reason": "Location every 5 s, alert in 10 s: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Location every 5 s, alert in 10 s: confirmed by an independent source",
+     "reason": "Location every 5 s, alert in 10 s: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -1138,7 +1138,7 @@
      "evidence_level": 3,
      "evidence_quote": "Product: MW-5",
      "mismatch": false,
-     "reason": "Location every 5 s, alert in 10 s: confirmed by an independent source",
+     "reason": "Location every 5 s, alert in 10 s: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -1807,12 +1807,12 @@
        "evidence_level": 3,
        "evidence_quote": "Product: RS-10",
        "mismatch": false,
-       "reason": "Location every 10 s, alert in 20 s: confirmed by an independent source",
+       "reason": "Location every 10 s, alert in 20 s: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Alert delay (seconds): '20' was not found in Update speed test report | Location every 10 s, alert in 20 s: confirmed by an independent source",
+     "reason": "Alert delay (seconds): '20' was not found in Update speed test report | Location every 10 s, alert in 20 s: confirmed by an accredited lab",
      "status": "not_met"
     },
     "R-02": {
@@ -2041,7 +2041,7 @@
      "evidence_level": 3,
      "evidence_quote": "Product: RS-10",
      "mismatch": false,
-     "reason": "Location every 10 s, alert in 20 s: confirmed by an independent source",
+     "reason": "Location every 10 s, alert in 20 s: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -2097,7 +2097,7 @@
    "gate_failures": [
     {
      "card_id": "R-01",
-     "reason": "Alert delay (seconds): '20' was not found in Update speed test report | Location every 10 s, alert in 20 s: confirmed by an independent source",
+     "reason": "Alert delay (seconds): '20' was not found in Update speed test report | Location every 10 s, alert in 20 s: confirmed by an accredited lab",
      "requirement": "Location every 10 seconds; panic alert reaches control room in under 30 seconds"
     },
     {

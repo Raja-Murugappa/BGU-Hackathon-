@@ -520,12 +520,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Average reading score rose 19% over 6 months in 12 schools vs. 6",
        "mismatch": false,
-       "reason": "Reading scores up 19% in 12 schools: confirmed by an independent source",
+       "reason": "Reading scores up 19% in 12 schools: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Reading scores up 19% in 12 schools: confirmed by an independent source",
+     "reason": "Reading scores up 19% in 12 schools: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -562,12 +562,12 @@
        "evidence_level": 3,
        "evidence_quote": "Offline: Full content offline, sync weekly",
        "mismatch": false,
-       "reason": "Offline, runs on 2 GB RAM phones: confirmed by an independent source",
+       "reason": "Offline, runs on 2 GB RAM phones: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Offline, runs on 2 GB RAM phones: confirmed by an independent source",
+     "reason": "Offline, runs on 2 GB RAM phones: confirmed by an accredited lab",
      "status": "met"
     },
     "R-04": {
@@ -800,7 +800,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Average reading score rose 19% over 6 months in 12 schools vs. 6",
      "mismatch": false,
-     "reason": "Reading scores up 19% in 12 schools: confirmed by an independent source",
+     "reason": "Reading scores up 19% in 12 schools: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -824,7 +824,7 @@
      "evidence_level": 3,
      "evidence_quote": "Offline: Full content offline, sync weekly",
      "mismatch": false,
-     "reason": "Offline, runs on 2 GB RAM phones: confirmed by an independent source",
+     "reason": "Offline, runs on 2 GB RAM phones: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -1541,12 +1541,12 @@
        "evidence_level": 3,
        "evidence_quote": "Offline: Yes",
        "mismatch": false,
-       "reason": "Offline on 2 GB phones: confirmed by an independent source",
+       "reason": "Offline on 2 GB phones: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Offline on 2 GB phones: confirmed by an independent source",
+     "reason": "Offline on 2 GB phones: confirmed by an accredited lab",
      "status": "met"
     },
     "R-04": {
@@ -1812,7 +1812,7 @@
      "evidence_level": 3,
      "evidence_quote": "Offline: Yes",
      "mismatch": false,
-     "reason": "Offline on 2 GB phones: confirmed by an independent source",
+     "reason": "Offline on 2 GB phones: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },

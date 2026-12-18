@@ -538,12 +538,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Water use fell 24% across 120 farms over one season vs. 40 control",
        "mismatch": false,
-       "reason": "24% water saved in a 120-farm trial: confirmed by an independent source",
+       "reason": "24% water saved in a 120-farm trial: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "24% water saved in a 120-farm trial: confirmed by an independent source",
+     "reason": "24% water saved in a 120-farm trial: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -580,12 +580,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Measured accuracy +/-2.1% across 3 soil types",
        "mismatch": false,
-       "reason": "Accuracy +/-2%: confirmed by an independent source",
+       "reason": "Accuracy +/-2%: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Accuracy +/-2%: confirmed by an independent source",
+     "reason": "Accuracy +/-2%: confirmed by an accredited lab",
      "status": "met"
     },
     "R-04": {
@@ -863,7 +863,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Water use fell 24% across 120 farms over one season vs. 40 control",
      "mismatch": false,
-     "reason": "24% water saved in a 120-farm trial: confirmed by an independent source",
+     "reason": "24% water saved in a 120-farm trial: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -887,7 +887,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Measured accuracy +/-2.1% across 3 soil types",
      "mismatch": false,
-     "reason": "Accuracy +/-2%: confirmed by an independent source",
+     "reason": "Accuracy +/-2%: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -1630,12 +1630,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: 30% saving on 60 farms",
        "mismatch": false,
-       "reason": "30% water saving: confirmed by an independent source",
+       "reason": "30% water saving: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "30% water saving: confirmed by an independent source",
+     "reason": "30% water saving: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -1672,12 +1672,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Measured accuracy +/-1.6%",
        "mismatch": false,
-       "reason": "Accuracy +/-1.5%: confirmed by an independent source",
+       "reason": "Accuracy +/-1.5%: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Accuracy +/-1.5%: confirmed by an independent source",
+     "reason": "Accuracy +/-1.5%: confirmed by an accredited lab",
      "status": "met"
     },
     "R-04": {
@@ -1953,7 +1953,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: 30% saving on 60 farms",
      "mismatch": false,
-     "reason": "30% water saving: confirmed by an independent source",
+     "reason": "30% water saving: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -1977,7 +1977,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Measured accuracy +/-1.6%",
      "mismatch": false,
-     "reason": "Accuracy +/-1.5%: confirmed by an independent source",
+     "reason": "Accuracy +/-1.5%: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -2176,12 +2176,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: 21% saving on 80 farms",
        "mismatch": false,
-       "reason": "21% water saving: confirmed by an independent source",
+       "reason": "21% water saving: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "21% water saving: confirmed by an independent source",
+     "reason": "21% water saving: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -2230,12 +2230,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Measured accuracy +/-2.9%",
        "mismatch": false,
-       "reason": "Accuracy +/-3%: confirmed by an independent source",
+       "reason": "Accuracy +/-3%: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "Accuracy +/-3%: confirmed by an independent source",
+     "reason": "Accuracy +/-3%: confirmed by an accredited lab",
      "status": "met"
     },
     "R-04": {
@@ -2511,7 +2511,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: 21% saving on 80 farms",
      "mismatch": false,
-     "reason": "21% water saving: confirmed by an independent source",
+     "reason": "21% water saving: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -2547,7 +2547,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Measured accuracy +/-2.9%",
      "mismatch": false,
-     "reason": "Accuracy +/-3%: confirmed by an independent source",
+     "reason": "Accuracy +/-3%: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },

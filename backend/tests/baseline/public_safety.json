@@ -224,7 +224,7 @@
   {
    "agent": "Scoring",
    "findings": 11,
-   "message": "Score 47.8",
+   "message": "Score 45.4",
    "problems": 0,
    "startup_id": "PS1"
   },
@@ -504,12 +504,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Accuracy 96.2% on 50,000 frames from Indian bus stands",
        "mismatch": false,
-       "reason": "96.5% accuracy on Indian bus-stand footage: confirmed by an independent source",
+       "reason": "96.5% accuracy on Indian bus-stand footage: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "96.5% accuracy on Indian bus-stand footage: confirmed by an independent source",
+     "reason": "96.5% accuracy on Indian bus-stand footage: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -598,7 +598,7 @@
     },
     "R-06": {
      "evidence_file": "client_letter.pdf",
-     "evidence_level": 3,
+     "evidence_level": 2,
      "evidence_quote": "SafeStand ran on 80 cameras at our terminal for 18 months with 99.4% uptime.",
      "findings": [
       {
@@ -606,15 +606,15 @@
        "card_id": "R-06",
        "code": "",
        "evidence_file": "client_letter.pdf",
-       "evidence_level": 3,
+       "evidence_level": 2,
        "evidence_quote": "SafeStand ran on 80 cameras at our terminal for 18 months with 99.4% uptime.",
        "mismatch": false,
-       "reason": "99.4% uptime: confirmed by an independent source",
+       "reason": "99.4% uptime: stated by a third party that is not in any registry",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "99.4% uptime: confirmed by an independent source",
+     "reason": "99.4% uptime: stated by a third party that is not in any registry",
      "status": "met"
     }
    },
@@ -679,7 +679,7 @@
     "lab_test_report.pdf",
     "workflow_description.pdf"
    ],
-   "final": 84.9,
+   "final": 82.1,
    "findings": [
     {
      "agent": "Record agent",
@@ -749,7 +749,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Accuracy 96.2% on 50,000 frames from Indian bus stands",
      "mismatch": false,
-     "reason": "96.5% accuracy on Indian bus-stand footage: confirmed by an independent source",
+     "reason": "96.5% accuracy on Indian bus-stand footage: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -806,10 +806,10 @@
      "card_id": "R-06",
      "code": "",
      "evidence_file": "client_letter.pdf",
-     "evidence_level": 3,
+     "evidence_level": 2,
      "evidence_quote": "SafeStand ran on 80 cameras at our terminal for 18 months with 99.4% uptime.",
      "mismatch": false,
-     "reason": "99.4% uptime: confirmed by an independent source",
+     "reason": "99.4% uptime: stated by a third party that is not in any registry",
      "red_flag": false,
      "status": "met"
     }
@@ -822,14 +822,14 @@
    "manual_checks": [],
    "max_points": 61.0,
    "penalty": 0,
-   "points": 47.8,
+   "points": 45.4,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from SafeStand Vision Pvt Ltd\n\nProven video analytics with operator review and India-only hosting.\n",
-   "quality": 78.4,
+   "quality": 74.4,
    "rank": 1,
    "red_flags": [],
    "rejected": false,
    "report": "Meets all must-have cards; 9 of 11 claims verified, including: Detection accuracy >= 95% on Indian test data; Total 3-year cost within Rs 30 lakh.\nNo red flags found.",
-   "score": 47.8,
+   "score": 45.4,
    "startup_id": "PS1",
    "trust_score": 0.74,
    "verified_claims": 9
@@ -954,12 +954,12 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Accuracy 95.3% on Indian footage",
        "mismatch": false,
-       "reason": "95.5% accuracy: confirmed by an independent source",
+       "reason": "95.5% accuracy: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "95.5% accuracy: confirmed by an independent source",
+     "reason": "95.5% accuracy: confirmed by an accredited lab",
      "status": "met"
     },
     "R-02": {
@@ -1210,7 +1210,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Accuracy 95.3% on Indian footage",
      "mismatch": false,
-     "reason": "95.5% accuracy: confirmed by an independent source",
+     "reason": "95.5% accuracy: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
     },
@@ -2338,15 +2338,15 @@
   "cost_score": 100.0,
   "cost_weight": 0.3,
   "fallback": null,
-  "final": 84.9,
+  "final": 82.1,
   "gap": null,
   "notes": [],
   "on_hold": [],
-  "quality": 78.4,
+  "quality": 74.4,
   "quality_bar": 50,
   "reason": "Meets all must-have cards; 9 of 11 claims verified, including: Detection accuracy >= 95% on Indian test data; Total 3-year cost within Rs 30 lakh.\nNo red flags found.",
   "runner_up": null,
-  "score": 47.8,
+  "score": 45.4,
   "stability": {
    "changes": [],
    "stable": true,

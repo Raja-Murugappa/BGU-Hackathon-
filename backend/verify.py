@@ -79,7 +79,7 @@ def cross_check(startup: dict, cards: list[dict], slots: list[dict], stored: dic
     return out
 
 
-def agent_startup(problem: dict, startup: dict, cards: list[dict], slots: list[dict]) -> dict:
+def agent_startup(problem: dict, startup: dict, cards: list[dict], slots: list[dict], use_llm: bool = False) -> dict:
     stored = storage.files(startup)
     texts = {name: text for name, text in stored.values() if text}
     images = [name for name, text in stored.values() if not text]
@@ -133,6 +133,7 @@ def agent_startup(problem: dict, startup: dict, cards: list[dict], slots: list[d
             "incorporated": company["incorporated"] if company else details.get("incorporated", ""),
             "documents": texts, "images": images, "readings": readings, "answers": answers, "cost_sheet": startup["cost"],
             "proposal": startup["proposal"], "application": "", "records_complete": problem["records_complete"],
+            "ai_reader": use_llm,
             "extra_findings": extra}
 
 
@@ -145,7 +146,7 @@ def check_problem(problem_id: str, use_llm: bool, startup_ids: list[str] | None 
     agent_cards = [to_agent_card(c) for c in cards]
     wanted = {"posted_text": problem["text"], "budget_inr_3yr": problem["budget_inr_3yr"], "cards": agent_cards,
               "cost_weight": problem.get("cost_weight"), "quality_bar": problem.get("quality_bar")}
-    result = evaluate(wanted, agent_cards, [agent_startup(problem, s, cards, slots) for s in startups], use_llm)
+    result = evaluate(wanted, agent_cards, [agent_startup(problem, s, cards, slots, use_llm) for s in startups], use_llm)
     titles = {c["id"]: c["text"] for c in cards}
     result["titles"] = titles
     return result

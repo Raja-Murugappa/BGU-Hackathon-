@@ -87,24 +87,22 @@ def budget_card(card, startup, problem) -> list[Finding]:
 
 
 # ---------------- battery ----------------
-# How a datasheet states the battery, e.g. "Battery: 5,000 mAh" and "Average current on battery: 300 mA".
-BATTERY_RE = {"capacity_mah": r"Battery[^\n:]*:\s*([\d,]+)\s*mAh", "current_ma": r"Average current[^:]*:\s*([\d.]+)\s*mA"}
+BATTERY_RE = docs.reader.BATTERY_RE        # the exact datasheet patterns, still used by verify.stated()
 
 
 def battery_card(card, startup, answer) -> list[Finding]:
     """Physics check: hours = capacity (mAh) / average current (mA)."""
-    capacity_re, current_re = BATTERY_RE["capacity_mah"], BATTERY_RE["current_ma"]
-    file, text = next(((f, t) for f, t in startup["documents"].items() if re.search(capacity_re, t)),
-                      ("", ""))
-    capacity, current = re.search(capacity_re, text), re.search(current_re, text)
+    file = next((f for f in startup["documents"] if docs.facts(startup, f)["capacity_mah"]), "")
+    found = docs.facts(startup, file) if file else {"capacity_mah": None, "current_ma": None}
     metric, rule = next(iter(card["pass_condition"].items()))
     claim = answer["claimed_values"].get(metric)
-    if not (capacity and current) and set(answer["evidence_files"]) & set(startup.get("images", [])):
+    readable = found["capacity_mah"] and found["current_ma"]
+    if not readable and set(answer["evidence_files"]) & set(startup.get("images", [])):
         return [needs_review(card, sorted(set(answer["evidence_files"]) & set(startup["images"]))[0])]
-    if not (capacity and current):
+    if not readable:
         return [make(card, "not_met", "Datasheet does not give battery capacity and current, so the claim cannot be checked",
                      0, file, "", "no_proof")]
-    mah, ma = float(capacity.group(1).replace(",", "")), float(current.group(1))
+    mah, ma = float(found["capacity_mah"]), float(found["current_ma"])
     unit = "months" if metric == "battery_months" else "hours"
     real = mah / ma / (24 * 30 if unit == "months" else 1)
     evidence = f"Battery {mah:,.0f} mAh, average current {ma:g} mA"
@@ -135,9 +133,10 @@ def licence_card(card, startup, answer) -> list[Finding]:
     if row["holder"] != startup["company_name"]:
         return [make(card, "red_flag", f"{number} is held by {row['holder']}", 0, "licences.csv", evidence,
                      "licence_holder", red_flag=True)]
-    offered = answer["claimed_values"].get("model") or data.field(
-        startup["documents"].get("datasheet.pdf", "") or "\n".join(
-            t for f, t in startup["documents"].items() if "licence" not in f.lower()), "Model")
+    offered = answer["claimed_values"].get("model") or next(
+        (m for f in (["datasheet.pdf"] if "datasheet.pdf" in startup["documents"] else
+                     [f for f in startup["documents"] if "licence" not in f.lower()])
+         if (m := docs.facts(startup, f)["model"])), "")
     if offered and offered != row["product_model"]:
         return [make(card, "red_flag", f"Certificate {number} is for model {row['product_model']}, but the offered "
                      f"device is {offered}", 0, "licences.csv", evidence, "licence_model", red_flag=True)]
@@ -179,7 +178,7 @@ def split_evidence(card, startup, files):
         if text is None:
             bad.append(make(card, "not_met", f"{file} was listed but not uploaded", 0, file, "", "missing_file"))
             continue
-        problem = docs.problem_with(text, startup)
+        problem = docs.problem_with(startup, file)
         if problem:
             code, reason, evidence = problem
             bad.append(make(card, "red_flag", f"{reason}. This proof is not counted.", 0, file, evidence, code, red_flag=True))
@@ -192,14 +191,15 @@ def lab_card(card, startup, answer) -> list[Finding]:
     good, out = split_evidence(card, startup, answer["evidence_files"])
     if not good:
         return out or [make(card, "not_met", "No lab report uploaded", 0, "", "", "no_proof")]
-    text = startup["documents"][good[0]]
-    number = data.field(text, "Lab accreditation no.")
+    text, found = startup["documents"][good[0]], docs.facts(startup, good[0])
+    number = found["lab_no"]
     if number and not data.find("labs", "accreditation_no", number) and not startup.get("records_complete", True):
         return out + [not_in_records(card, f"lab number {number}", good[0])]
-    if docs.lab_of(text):
-        return out + [make(card, "met", f"Report is from an accredited lab ({number})", 3, good[0], data.quote(text, number))]
+    if docs.lab_of(found):
+        return out + [make(card, "met", f"Report is from an accredited lab ({number})", 3, good[0],
+                           data.quote(text, number) or found["quotes"].get("lab_no", ""))]
     return out + [make(card, "not_met", f"Lab {number or '(no number)'} is not in the accredited lab list", 1, good[0],
-                       data.quote(text, "Issued by"), "unaccredited_lab")]
+                       found["quotes"].get("issuer") or data.quote(text, "Issued by"), "unaccredited_lab")]
 
 
 # ---------------- numbers and features ----------------
@@ -211,22 +211,22 @@ def value_card(card, startup, answer) -> list[Finding]:
 
     text_of = startup["documents"]
     if not card["pass_condition"]:              # free-text requirement: a supporting document is enough
-        best = max(good, key=lambda f: docs.level_of(f, text_of[f]))
-        level = docs.level_of(best, text_of[best])
+        best = max(good, key=lambda f: docs.level_of(startup, f))
+        level = docs.level_of(startup, best)
         return out + [make(card, "met", f"{answer['claim']}: a document supports it", level, best)]
-    level, failures, shown = 3, [], []
+    level, failures, shown, unread = 3, [], [], []
     for metric, rule in card["pass_condition"].items():
         claim = answer["claimed_values"].get(metric)
 
         if not isinstance(rule, dict):          # yes/no or text requirement: a document must back it
             if metric == "data_region":
-                region = next((data.field(text_of[f], "Data centre region") for f in good), "") or claim
+                region = next((r for f in good if (r := docs.facts(startup, f)["data_region"])), "") or claim
                 if region != rule:
                     return out + [make(card, "red_flag", f"Data is stored in {region}, not {rule}", 0, good[0],
                                        data.quote(text_of[good[0]], "region"), "data_outside_india", red_flag=True)]
             elif not (claim == rule or (isinstance(claim, str) and str(rule).lower() in claim.lower())):
                 failures.append(f"{metric}: claimed {claim}")
-            level = min(level, max(docs.level_of(f, text_of[f]) for f in good))
+            level = min(level, max(docs.level_of(startup, f) for f in good))
             shown.append((good[0], data.quote(text_of[good[0]], metric.split("_")[0])))
             continue
 
@@ -238,9 +238,9 @@ def value_card(card, startup, answer) -> list[Finding]:
         for file in good:
             value, line = docs.read(startup, file, metric)
             if value is not None:
-                found.append((docs.level_of(file, text_of[file]), value, file, line))
-        if not found:
-            failures.append(f"no document states {metric}")
+                found.append((docs.level_of(startup, file), value, file, line))
+        if not found:                           # uploaded, but the value could not be read: a person checks
+            unread.append(metric.replace("_", " "))
             continue
         tolerance = config.TOLERANCE_HIGHER if higher_is_better else config.TOLERANCE_LOWER
         for _, value, file, line in found:      # claim against every document
@@ -262,8 +262,14 @@ def value_card(card, startup, answer) -> list[Finding]:
     file, line = shown[0] if shown else (good[0], "")
     if failures:
         out.append(make(card, "not_met", "Does not pass: " + "; ".join(failures), 0, file, line, "spec_fail"))
-    elif not any(f.code == "claim_mismatch" for f in out):
-        how = {3: "confirmed by an independent source", 2: "cross-checked", 1: "shown only in the startup's own file"}
+    elif any(f.code == "claim_mismatch" for f in out):
+        pass
+    elif unread:
+        out.append(make(card, "manual", f"Could not read {', '.join(unread)} in {', '.join(good)}: a person must "
+                        f"check the document", 0, good[0], "", "value_unreadable"))
+    else:
+        how = {3: "confirmed by an accredited lab", 2: "stated by a third party that is not in any registry",
+               1: "shown only in the startup's own file"}
         out.append(make(card, "met", f"{answer['claim']}: {how[level]}", level, file, line))
     return out
 

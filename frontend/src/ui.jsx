@@ -4,7 +4,7 @@ import { api, docUrl, fileUrl } from './api.js'
 export const lakh = (value) => (value == null ? 'not given' : `Rs ${(value / 100000).toFixed(2)} lakh`)
 export const rupees = (value) => `Rs ${Math.round(value).toLocaleString('en-IN')}`
 export const day = (iso) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-export const LEVELS = ['claim only', 'startup’s own document', 'checked against records', 'independent test or client']
+export const LEVELS = ['claim only', 'startup’s own document', 'third party, not in any registry', 'accredited lab, confirmed in registry']
 export const DOMAINS = { agriculture: 'Agriculture', education: 'Education', public_safety: 'Public safety', transport: 'Transport', health_care: 'Health care', other: 'Other' }
 
 /* Colour is used only for meaning, and always with a word. */

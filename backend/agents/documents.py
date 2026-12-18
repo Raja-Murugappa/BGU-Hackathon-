@@ -1,21 +1,16 @@
-"""Shared helpers: is a document trustworthy, and what numbers does it state?"""
+"""Shared helpers: is a document trustworthy, and what does it state? The facts come from agents/reader.py."""
 import re
 from datetime import date
 import config
 import data_loader as data
+from agents import reader
 
-# Patterns that pick a number out of a document, per value in a card's pass condition.
-PATTERNS = {
-    "water_saving_pct": [r"fell ([\d.]+)%", r"([\d.]+)%[\w ]{0,20}sav"],
-    "accuracy_pct": [r"\+/-\s*([\d.]+)%", r"accuracy:?\s*([\d.]+)%"],
-    "sensitivity_pct": [r"sensitivity ([\d.]+)%"],
-    "specificity_pct": [r"specificity ([\d.]+)%"],
-    "improvement_pct": [r"rose ([\d.]+)%", r"([\d.]+)% improvement"],
-    "update_s": [r"update rate:\s*([\d.]+)\s*s"],
-    "alert_latency_s": [r"latency\s*([\d.]+)\s*s"],
-    "uptime_pct": [r"([\d.]+)% uptime"],
-    "min_ram_gb": [r"minimum ram:\s*([\d.]+)\s*gb"],
-}
+PATTERNS = reader.PATTERNS       # the exact patterns, still used by verify.stated()
+
+
+def facts(startup: dict, file: str) -> dict:
+    """What one uploaded document says. The AI model reads it too when the run allows AI."""
+    return reader.read(startup["documents"].get(file, ""), ai=startup.get("ai_reader", False))
 
 
 def generic_pattern(metric: str) -> str:
@@ -25,11 +20,15 @@ def generic_pattern(metric: str) -> str:
 
 
 def read(startup: dict, file: str, metric: str):
-    """What a document says: a verified Claude reading if there is one, else the text patterns."""
+    """(value, quoted line) a document states for a metric, or (None, "").
+    A value the startup typed and the document contains comes first, then the reader's facts."""
     found = startup.get("readings", {}).get(file, {}).get(metric)
     if found:
         return found["value"], found["quote"]
-    return number(startup["documents"][file], metric)
+    found = facts(startup, file)["values"].get(metric)
+    if found:
+        return found["value"], found["quote"]
+    return (None, "") if metric in PATTERNS else number(startup["documents"][file], metric)
 
 
 def number(text: str, metric: str):
@@ -43,46 +42,76 @@ def number(text: str, metric: str):
     return None, ""
 
 
-def named_companies(text: str) -> list[str]:
+def company_core(name: str) -> str:
+    """A company name without legal words, case or punctuation: "Kovai Soil Sense Pvt. Ltd." -> "kovai soil sense"."""
+    name = re.sub(r"\((?:fictional|fictional startup)\)", " ", name.lower())
+    name = re.sub(r"[^a-z0-9]+", " ", name)
+    name = re.sub(r"\b(?:private|pvt|limited|ltd|llp|inc|co)\b", " ", name)
+    return " ".join(name.split())
+
+
+def same_company(a: str, b: str) -> bool:
+    a, b = company_core(a), company_core(b)
+    return bool(a and b) and (a == b or f" {a} " in f" {b} " or f" {b} " in f" {a} ")
+
+
+def is_self(issuer: str, startup: dict) -> bool:
+    """True when the startup issued the document itself."""
+    return "(fictional startup)" in issuer or same_company(issuer, startup["company_name"])
+
+
+def named_companies(found: dict) -> list[str]:
     """Every company the document says it is about."""
-    names = [data.field(text, label) for label in ("Tested for", "Conducted for", "Company", "About")]
-    issuer = data.field(text, "Issued by")
-    if "(fictional startup)" in issuer:
-        names.append(issuer.replace("(fictional startup)", "").strip())
+    names = list(found["issued_for"])
+    if "(fictional startup)" in found["issuer"]:
+        names.append(found["issuer"].replace("(fictional startup)", "").strip())
     return [n for n in names if n]
 
 
-def doc_date(text: str):
+def doc_date(found: dict):
     try:
-        return date.fromisoformat(data.field(text, "Report date") or data.field(text, "Date"))
-    except ValueError:
+        return date.fromisoformat(found["date"])
+    except (TypeError, ValueError):
         return None
 
 
-def lab_of(text: str):
+def lab_of(found: dict):
     """The accredited lab row for a report, or None if the lab is not accredited."""
-    lab = data.find("labs", "accreditation_no", data.field(text, "Lab accreditation no."))
-    if not lab or lab["lab_name"] != data.field(text, "Issued by"):
+    lab = data.find("labs", "accreditation_no", found["lab_no"])
+    if not lab or " ".join(lab["lab_name"].lower().split()) != " ".join(found["issuer"].lower().split()):
         return None
-    return lab if date.fromisoformat(lab["valid_till"]) >= (doc_date(text) or config.AS_OF) else None
+    return lab if date.fromisoformat(lab["valid_till"]) >= (doc_date(found) or config.AS_OF) else None
 
 
-def problem_with(text: str, startup: dict):
+def problem_with(startup: dict, file: str):
     """A reason this document cannot be used as proof: (code, reason, quote) or None."""
-    for name in named_companies(text):
-        if name.lower() != startup["company_name"].lower():
-            return "name_mismatch", f"Issued for '{name}', not {startup['company_name']}", data.quote(text, name)
-    when = doc_date(text)
+    found, text = facts(startup, file), startup["documents"].get(file, "")
+    for name in named_companies(found):
+        if not same_company(name, startup["company_name"]):
+            return ("name_mismatch", f"Issued for '{name}', not {startup['company_name']}",
+                    data.quote(text, name) or found["quotes"].get("issued_for", ""))
+    when = doc_date(found)
+    quote = data.quote(text, str(when)) or found["quotes"].get("date", "")
     if when and startup.get("incorporated") and when < date.fromisoformat(startup["incorporated"]):
-        return ("date_before_incorporation", f"Dated {when}, before the company existed ({startup['incorporated']})",
-                data.quote(text, str(when)))
+        return "date_before_incorporation", f"Dated {when}, before the company existed ({startup['incorporated']})", quote
     if when and when > config.AS_OF:
-        return "future_date", f"Dated {when}, which is in the future", data.quote(text, str(when))
+        return "future_date", f"Dated {when}, which is in the future", quote
     return None
 
 
-def level_of(filename: str, text: str) -> int:
-    """3 = accredited lab or government/client letter, 1 = the startup's own file."""
-    if (data.field(text, "Lab accreditation no.") and lab_of(text)) or filename.startswith("client_letter"):
+def level_from(found: dict, startup: dict) -> int:
+    """How strong a document is as proof, from WHO wrote it (never from the file or upload slot name).
+    3 = an accredited lab, confirmed in the lab registry (number, lab name and validity)
+    2 = someone other than the startup, naming the startup, but not in any registry (a client letter)
+    1 = the startup's own document, or one whose author cannot be told"""
+    if found["lab_no"] and lab_of(found):
         return 3
+    issuer = found["issuer"]
+    if issuer and not is_self(issuer, startup) and any(same_company(n, startup["company_name"])
+                                                       for n in found["issued_for"]):
+        return 2
     return 1
+
+
+def level_of(startup: dict, file: str) -> int:
+    return level_from(facts(startup, file), startup)

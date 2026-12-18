@@ -33,7 +33,7 @@ def run(startup: dict, others: list[dict], already: list[Finding]) -> list[Findi
     # Name and date checks on files that no requirement card already flagged.
     seen = {(f.code, f.evidence_file) for f in already}
     for file, text in startup["documents"].items():
-        problem = docs.problem_with(text, startup)
+        problem = docs.problem_with(startup, file)
         if problem and (problem[0], file) not in seen:
             add(problem[0], problem[1], file, problem[2])
 
