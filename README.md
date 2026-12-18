@@ -190,7 +190,7 @@ The sample problems and startups load by themselves when the backend starts.
 | 7 | Pick a startup, write a note, **Mark as final choice** | The checks suggest, a person decides. |
 | 8 | Open **Recognition** | The choice is public, the officer's note is not. |
 
-The sample data has 20 startups with problems hidden in them on purpose, such as a fake DPIIT number, a patent owned by another company and a banned company. The tests confirm that all 20 expected results match.
+The sample data has 61 startups on 10 problems (about half with complete proof, the rest with gaps or problems hidden on purpose, such as a fake DPIIT number, a patent owned by another company and a banned company). The tests confirm that all 61 expected results match.
 
 ## Project folders
 

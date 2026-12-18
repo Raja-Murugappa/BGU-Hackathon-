@@ -30,7 +30,9 @@ export default function Product({ pid }) {
           {stock && (
             <p className="small mt-2">
               Representative photo, not this company&apos;s own product. {stock.shows}.{' '}
-              <a className="link" href={stock.page} target="_blank" rel="noreferrer">Photo: {stock.author}, {stock.license}</a>
+              {stock.page
+                ? <a className="link" href={stock.page} target="_blank" rel="noreferrer">Photo: {stock.author}, {stock.license}</a>
+                : <>Photo: {stock.author}, {stock.license}</>}
             </p>
           )}
           {p.photos.length > 1 && (

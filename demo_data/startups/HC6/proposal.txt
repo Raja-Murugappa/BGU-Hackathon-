@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from Salem ChestCare Pvt Ltd
+
+A licensed TB reading aid that runs on one server inside the health centre. Doctors see a risk score and a heat map and sign off every case.

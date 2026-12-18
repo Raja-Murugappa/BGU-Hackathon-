@@ -1,0 +1,82 @@
+{
+  "startup_id": "HA4",
+  "problem_id": "HA-2026-01",
+  "company_name": "AnemiAI Diagnostics Pvt Ltd",
+  "cin": "U72900TN2024PTC108357",
+  "dpiit_no": "DIPP162871",
+  "gstin": "33ABVCA4120S1Z4",
+  "udyam_no": "UDYAM-TN-03-1005917",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2024-01-15",
+  "answers": {
+    "R-01": {
+      "claim": "Sensitivity 88%, specificity 83% on 2,500 women",
+      "claimed_values": {
+        "sensitivity_pct": 88,
+        "specificity_pct": 83
+      },
+      "evidence_files": [
+        "clinical_validation_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Licence applied for",
+      "claimed_values": {
+        "licence_no": null
+      },
+      "evidence_files": []
+    },
+    "R-04": {
+      "claim": "ABDM-compatible export",
+      "claimed_values": {
+        "abdm": true
+      },
+      "evidence_files": [
+        "integration_proof.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "AI flags, doctor confirms",
+      "claimed_values": {
+        "human_final": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Works at the centre without internet",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Smartphone screening kit",
+        "qty": 40,
+        "unit_price_inr": 30000
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 150000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 120000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

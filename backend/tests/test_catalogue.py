@@ -124,7 +124,7 @@ def test_apply_with_a_product_then_recognition(client):
 
 def test_sample_catalogue_and_recognitions(client):
     sample = [r for r in client.get("/api/recognitions").json() if r["sample"]]
-    assert {r["startup_id"] for r in sample} == {"AG1", "ED1", "HC1", "PS1", "TR1"}
+    assert {r["startup_id"] for r in sample} == {"AG1", "ED1", "HC1", "PS1", "TR1", "AP1", "ES1", "HA1", "PW1", "TD1"}
     listed = {p["id"] for p in client.get("/api/catalogue").json()}
     assert "PTR1" in listed and "PTR4" not in listed                           # TR4's company is debarred
     as_startup(client, "tr4")                                                   # a sample company's own login

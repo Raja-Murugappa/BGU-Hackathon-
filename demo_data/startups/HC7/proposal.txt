@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from Trichy PulmoVision Pvt Ltd
+
+TB screening tuned on scans from tertiary hospitals. It works without internet and exports reports in the national health record format.

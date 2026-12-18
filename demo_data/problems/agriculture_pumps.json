@@ -1,0 +1,194 @@
+{
+  "problem_id": "AP-2026-01",
+  "domain": "agriculture",
+  "title": "Agriculture: remote control for 300 borewell pumps",
+  "department": "Sample District Rural Electricity and Agriculture Office (fictional)",
+  "posted_text": "Farmers in 40 villages leave borewell pumps running too long, which wastes electricity and groundwater. We want an SMS-and-app controller that lets a farmer start or stop a pump from far away and cuts it off when the water runs low. About 300 pumps. Budget about Rs 18 lakh, including 3 years of running cost.",
+  "budget_inr_3yr": 1800000,
+  "scale": "300 borewell pumps",
+  "cards": [
+    {
+      "id": "E-01",
+      "type": "eligibility",
+      "text": "Company is registered and active",
+      "pass_condition": "CIN found in company registry with status Active",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "cin"
+      ],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-02",
+      "type": "eligibility",
+      "text": "Valid DPIIT startup recognition",
+      "pass_condition": "DPIIT number found, name matches, not expired",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "dpiit_no"
+      ],
+      "check": [
+        "registry:dpiit"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-03",
+      "type": "eligibility",
+      "text": "GST registration active, legal name matches",
+      "pass_condition": "GSTIN valid format and checksum, found, Active, name matches",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "gstin"
+      ],
+      "check": [
+        "format:gstin",
+        "registry:gst"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-04",
+      "type": "eligibility",
+      "text": "Not blacklisted or debarred",
+      "pass_condition": "Not in blacklist during current date",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:blacklist"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-05",
+      "type": "eligibility",
+      "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+      "pass_condition": "Company state = Tamil Nadu",
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "R-01",
+      "type": "goal",
+      "text": "A remote stop command reaches the pump controller within 30 seconds",
+      "pass_condition": {
+        "alert_latency_s": {
+          "max": 30
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "lab_test_report"
+      ],
+      "check": [
+        "spec_compare",
+        "third_party"
+      ],
+      "weight": 25
+    },
+    {
+      "id": "R-02",
+      "type": "budget",
+      "text": "Total 3-year cost within Rs 18 lakh for 300 pumps",
+      "pass_condition": {
+        "tco_3yr_inr": {
+          "max": 1800000
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "cost_sheet"
+      ],
+      "check": [
+        "cost_math",
+        "reference_prices"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-03",
+      "type": "deployment",
+      "text": "Uptime at least 98% in past deployments",
+      "pass_condition": {
+        "uptime_pct": {
+          "min": 98
+        }
+      },
+      "priority": "should",
+      "source": "department",
+      "proof_needed": [
+        "client_letter"
+      ],
+      "check": [
+        "third_party"
+      ],
+      "weight": 10
+    },
+    {
+      "id": "R-04",
+      "type": "deployment",
+      "text": "Works by SMS when there is no internet",
+      "pass_condition": {
+        "offline": true
+      },
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [
+        "demo_video_or_photos"
+      ],
+      "check": [
+        "feature_shown"
+      ],
+      "weight": 8
+    },
+    {
+      "id": "R-05",
+      "type": "deployment",
+      "text": "App and SMS in Tamil",
+      "pass_condition": {
+        "languages_include": "Tamil"
+      },
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [
+        "screenshots"
+      ],
+      "check": [
+        "feature_shown"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "R-06",
+      "type": "patent",
+      "text": "Patent preferred, not required",
+      "pass_condition": {
+        "patent_rule": "preferred"
+      },
+      "priority": "nice",
+      "source": "department",
+      "proof_needed": [
+        "patent_status"
+      ],
+      "check": [
+        "patent_agent"
+      ],
+      "weight": 5
+    }
+  ],
+  "note": "Fictional sample problem for a hackathon demo."
+}

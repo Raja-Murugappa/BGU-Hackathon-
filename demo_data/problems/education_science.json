@@ -1,0 +1,216 @@
+{
+  "problem_id": "ES-2026-01",
+  "domain": "education",
+  "title": "Education: science experiments app for classes 6-8",
+  "department": "Sample Block Education Office - Upper Primary (fictional)",
+  "posted_text": "Students in classes 6 to 8 in our 120 government schools find science hard because labs are poor. We want a low-cost app of simple experiments that works offline on cheap phones. Children's data must be protected. Budget Rs 20 lakh for 3 years.",
+  "budget_inr_3yr": 2000000,
+  "scale": "120 schools",
+  "cards": [
+    {
+      "id": "E-01",
+      "type": "eligibility",
+      "text": "Company is registered and active",
+      "pass_condition": "CIN found in company registry with status Active",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "cin"
+      ],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-02",
+      "type": "eligibility",
+      "text": "Valid DPIIT startup recognition",
+      "pass_condition": "DPIIT number found, name matches, not expired",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "dpiit_no"
+      ],
+      "check": [
+        "registry:dpiit"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-03",
+      "type": "eligibility",
+      "text": "GST registration active, legal name matches",
+      "pass_condition": "GSTIN valid format and checksum, found, Active, name matches",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "gstin"
+      ],
+      "check": [
+        "format:gstin",
+        "registry:gst"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-04",
+      "type": "eligibility",
+      "text": "Not blacklisted or debarred",
+      "pass_condition": "Not in blacklist during current date",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:blacklist"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-05",
+      "type": "eligibility",
+      "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+      "pass_condition": "Company state = Tamil Nadu",
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "R-01",
+      "type": "goal",
+      "text": "Science scores improve by at least 12% in a school pilot",
+      "pass_condition": {
+        "improvement_pct": {
+          "min": 12
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "pilot_report"
+      ],
+      "check": [
+        "number_present",
+        "third_party",
+        "dated"
+      ],
+      "weight": 25
+    },
+    {
+      "id": "R-02",
+      "type": "budget",
+      "text": "Total 3-year cost within Rs 20 lakh",
+      "pass_condition": {
+        "tco_3yr_inr": {
+          "max": 2000000
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "cost_sheet"
+      ],
+      "check": [
+        "cost_math",
+        "reference_prices"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-03",
+      "type": "deployment",
+      "text": "Works fully offline on phones with 3 GB RAM or less",
+      "pass_condition": {
+        "offline": true,
+        "min_ram_gb": {
+          "max": 3
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "datasheet",
+        "lab_test_report"
+      ],
+      "check": [
+        "spec_compare"
+      ],
+      "weight": 10
+    },
+    {
+      "id": "R-04",
+      "type": "data",
+      "text": "Verifiable parental consent for children's data (DPDP Act)",
+      "pass_condition": {
+        "parental_consent": true
+      },
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "consent_form_sample"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 8
+    },
+    {
+      "id": "R-05",
+      "type": "content",
+      "text": "Content follows the Tamil Nadu state syllabus",
+      "pass_condition": {
+        "syllabus": "TN"
+      },
+      "priority": "should",
+      "source": "department",
+      "proof_needed": [
+        "content_map"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "R-06",
+      "type": "quality",
+      "text": "App tested by an accredited lab",
+      "pass_condition": {
+        "lab_accredited": true
+      },
+      "priority": "should",
+      "source": "department",
+      "proof_needed": [
+        "lab_test_report"
+      ],
+      "check": [
+        "lab_accreditation",
+        "dated"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "R-07",
+      "type": "patent",
+      "text": "Granted patent required: the company must own a granted patent for its solution",
+      "pass_condition": {
+        "patent_rule": "preferred"
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "patent_status"
+      ],
+      "check": [
+        "patent_agent"
+      ],
+      "weight": 10
+    }
+  ],
+  "note": "Fictional sample problem for a hackathon demo.",
+  "patent_rule": "required"
+}

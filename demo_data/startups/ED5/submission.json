@@ -1,0 +1,94 @@
+{
+  "startup_id": "ED5",
+  "problem_id": "ED-2026-01",
+  "company_name": "Tholkappiyam Learn Pvt Ltd",
+  "cin": "U72900TN2021PTC105069",
+  "dpiit_no": "DIPP157807",
+  "gstin": "33ABMCB2901Z1ZX",
+  "udyam_no": "UDYAM-TN-03-1003589",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2021-08-04",
+  "answers": {
+    "R-01": {
+      "claim": "Reading scores up 18% in 14 schools",
+      "claimed_values": {
+        "improvement_pct": 18
+      },
+      "evidence_files": [
+        "pilot_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Offline, runs on 2 GB RAM phones",
+      "claimed_values": {
+        "offline": true,
+        "min_ram_gb": 2
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Parent OTP consent",
+      "claimed_values": {
+        "parental_consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Mapped to TN syllabus classes 1-5",
+      "claimed_values": {
+        "syllabus": "TN"
+      },
+      "evidence_files": [
+        "content_map.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "Lab tested",
+      "claimed_values": {
+        "lab_accredited": true
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Read-aloud audio mode",
+      "claimed_values": {
+        "audio": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Tablet for teachers",
+        "qty": 50,
+        "unit_price_inr": 8600
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 85000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 75000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

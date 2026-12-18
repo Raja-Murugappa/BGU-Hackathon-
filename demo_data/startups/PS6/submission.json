@@ -1,0 +1,79 @@
+{
+  "startup_id": "PS6",
+  "problem_id": "PS-2026-01",
+  "company_name": "Velachery SafeWatch Pvt Ltd",
+  "cin": "U72900TN2022PTC104110",
+  "dpiit_no": "DIPP156330",
+  "gstin": "33ABUCB2477R1ZQ",
+  "udyam_no": "UDYAM-TN-03-1002910",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2022-04-14",
+  "answers": {
+    "R-01": {
+      "claim": "95.8% accuracy on Indian bus-stand footage",
+      "claimed_values": {
+        "accuracy_pct": 95.8
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Hosted in an Indian data centre",
+      "claimed_values": {
+        "data_region": "India"
+      },
+      "evidence_files": [
+        "hosting_proof.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Audit done 2026-06",
+      "claimed_values": {
+        "audit_no": "AUD-DEMO-9006"
+      },
+      "evidence_files": [
+        "audit_report.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Every alert reviewed by operator",
+      "claimed_values": {
+        "human_review": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "99.1% uptime",
+      "claimed_values": {
+        "uptime_pct": 99.1
+      },
+      "evidence_files": [
+        "client_letter.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 2,
+        "unit_price_inr": 430000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Video analytics licence x 120 cameras",
+        "amount_inr": 540000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

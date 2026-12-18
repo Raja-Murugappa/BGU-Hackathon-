@@ -86,7 +86,7 @@ export default function NewProblem({ ai, domains }) {
       <ol aria-label="What happens next" className="border-t border-deep-900">
         {NEXT.map(([title, text], i) => (
           <li key={title} className="flex gap-5 border-b border-slate-300 py-5">
-            <span aria-hidden="true" className="font-display w-10 shrink-0 text-6xl leading-none text-sun-600">{i + 1}</span>
+            <span aria-hidden="true" className="font-display w-8 shrink-0 text-2xl leading-none text-sun-600">{i + 1}</span>
             <div><h2 className="text-lg font-semibold text-deep-900">{title}</h2><p className="small">{text}</p></div>
           </li>
         ))}

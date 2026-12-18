@@ -1,0 +1,215 @@
+{
+  "problem_id": "PW-2026-01",
+  "domain": "public_safety",
+  "title": "Public safety: help button for women on night buses",
+  "department": "Sample City Women's Safety Cell (fictional)",
+  "posted_text": "Women travelling on 5 night bus routes want a way to call for help. We want an app and an in-bus button that sends an alert with live location to a control room within seconds, where a person reviews it. Alert data must stay in India. About 80 buses. Budget Rs 25 lakh for 3 years.",
+  "budget_inr_3yr": 2500000,
+  "scale": "5 routes, 80 buses",
+  "cards": [
+    {
+      "id": "E-01",
+      "type": "eligibility",
+      "text": "Company is registered and active",
+      "pass_condition": "CIN found in company registry with status Active",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "cin"
+      ],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-02",
+      "type": "eligibility",
+      "text": "Valid DPIIT startup recognition",
+      "pass_condition": "DPIIT number found, name matches, not expired",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "dpiit_no"
+      ],
+      "check": [
+        "registry:dpiit"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-03",
+      "type": "eligibility",
+      "text": "GST registration active, legal name matches",
+      "pass_condition": "GSTIN valid format and checksum, found, Active, name matches",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "gstin"
+      ],
+      "check": [
+        "format:gstin",
+        "registry:gst"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-04",
+      "type": "eligibility",
+      "text": "Not blacklisted or debarred",
+      "pass_condition": "Not in blacklist during current date",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:blacklist"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-05",
+      "type": "eligibility",
+      "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+      "pass_condition": "Company state = Tamil Nadu",
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "R-01",
+      "type": "goal",
+      "text": "A help alert reaches the control room within 20 seconds",
+      "pass_condition": {
+        "alert_latency_s": {
+          "max": 20
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "lab_test_report"
+      ],
+      "check": [
+        "spec_compare",
+        "third_party"
+      ],
+      "weight": 25
+    },
+    {
+      "id": "R-02",
+      "type": "budget",
+      "text": "Total 3-year cost within Rs 25 lakh",
+      "pass_condition": {
+        "tco_3yr_inr": {
+          "max": 2500000
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "cost_sheet"
+      ],
+      "check": [
+        "cost_math",
+        "reference_prices"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-03",
+      "type": "data",
+      "text": "All alert and location data stored only in India",
+      "pass_condition": {
+        "data_region": "India"
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "hosting_proof"
+      ],
+      "check": [
+        "document_present",
+        "spec_compare"
+      ],
+      "weight": 10
+    },
+    {
+      "id": "R-04",
+      "type": "security",
+      "text": "Security audit by a CERT-In empanelled auditor in the last 12 months (mock registry)",
+      "pass_condition": {
+        "audit_age_months": {
+          "max": 12
+        }
+      },
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "audit_report"
+      ],
+      "check": [
+        "registry:licences"
+      ],
+      "weight": 10
+    },
+    {
+      "id": "R-05",
+      "type": "safety",
+      "text": "A human reviews every alert before action",
+      "pass_condition": {
+        "human_review": true
+      },
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "workflow_description"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "R-06",
+      "type": "deployment",
+      "text": "Uptime at least 99% in past deployments",
+      "pass_condition": {
+        "uptime_pct": {
+          "min": 99
+        }
+      },
+      "priority": "should",
+      "source": "department",
+      "proof_needed": [
+        "client_letter"
+      ],
+      "check": [
+        "third_party"
+      ],
+      "weight": 8
+    },
+    {
+      "id": "R-07",
+      "type": "patent",
+      "text": "Granted patent required: the company must own a granted patent for its solution",
+      "pass_condition": {
+        "patent_rule": "preferred"
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "patent_status"
+      ],
+      "check": [
+        "patent_agent"
+      ],
+      "weight": 10
+    }
+  ],
+  "note": "Fictional sample problem for a hackathon demo.",
+  "patent_rule": "required"
+}

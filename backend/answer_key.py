@@ -22,6 +22,8 @@ def _level(result, card):
 # For each answer-key label: what must be true in our results.
 CHECKS = {
     "CLEAN": lambda r: r["rank"] == 1 and not r["rejected"] and not r["red_flags"],
+    "GOOD": lambda r: not r["rejected"] and not r["red_flags"] and r["rank"] > 1,
+    "PARTIAL": lambda r: not r["rejected"] and not r["red_flags"] and r["rank"] > 1,
     "WEAK": lambda r: not r["rejected"] and r["rank"] > 1 and _level(r, "R-01") == 1 and _level(r, "R-04") == 0,
     "FAKE DPIIT": lambda r: r["rejected"] and _has(r, "dpiit"),
     "HIDDEN RUNNING COST": lambda r: _has(r, "over_budget") and r["cost"]["tco_3yr"] == 3875000 and _has(r, "outside_tn"),
@@ -42,14 +44,17 @@ CHECKS = {
 
 def demo_results() -> list[dict]:
     """The imported demo startups, checked by the same code as any upload (no AI)."""
-    if not all(db.get("problems", f"demo-{d}") for d in data.DOMAINS):
+    if not all(db.get("problems", f"demo-{d}") for d in data.PROBLEMS):
         import_demo.run()
-    return [r for d in data.DOMAINS for r in check_problem(f"demo-{d}", False, IDS[d])["results"]]
+    return [r for d in data.PROBLEMS for r in check_problem(f"demo-{d}", False, IDS[d])["results"]]
 
 
-IDS = {"agriculture": ["AG1", "AG2", "AG3", "AG4"], "education": ["ED1", "ED2", "ED3", "ED4"],
-       "public_safety": ["PS1", "PS2", "PS3", "PS4"], "transport": ["TR1", "TR2", "TR3", "TR4"],
-       "health_care": ["HC1", "HC2", "HC3", "HC4"]}
+IDS = {d: [f"{p}{i}" for i in range(1, 10 if p == "TR" else 9)]
+       for d, p in [("agriculture", "AG"), ("education", "ED"), ("public_safety", "PS"), ("transport", "TR"),
+                    ("health_care", "HC")]}
+IDS |= {key: [f"{p}{i}" for i in range(1, 5)] for key, p in [
+    ("agriculture_pumps", "AP"), ("education_science", "ES"), ("public_safety_women", "PW"),
+    ("transport_displays", "TD"), ("health_care_anaemia", "HA")]}
 
 
 def compare() -> dict:
@@ -60,6 +65,6 @@ def compare() -> dict:
         found = [f["reason"] for f in result["findings"] if f["status"] != "met"]
         rows.append({**row, "caught": bool(CHECKS[row["expected"]](result)), "rank": result["rank"],
                      "rejected": result["rejected"], "agent_found": found or ["No problems found"]})
-    planted = [r for r in rows if r["expected"] != "CLEAN"]
+    planted = [r for r in rows if r["expected"] not in ("CLEAN", "GOOD", "PARTIAL")]
     return {"caught": sum(r["caught"] for r in rows), "total": len(rows), "planted": len(planted),
             "planted_caught": sum(r["caught"] for r in planted), "rows": rows}

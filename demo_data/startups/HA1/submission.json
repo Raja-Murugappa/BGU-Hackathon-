@@ -1,0 +1,84 @@
+{
+  "startup_id": "HA1",
+  "problem_id": "HA-2026-01",
+  "company_name": "Raktha Screen AI Pvt Ltd",
+  "cin": "U72900TN2021PTC107946",
+  "dpiit_no": "DIPP162238",
+  "gstin": "33ABSCG3961V1ZG",
+  "udyam_no": "UDYAM-TN-03-1005626",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2021-07-26",
+  "answers": {
+    "R-01": {
+      "claim": "Sensitivity 89%, specificity 84% on 4,200 women",
+      "claimed_values": {
+        "sensitivity_pct": 89,
+        "specificity_pct": 84
+      },
+      "evidence_files": [
+        "clinical_validation_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Licensed as medical device software",
+      "claimed_values": {
+        "licence_no": "MD-DEMO-7009"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "ABDM-compatible export",
+      "claimed_values": {
+        "abdm": true
+      },
+      "evidence_files": [
+        "integration_proof.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "AI flags, doctor confirms",
+      "claimed_values": {
+        "human_final": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Works at the centre without internet",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Smartphone screening kit",
+        "qty": 40,
+        "unit_price_inr": 30000
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 150000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 120000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

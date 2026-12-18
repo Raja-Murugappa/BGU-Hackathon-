@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from Cauvery AgriSense Pvt Ltd
+
+Delta-region farmers get a watering alert on their phone, in Tamil, when the soil under the crop runs dry. Nodes talk over LoRa and fall back to SMS.

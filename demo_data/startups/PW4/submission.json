@@ -1,0 +1,96 @@
+{
+  "startup_id": "PW4",
+  "problem_id": "PW-2026-01",
+  "company_name": "QuickSafe Alerts Pvt Ltd",
+  "cin": "U72900TN2022PTC106713",
+  "dpiit_no": "DIPP160339",
+  "gstin": "33ABYCF3484E1Z8",
+  "udyam_no": "UDYAM-TN-03-1004753",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2022-10-10",
+  "answers": {
+    "R-01": {
+      "claim": "Alert reaches control room in 12 s",
+      "claimed_values": {
+        "alert_latency_s": 12
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Hosted in an Indian data centre",
+      "claimed_values": {
+        "data_region": "India"
+      },
+      "evidence_files": [
+        "hosting_proof.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Audit done 2026-05",
+      "claimed_values": {
+        "audit_no": "AUD-DEMO-9012"
+      },
+      "evidence_files": [
+        "audit_report.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Every alert reviewed by an operator",
+      "claimed_values": {
+        "human_review": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "99.1% uptime",
+      "claimed_values": {
+        "uptime_pct": 99.1
+      },
+      "evidence_files": [
+        "client_letter.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "Granted patent IN-DEMO-550004",
+      "claimed_values": {
+        "patent_no": "IN-DEMO-550004"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Panic button unit",
+        "qty": 80,
+        "unit_price_inr": 4500
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 120000
+      },
+      {
+        "item": "Control room software licence",
+        "amount_inr": 200000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

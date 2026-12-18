@@ -138,5 +138,145 @@
   "author": "Mikael Häggström",
   "license": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_in_influensa_and_H_influenzae,_posteroanterior.jpg"
+ },
+ "PAG5": {
+  "file": "PAG5.jpg",
+  "shows": "A farm robot working in a field",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PHC7": {
+  "file": "PHC7.jpg",
+  "shows": "Assistive and wearable health technology",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PTR9": {
+  "file": "PTR9.jpg",
+  "shows": "A container handler at a yard",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PPS5": {
+  "file": "PPS5.jpg",
+  "shows": "Police officers at a road junction",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PTR5": {
+  "file": "PTR5.jpg",
+  "shows": "A town bus on a busy road",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PPS6": {
+  "file": "PPS6.jpg",
+  "shows": "A worker testing a fire alarm",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PHC5": {
+  "file": "PHC5.jpg",
+  "shows": "A glucose monitor and insulin pump",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PHC6": {
+  "file": "PHC6.jpg",
+  "shows": "A thermometer, blood pressure monitor, oximeter and stethoscope",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PHC8": {
+  "file": "PHC8.png",
+  "shows": "An X-ray machine in a hospital room",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PPS7": {
+  "file": "PPS7.png",
+  "shows": "Video analytics software on a monitor",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PPS8": {
+  "file": "PPS8.png",
+  "shows": "Roadside cameras on poles",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PTR6": {
+  "file": "PTR6.png",
+  "shows": "Vehicle antennas",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PTR7": {
+  "file": "PTR7.png",
+  "shows": "Buses in a crowded street",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PTR8": {
+  "file": "PTR8.png",
+  "shows": "A small utility vehicle",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PED5": {
+  "file": "PED5.png",
+  "shows": "Children in a classroom",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PAG6": {
+  "file": "PAG6.png",
+  "shows": "A soil moisture sensor",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PED6": {
+  "file": "PED6.png",
+  "shows": "A person reading on an e-reader",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PED7": {
+  "file": "PED7.png",
+  "shows": "A read-aloud app icon with headphones and a book",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PED8": {
+  "file": "PED8.png",
+  "shows": "A stack of Tamil books",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
+ },
+ "PAG7": {
+  "file": "PAG7.png",
+  "shows": "A soil moisture probe with cable",
+  "author": "the project team",
+  "license": "supplied for this prototype",
+  "page": ""
  }
 }

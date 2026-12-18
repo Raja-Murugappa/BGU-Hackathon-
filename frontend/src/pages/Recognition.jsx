@@ -25,7 +25,7 @@ function Chosen({ row: r, number }) {
   const user = useUser()
   return (
     <article className="grid gap-4 border-t border-slate-300 py-6 first:border-t-0 first:pt-0 md:grid-cols-[5rem_minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
-      <div aria-hidden="true" className="font-display text-6xl leading-none text-sun-600 md:text-7xl">{number}</div>
+      <div aria-hidden="true" className="font-display text-2xl leading-none text-sun-600 md:text-3xl">{number}</div>
       <header>
         <h2 className="font-display text-xl font-semibold leading-snug text-deep-900">{r.department}</h2>
         <p className="small mt-1">Chosen on {day(r.chosen_at)}{r.category_label && ` · ${r.category_label}`}</p>

@@ -41,7 +41,7 @@ export default function Hero() {
           {STEPS.map(([key, title, text], i) => (
             <li key={key} className="border-b border-slate-300 lg:border-b-0 lg:border-l lg:first:border-l-0">
               <a href={`#/p/demo-transport/${key}`} className="group block h-full py-4 hover:bg-white lg:px-3">
-                <span className="font-display block text-7xl leading-none text-sun-600">{i + 1}</span>
+                <span className="font-display block text-3xl leading-none text-sun-600">{i + 1}</span>
                 <span className="heading mt-2 block text-lg font-semibold tracking-[-0.02em] text-deep-900 group-hover:underline">{title}</span>
                 <span className="small block">{text}</span>
               </a>

@@ -30,7 +30,7 @@ def new_problem(client, rule="preferred"):
 def test_sample_data_is_loaded(client):
     as_officer(client)
     listed = {p["id"]: p for p in client.get("/api/problems").json()}
-    assert listed["demo-transport"]["submitted"] == 4 and listed["demo-transport"]["status"] == "published"
+    assert listed["demo-transport"]["submitted"] == 9 and listed["demo-transport"]["status"] == "published"
 
 
 def test_cards_and_slots_come_from_the_officers_values(client):
@@ -125,7 +125,7 @@ def test_records_can_be_added_and_used(client):
 def test_answer_key(client):
     as_officer(client)
     key = client.get("/api/answer-key").json()
-    assert key["caught"] == key["total"] == 20
+    assert key["caught"] == key["total"] == 61
 
 
 def test_ai_cards_are_checked_by_code(client, monkeypatch):

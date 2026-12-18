@@ -1,0 +1,75 @@
+{
+  "startup_id": "HC8",
+  "problem_id": "HC-2026-01",
+  "company_name": "Coimbatore XrayWise Pvt Ltd",
+  "cin": "U72900TN2023PTC103836",
+  "dpiit_no": "DIPP155908",
+  "gstin": "33ABSCJ2371B1ZO",
+  "udyam_no": "UDYAM-TN-03-1002716",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-03-15",
+  "answers": {
+    "R-01": {
+      "claim": "Sensitivity 90%, specificity 80% on 1,600 X-rays",
+      "claimed_values": {
+        "sensitivity_pct": 90,
+        "specificity_pct": 80
+      },
+      "evidence_files": [
+        "clinical_validation_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Licensed as medical device software",
+      "claimed_values": {
+        "licence_no": "MD-DEMO-7008"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "ABDM-compatible export",
+      "claimed_values": {
+        "abdm": true
+      },
+      "evidence_files": []
+    },
+    "R-05": {
+      "claim": "Runs on a local server, no internet needed",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": []
+    },
+    "R-06": {
+      "claim": "AI flags, doctor confirms",
+      "claimed_values": {
+        "human_final": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 10,
+        "unit_price_inr": 440000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 160000
+      },
+      {
+        "item": "Software updates and support",
+        "amount_inr": 90000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

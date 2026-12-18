@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from RoadSure Trackers Pvt Ltd
+
+RoadSure trackers report location, speed and panic events through an open API and keep logging when the bus battery is cut.

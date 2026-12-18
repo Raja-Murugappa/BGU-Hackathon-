@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from Vazhi Info Boards Pvt Ltd
+
+Vazhi boards read the same GPS feed the control room uses and publish the arrival times through an open interface.

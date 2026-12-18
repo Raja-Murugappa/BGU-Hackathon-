@@ -1,0 +1,88 @@
+{
+  "startup_id": "PS5",
+  "problem_id": "PS-2026-01",
+  "company_name": "Marina Vision Systems Pvt Ltd",
+  "cin": "U72900TN2021PTC103973",
+  "dpiit_no": "DIPP156119",
+  "gstin": "33ABTCA2424J1ZL",
+  "udyam_no": "UDYAM-TN-03-1002813",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2021-10-05",
+  "answers": {
+    "R-01": {
+      "claim": "96.1% accuracy on Indian bus-stand footage",
+      "claimed_values": {
+        "accuracy_pct": 96.1
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Hosted in an Indian data centre",
+      "claimed_values": {
+        "data_region": "India"
+      },
+      "evidence_files": [
+        "hosting_proof.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Audit done 2026-05",
+      "claimed_values": {
+        "audit_no": "AUD-DEMO-9005"
+      },
+      "evidence_files": [
+        "audit_report.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Every alert reviewed by operator",
+      "claimed_values": {
+        "human_review": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "99.2% uptime",
+      "claimed_values": {
+        "uptime_pct": 99.2
+      },
+      "evidence_files": [
+        "client_letter.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "Granted patent 506247",
+      "claimed_values": {
+        "patent_no": "506247"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 2,
+        "unit_price_inr": 420000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Video analytics licence x 120 cameras",
+        "amount_inr": 520000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

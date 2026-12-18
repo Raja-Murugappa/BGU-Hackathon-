@@ -27,7 +27,7 @@ from agents import domain
 
 @asynccontextmanager
 async def lifespan(_app):
-    """The 5 sample problems and 20 sample startups are always there."""
+    """The 10 sample problems and 61 sample startups are always there."""
     if not import_demo.current():
         import_demo.run()
     auth.seed()
@@ -544,7 +544,7 @@ def delete_record(name: str, row_id: str):
 
 @app.post("/api/demo/reset", dependencies=[Gov])
 def reset_demo():
-    """Loads the 5 sample problems and 20 sample startups again. Records and new problems are kept."""
+    """Loads the 10 sample problems and 61 sample startups again. Records and new problems are kept."""
     import_demo.run()
     auth.seed()
     return {"ok": True}

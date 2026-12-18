@@ -337,7 +337,7 @@ The full list with try-it buttons is at http://127.0.0.1:8000/docs while the bac
 | `models.py` | What a finding looks like |
 
 ## 12. Tests and sample data
-`import_demo.py` loads 5 sample problems and 20 startups when the server starts. Many startups have a problem hidden in them on purpose. The **answer key** checks that the agents catch all of them. It runs in the tests and at `/api/answer-key`; the website has no page for it.
+`import_demo.py` loads 10 sample problems and 61 startups when the server starts. the answer key labels each one CLEAN, GOOD (complete proof), PARTIAL (some proof missing) or names the problem hidden in it on purpose. The **answer key** checks that the agents catch all of them. It runs in the tests and at `/api/answer-key`; the website has no page for it.
 
 ```
 cd backend

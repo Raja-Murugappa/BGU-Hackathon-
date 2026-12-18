@@ -1,0 +1,85 @@
+{
+  "startup_id": "TR5",
+  "problem_id": "TR-2026-01",
+  "company_name": "Kaveri Fleet Tech Pvt Ltd",
+  "cin": "U72900TN2021PTC104521",
+  "dpiit_no": "DIPP156963",
+  "gstin": "33ABXCF2636N1ZY",
+  "udyam_no": "UDYAM-TN-03-1003201",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2021-02-16",
+  "answers": {
+    "R-01": {
+      "claim": "Location every 5 s, alert in 9 s",
+      "claimed_values": {
+        "update_s": 5,
+        "alert_latency_s": 9
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "AIS-140 certified model KF-140",
+      "claimed_values": {
+        "licence_no": "AIS-DEMO-6005",
+        "model": "KF-140"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Battery backup 16 hours",
+      "claimed_values": {
+        "battery_hours": 16
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "REST API for command centre",
+      "claimed_values": {
+        "api": true
+      },
+      "evidence_files": [
+        "api_document.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Granted patent 429324",
+      "claimed_values": {
+        "patent_no": "429324"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "AIS-140 GPS tracker with panic button",
+        "qty": 200,
+        "unit_price_inr": 5900
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "SIM data plan x 200 devices",
+        "amount_inr": 110000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 55000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 50000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

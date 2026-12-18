@@ -1,0 +1,88 @@
+{
+  "startup_id": "TD4",
+  "problem_id": "TD-2026-01",
+  "company_name": "ArrivalNow Boards Pvt Ltd",
+  "cin": "U72900TN2022PTC107261",
+  "dpiit_no": "DIPP161183",
+  "gstin": "33ABMCA3696J1Z8",
+  "udyam_no": "UDYAM-TN-03-1005141",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2022-07-07",
+  "answers": {
+    "R-01": {
+      "claim": "Arrival times refresh every 10 s",
+      "claimed_values": {
+        "update_s": 10
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Battery backup 24 hours",
+      "claimed_values": {
+        "battery_hours": 24
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "98.5% uptime",
+      "claimed_values": {
+        "uptime_pct": 98.5
+      },
+      "evidence_files": [
+        "client_letter.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "REST API for command centre",
+      "claimed_values": {
+        "api": true
+      },
+      "evidence_files": [
+        "api_document.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Granted patent IN-DEMO-550008",
+      "claimed_values": {
+        "patent_no": "IN-DEMO-550008"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Arrival display board",
+        "qty": 50,
+        "unit_price_inr": 38000
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "SIM data plan x 50 boards",
+        "amount_inr": 30000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 100000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

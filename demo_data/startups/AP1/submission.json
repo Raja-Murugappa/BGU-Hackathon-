@@ -1,0 +1,78 @@
+{
+  "startup_id": "AP1",
+  "problem_id": "AP-2026-01",
+  "company_name": "Kovai Pump Guard Pvt Ltd",
+  "cin": "U72900TN2021PTC105754",
+  "dpiit_no": "DIPP158862",
+  "gstin": "33ABRCG3113D1ZY",
+  "udyam_no": "UDYAM-TN-03-1004074",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2021-05-11",
+  "answers": {
+    "R-01": {
+      "claim": "Remote stop command in 11 s",
+      "claimed_values": {
+        "alert_latency_s": 11
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "99.2% uptime",
+      "claimed_values": {
+        "uptime_pct": 99.2
+      },
+      "evidence_files": [
+        "client_letter.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "SMS control when no internet",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Tamil app and SMS",
+      "claimed_values": {
+        "languages_include": "Tamil"
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Pump controller unit",
+        "qty": 300,
+        "unit_price_inr": 2800
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 100000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "SIM data plan x 300 devices",
+        "amount_inr": 100000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 60000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 50000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

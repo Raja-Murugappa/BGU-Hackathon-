@@ -63,6 +63,15 @@
       "evidence_files": [
         "consent_form_sample.pdf"
       ]
+    },
+    "R-07": {
+      "claim": "Granted patent 423341",
+      "claimed_values": {
+        "patent_no": "423341"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
     }
   },
   "cost_sheet": {

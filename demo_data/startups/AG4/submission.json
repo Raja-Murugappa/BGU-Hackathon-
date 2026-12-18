@@ -63,6 +63,15 @@
       "evidence_files": [
         "consent_form_sample.pdf"
       ]
+    },
+    "R-07": {
+      "claim": "Granted patent 437289",
+      "claimed_values": {
+        "patent_no": "437289"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
     }
   },
   "cost_sheet": {

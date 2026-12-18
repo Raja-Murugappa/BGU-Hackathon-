@@ -1,0 +1,94 @@
+{
+  "startup_id": "PW3",
+  "problem_id": "PW-2026-01",
+  "company_name": "RaksHa Mobility Pvt Ltd",
+  "cin": "U72900TN2023PTC106576",
+  "dpiit_no": "DIPP160128",
+  "gstin": "33ABXCE3431X1ZK",
+  "udyam_no": "UDYAM-TN-03-1004656",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-04-04",
+  "answers": {
+    "R-01": {
+      "claim": "Alert reaches control room in 16 s",
+      "claimed_values": {
+        "alert_latency_s": 16
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Hosted in an Indian data centre",
+      "claimed_values": {
+        "data_region": "India"
+      },
+      "evidence_files": [
+        "hosting_proof.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Audit done 2026-07",
+      "claimed_values": {
+        "audit_no": "AUD-DEMO-9011"
+      },
+      "evidence_files": [
+        "audit_report.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Every alert reviewed by an operator",
+      "claimed_values": {
+        "human_review": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "99.0% uptime",
+      "claimed_values": {
+        "uptime_pct": 99.0
+      },
+      "evidence_files": []
+    },
+    "R-07": {
+      "claim": "Granted patent IN-DEMO-550003",
+      "claimed_values": {
+        "patent_no": "IN-DEMO-550003"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Panic button unit",
+        "qty": 80,
+        "unit_price_inr": 4500
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 120000
+      },
+      {
+        "item": "Control room software licence",
+        "amount_inr": 200000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 100000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

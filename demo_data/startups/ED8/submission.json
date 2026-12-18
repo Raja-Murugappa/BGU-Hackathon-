@@ -1,0 +1,83 @@
+{
+  "startup_id": "ED8",
+  "problem_id": "ED-2026-01",
+  "company_name": "Vaasippu Apps Pvt Ltd",
+  "cin": "U72900TN2023PTC105480",
+  "dpiit_no": "DIPP158440",
+  "gstin": "33ABQCF3060W1ZR",
+  "udyam_no": "UDYAM-TN-03-1003880",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-02-02",
+  "answers": {
+    "R-01": {
+      "claim": "Reading scores up 16% in 6 schools",
+      "claimed_values": {
+        "improvement_pct": 16
+      },
+      "evidence_files": [
+        "pilot_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Offline, runs on 2 GB RAM phones",
+      "claimed_values": {
+        "offline": true,
+        "min_ram_gb": 2
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Parent OTP consent",
+      "claimed_values": {
+        "parental_consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Mapped to TN syllabus classes 1-5",
+      "claimed_values": {
+        "syllabus": "TN"
+      },
+      "evidence_files": []
+    },
+    "R-07": {
+      "claim": "Lab tested",
+      "claimed_values": {
+        "lab_accredited": true
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Tablet for teachers",
+        "qty": 50,
+        "unit_price_inr": 8900
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 92000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 82000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

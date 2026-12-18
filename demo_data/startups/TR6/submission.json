@@ -1,0 +1,85 @@
+{
+  "startup_id": "TR6",
+  "problem_id": "TR-2026-01",
+  "company_name": "Ponni Telematics Pvt Ltd",
+  "cin": "U72900TN2022PTC104658",
+  "dpiit_no": "DIPP157174",
+  "gstin": "33ABYCG2689V1Z3",
+  "udyam_no": "UDYAM-TN-03-1003298",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2022-05-30",
+  "answers": {
+    "R-01": {
+      "claim": "Location every 6 s, alert in 11 s",
+      "claimed_values": {
+        "update_s": 6,
+        "alert_latency_s": 11
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "AIS-140 certified model PT-140 Plus",
+      "claimed_values": {
+        "licence_no": "AIS-DEMO-6006",
+        "model": "PT-140 Plus"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Battery backup 14 hours",
+      "claimed_values": {
+        "battery_hours": 14
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "REST API for command centre",
+      "claimed_values": {
+        "api": true
+      },
+      "evidence_files": [
+        "api_document.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Granted patent 570846",
+      "claimed_values": {
+        "patent_no": "570846"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "AIS-140 GPS tracker with panic button",
+        "qty": 200,
+        "unit_price_inr": 6000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "SIM data plan x 200 devices",
+        "amount_inr": 115000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 55000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 50000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

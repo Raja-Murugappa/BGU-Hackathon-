@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from Hemo Check Labs Pvt Ltd
+
+HemoCheck pairs a nail-bed image with a short questionnaire and exports the result to the health record in the national format.

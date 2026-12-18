@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from Thanjavur Paddy Tech Pvt Ltd
+
+Built for paddy: sensors sit in the root zone and tell the farmer which field to drain or flood next, so pumps run fewer hours.

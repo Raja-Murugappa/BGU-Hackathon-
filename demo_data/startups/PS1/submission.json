@@ -54,6 +54,15 @@
       "evidence_files": [
         "client_letter.pdf"
       ]
+    },
+    "R-07": {
+      "claim": "Granted patent 565174",
+      "claimed_values": {
+        "patent_no": "565174"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
     }
   },
   "cost_sheet": {

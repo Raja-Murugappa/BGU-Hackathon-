@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from CityEye Analytics Pvt Ltd
+
+Analytics for crowd density and left-behind objects on existing cameras. Deployments are at an early stage and reference letters are pending.
