@@ -18,7 +18,8 @@ import { useApi } from './ui.jsx'
 export const go = (path) => { window.location.hash = path }
 
 const NAV = [['', 'Problems (officer)'], ['catalogue', 'Catalogue'], ['portal', 'Startup portal'], ['recognition', 'Recognition'],
-  ['records', 'Records'], ['answers', 'Answer key']]
+  ['records', 'Records']]
+/* The Answer key is a test page, not part of the product: it has no menu item. Open it at #/answers. */
 /* Which menu item a page belongs to, when it is not its own. */
 const SECTION = { p: '', new: '', startup: 'portal', apply: 'portal', product: 'catalogue', company: 'catalogue' }
 
