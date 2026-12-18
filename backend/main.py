@@ -22,7 +22,7 @@ import records
 import sellers
 import storage
 import verify
-from agents import domain
+from agents import domain, sourcing
 
 @asynccontextmanager
 async def lifespan(_app):
@@ -146,6 +146,14 @@ def last_run(pid: str):
     if not result:
         raise HTTPException(409, "The checks have not run yet, or something changed since the last run")
     return {**result, "choice": problem["choice"]}
+
+
+@app.get("/api/problems/{pid}/suppliers")
+def suppliers(pid: str):
+    """Catalogue products that may fit this problem, each already put through the application checks.
+    Only a suggestion for the officer: nothing is sent to the suppliers."""
+    problems.load(pid)
+    return sourcing.search(pid)
 
 
 class Choice(BaseModel):

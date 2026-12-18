@@ -1,6 +1,7 @@
 import Problem from '../steps/Problem.jsx'
 import Requirements from '../steps/Requirements.jsx'
 import Submissions from '../steps/Submissions.jsx'
+import Suppliers from '../steps/Suppliers.jsx'
 import Checks from '../steps/Checks.jsx'
 import Results from '../steps/Results.jsx'
 import Decision from '../steps/Decision.jsx'
@@ -8,7 +9,8 @@ import { Alert, DOMAINS, Tag, useApi } from '../ui.jsx'
 
 const STEPS = [
   ['problem', 'Problem', Problem], ['requirements', 'Requirements and documents', Requirements],
-  ['submissions', 'Applications', Submissions], ['checks', 'Run checks', Checks],
+  ['submissions', 'Applications', Submissions], ['suppliers', 'Suggested suppliers', Suppliers],
+  ['checks', 'Run checks', Checks],
   ['results', 'Evidence', Results], ['decision', 'Decision', Decision],
 ]
 
