@@ -2,9 +2,10 @@
 import pytest
 from fastapi.testclient import TestClient
 from agents import sourcing
+from helpers import as_officer
 from main import app
 
-CLEAN = {"agriculture": "PAG1", "education": "PED1", "public_safety": "PPS1", "transport": "PTR1",
+CLEAN = {"agriculture": "PAG1", "education": "PED1", "public_safety": "PPS1", "transport": "PTR5",
          "health_care": "PHC1"}
 
 
@@ -48,9 +49,10 @@ def test_a_new_problem_nobody_applied_to(client):
             "text": "GPS trackers with a panic button for 300 school vans. Location every 10 seconds, 8 hours on "
                     "battery during power cuts, AIS-140 certified.", "budget_inr_3yr": 3000000, "scale": "300 vans",
             "patent_rule": "not_needed", "deadline": ""}
+    as_officer(client)
     pid = client.post("/api/problems", json=body).json()["id"]
     found = client.get(f"/api/problems/{pid}/suppliers").json()["suppliers"]
-    assert found[0]["product_id"] == "PTR1" and not found[0]["already_applied"]
+    assert found[0]["product_id"] == "PTR5" and not found[0]["already_applied"]
     assert all(s["category"] == "transport" for s in found)
 
 

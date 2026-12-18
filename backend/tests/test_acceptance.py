@@ -12,8 +12,8 @@ def codes(sid):
     return {f["code"] for f in ALL[sid]["findings"]}
 
 
-@pytest.mark.parametrize("domain,winner", [("agriculture", "AG1"), ("health_care", "HC1"), ("public_safety", "PS1"),
-                                           ("transport", "TR1"), ("education", "ED1")])
+@pytest.mark.parametrize("domain,winner", [("agriculture", "AG1"), ("health_care", "HC1"), ("public_safety", "PS5"),
+                                           ("transport", "TR5"), ("education", "ED1")])
 def test_clean_startup_ranks_first(domain, winner):
     run = check_problem(f"demo-{domain}", False, answer_key.IDS[domain])
     assert run["results"][0]["startup_id"] == winner

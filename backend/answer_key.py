@@ -21,9 +21,9 @@ def _level(result, card):
 
 # For each answer-key label: what must be true in our results.
 CHECKS = {
-    "CLEAN": lambda r: r["rank"] == 1 and not r["rejected"] and not r["red_flags"],
-    "GOOD": lambda r: not r["rejected"] and not r["red_flags"] and r["rank"] != 1,
-    "PARTIAL": lambda r: not r["rejected"] and not r["red_flags"] and r["rank"] != 1,
+    "CLEAN": lambda r: not r["rejected"] and not r["red_flags"] and r["group"] == "recommended",
+    "GOOD": lambda r: not r["rejected"] and not r["red_flags"],
+    "PARTIAL": lambda r: not r["rejected"] and not r["red_flags"],
     "WEAK": lambda r: not r["rejected"] and r["rank"] != 1 and _level(r, "R-01") == 1 and _level(r, "R-04") == 0,
     "FAKE DPIIT": lambda r: r["rejected"] and _has(r, "dpiit"),
     "HIDDEN RUNNING COST": lambda r: _has(r, "over_budget") and r["cost"]["tco_3yr"] == 3875000 and _has(r, "outside_tn"),

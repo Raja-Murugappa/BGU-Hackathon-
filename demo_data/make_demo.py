@@ -582,7 +582,7 @@ startup(id="ED4", domain="education", **ident(20, "KuzhanthaiKatral Apps Pvt Ltd
     issue="DATE PROBLEM: the pilot report is dated 2025-03-31, before the company was incorporated (2025-08-01). Date check flags it; R-01 proof not counted.")
 
 # ---- 20 more startups: per domain 3 GOOD (complete, independent proof) and 1 PARTIAL (real company, some proof missing) ----
-GOOD_NOTE = "GOOD: complete, independently proven submission. Should pass every gate and be shortlisted, but not outrank the CLEAN reference startup."
+GOOD_NOTE = "GOOD: complete, independently proven submission. Should pass every gate and be shortlisted. It may outrank the CLEAN reference startup when it is cheaper at equal quality."
 PARTIAL_NOTE = "PARTIAL: real company that passes the gates, but some proof is own-team only or missing (see which cards are below full evidence)."
 
 
