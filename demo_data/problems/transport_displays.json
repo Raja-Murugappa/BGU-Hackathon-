@@ -1,0 +1,198 @@
+{
+  "problem_id": "TD-2026-01",
+  "domain": "transport",
+  "title": "Transport: bus arrival boards at 50 stops",
+  "department": "Demo Town Bus Transport Undertaking - Passenger Information Cell (fictional)",
+  "posted_text": "Passengers at 50 bus stops do not know when the next bus will arrive. We want display boards that show arrival times from bus GPS positions and have an open API to our command centre. Boards must keep working through a power cut. Budget Rs 35 lakh for 3 years.",
+  "budget_inr_3yr": 3500000,
+  "scale": "50 bus stops",
+  "cards": [
+    {
+      "id": "E-01",
+      "type": "eligibility",
+      "text": "Company is registered and active",
+      "pass_condition": "CIN found in company registry with status Active",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "cin"
+      ],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-02",
+      "type": "eligibility",
+      "text": "Valid DPIIT startup recognition",
+      "pass_condition": "DPIIT number found, name matches, not expired",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "dpiit_no"
+      ],
+      "check": [
+        "registry:dpiit"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-03",
+      "type": "eligibility",
+      "text": "GST registration active, legal name matches",
+      "pass_condition": "GSTIN valid format and checksum, found, Active, name matches",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "gstin"
+      ],
+      "check": [
+        "format:gstin",
+        "registry:gst"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-04",
+      "type": "eligibility",
+      "text": "Not blacklisted or debarred",
+      "pass_condition": "Not in blacklist during current date",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:blacklist"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-05",
+      "type": "eligibility",
+      "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+      "pass_condition": "Company state = Tamil Nadu",
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "R-01",
+      "type": "goal",
+      "text": "Arrival times refresh at least every 15 seconds",
+      "pass_condition": {
+        "update_s": {
+          "max": 15
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "datasheet",
+        "lab_test_report"
+      ],
+      "check": [
+        "spec_compare",
+        "third_party"
+      ],
+      "weight": 20
+    },
+    {
+      "id": "R-02",
+      "type": "budget",
+      "text": "Total 3-year cost within Rs 35 lakh",
+      "pass_condition": {
+        "tco_3yr_inr": {
+          "max": 3500000
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "cost_sheet"
+      ],
+      "check": [
+        "cost_math",
+        "reference_prices"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-03",
+      "type": "component",
+      "text": "Internal battery backup at least 6 hours in a power cut",
+      "pass_condition": {
+        "battery_hours": {
+          "min": 6
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "datasheet"
+      ],
+      "check": [
+        "physics_battery"
+      ],
+      "weight": 10
+    },
+    {
+      "id": "R-04",
+      "type": "deployment",
+      "text": "Uptime at least 98% in past deployments",
+      "pass_condition": {
+        "uptime_pct": {
+          "min": 98
+        }
+      },
+      "priority": "should",
+      "source": "department",
+      "proof_needed": [
+        "client_letter"
+      ],
+      "check": [
+        "third_party"
+      ],
+      "weight": 8
+    },
+    {
+      "id": "R-05",
+      "type": "integration",
+      "text": "Open API to the state command centre",
+      "pass_condition": {
+        "api": true
+      },
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [
+        "api_document"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "R-06",
+      "type": "patent",
+      "text": "Granted patent required: the company must own a granted patent for its solution",
+      "pass_condition": {
+        "patent_rule": "preferred"
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "patent_status"
+      ],
+      "check": [
+        "patent_agent"
+      ],
+      "weight": 10
+    }
+  ],
+  "note": "Fictional sample problem for a hackathon demo.",
+  "patent_rule": "required"
+}

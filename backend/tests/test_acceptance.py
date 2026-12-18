@@ -67,4 +67,4 @@ def test_gstin_checksum():
 def test_answer_key_all_caught():
     result = answer_key.compare()
     missed = [r["startup_id"] for r in result["rows"] if not r["caught"]]
-    assert result["total"] == 20 and not missed, missed
+    assert result["total"] == 61 and not missed, missed

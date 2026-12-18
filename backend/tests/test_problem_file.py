@@ -2,11 +2,13 @@ import io
 import zipfile
 from fastapi.testclient import TestClient
 import main
+from helpers import as_officer
 
 client = TestClient(main.app)
 
 
 def send(name, content):
+    as_officer(client)
     return client.post("/api/problem-text", files={"file": (name, content)})
 
 

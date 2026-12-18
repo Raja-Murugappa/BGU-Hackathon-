@@ -396,6 +396,202 @@
    "message": "Reason written",
    "problems": 0,
    "startup_id": "HC4"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "The startup did not answer this card",
+   "problems": 1,
+   "startup_id": "HC5"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "HC5"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 6,
+   "message": "6 checks passed",
+   "problems": 0,
+   "startup_id": "HC5"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "HC5"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "HC5"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 12,
+   "message": "Score 44.9",
+   "problems": 0,
+   "startup_id": "HC5"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "HC5"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "The startup did not answer this card",
+   "problems": 1,
+   "startup_id": "HC6"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "HC6"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 6,
+   "message": "6 checks passed",
+   "problems": 0,
+   "startup_id": "HC6"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "HC6"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "HC6"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 12,
+   "message": "Score 44.9",
+   "problems": 0,
+   "startup_id": "HC6"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "HC6"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "The startup did not answer this card",
+   "problems": 1,
+   "startup_id": "HC7"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "HC7"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 6,
+   "message": "6 checks passed",
+   "problems": 0,
+   "startup_id": "HC7"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "HC7"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "HC7"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 12,
+   "message": "Score 44.9",
+   "problems": 0,
+   "startup_id": "HC7"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "HC7"
+  },
+  {
+   "agent": "Intake agent",
+   "findings": 1,
+   "message": "The startup did not answer this card",
+   "problems": 1,
+   "startup_id": "HC8"
+  },
+  {
+   "agent": "Record agent",
+   "findings": 5,
+   "message": "5 checks passed",
+   "problems": 0,
+   "startup_id": "HC8"
+  },
+  {
+   "agent": "Spec and cost agent",
+   "findings": 6,
+   "message": "Claimed only ('ABDM-compatible export'), no proof uploaded",
+   "problems": 2,
+   "startup_id": "HC8"
+  },
+  {
+   "agent": "Patent agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "HC8"
+  },
+  {
+   "agent": "Skeptic agent",
+   "findings": 0,
+   "message": "Nothing to flag",
+   "problems": 0,
+   "startup_id": "HC8"
+  },
+  {
+   "agent": "Scoring",
+   "findings": 12,
+   "message": "Score 39.3",
+   "problems": 0,
+   "startup_id": "HC8"
+  },
+  {
+   "agent": "Report agent",
+   "findings": 1,
+   "message": "Reason written",
+   "problems": 0,
+   "startup_id": "HC8"
   }
  ],
  "results": [
@@ -414,6 +610,7 @@
        "evidence_level": 2,
        "evidence_quote": "Chennai RadiAI Pvt Ltd, Active",
        "mismatch": false,
+       "patent_no": "",
        "reason": "CIN U72900TN2021PTC100685 is Active in the company registry",
        "red_flag": false,
        "status": "met"
@@ -435,6 +632,7 @@
        "evidence_level": 2,
        "evidence_quote": "Chennai RadiAI Pvt Ltd, Recognised",
        "mismatch": false,
+       "patent_no": "",
        "reason": "DPIIT DIPP151055 valid till 2031-03-03",
        "red_flag": false,
        "status": "met"
@@ -456,6 +654,7 @@
        "evidence_level": 2,
        "evidence_quote": "Chennai RadiAI Pvt Ltd, Active",
        "mismatch": false,
+       "patent_no": "",
        "reason": "GSTIN 33AAFCM7890L1ZX passes the checksum, is Active and the name matches",
        "red_flag": false,
        "status": "met"
@@ -477,6 +676,7 @@
        "evidence_level": 2,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Not on the debarment list",
        "red_flag": false,
        "status": "met"
@@ -498,6 +698,7 @@
        "evidence_level": 2,
        "evidence_quote": "Tamil Nadu",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Registered office is in Tamil Nadu",
        "red_flag": false,
        "status": "met"
@@ -519,6 +720,7 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Sensitivity 93.1%, specificity 86.4% on 4,012 chest X-rays from 6",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Sensitivity 93%, specificity 86% on 4,000 X-rays: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
@@ -540,6 +742,7 @@
        "evidence_level": 1,
        "evidence_quote": "Rs 50.50 lakh",
        "mismatch": false,
+       "patent_no": "",
        "reason": "3-year cost Rs 50.50 lakh (one-time Rs 43.00 lakh + 3 x Rs 2.50 lakh per year), within the Rs 60.00 lakh budget",
        "red_flag": false,
        "status": "met"
@@ -561,6 +764,7 @@
        "evidence_level": 2,
        "evidence_quote": "MD-DEMO-7001: Chennai RadiAI Pvt Ltd, model RadiAI-TB v3, valid till 2029-10-31",
        "mismatch": false,
+       "patent_no": "",
        "reason": "CDSCO MD-DEMO-7001 matches holder and model, valid till 2029-10-31",
        "red_flag": false,
        "status": "met"
@@ -582,6 +786,7 @@
        "evidence_level": 1,
        "evidence_quote": "ABDM integration note",
        "mismatch": false,
+       "patent_no": "",
        "reason": "ABDM-compatible export: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -603,6 +808,7 @@
        "evidence_level": 1,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -624,6 +830,7 @@
        "evidence_level": 1,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "AI flags, doctor confirms: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -645,6 +852,7 @@
        "evidence_level": 2,
        "evidence_quote": "Applicant: Chennai RadiAI Pvt Ltd; Status: Granted",
        "mismatch": false,
+       "patent_no": "IN-DEMO-540001",
        "reason": "Patent IN-DEMO-540001 is granted, in force, owned by the startup and fits the problem",
        "red_flag": false,
        "status": "met"
@@ -698,7 +906,7 @@
     "tco_3yr": 5050000,
     "within_budget": true
    },
-   "cost_score": 100.0,
+   "cost_score": 92.6,
    "documents": [
     "client_letter.pdf",
     "clinical_validation_report.pdf",
@@ -711,7 +919,7 @@
     "patent_status.pdf",
     "workflow_description.pdf"
    ],
-   "final": 80.5,
+   "final": 78.3,
    "findings": [
     {
      "agent": "Record agent",
@@ -721,6 +929,7 @@
      "evidence_level": 2,
      "evidence_quote": "Chennai RadiAI Pvt Ltd, Active",
      "mismatch": false,
+     "patent_no": "",
      "reason": "CIN U72900TN2021PTC100685 is Active in the company registry",
      "red_flag": false,
      "status": "met"
@@ -733,6 +942,7 @@
      "evidence_level": 2,
      "evidence_quote": "Chennai RadiAI Pvt Ltd, Recognised",
      "mismatch": false,
+     "patent_no": "",
      "reason": "DPIIT DIPP151055 valid till 2031-03-03",
      "red_flag": false,
      "status": "met"
@@ -745,6 +955,7 @@
      "evidence_level": 2,
      "evidence_quote": "Chennai RadiAI Pvt Ltd, Active",
      "mismatch": false,
+     "patent_no": "",
      "reason": "GSTIN 33AAFCM7890L1ZX passes the checksum, is Active and the name matches",
      "red_flag": false,
      "status": "met"
@@ -757,6 +968,7 @@
      "evidence_level": 2,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Not on the debarment list",
      "red_flag": false,
      "status": "met"
@@ -769,6 +981,7 @@
      "evidence_level": 2,
      "evidence_quote": "Tamil Nadu",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Registered office is in Tamil Nadu",
      "red_flag": false,
      "status": "met"
@@ -781,6 +994,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Sensitivity 93.1%, specificity 86.4% on 4,012 chest X-rays from 6",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Sensitivity 93%, specificity 86% on 4,000 X-rays: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
@@ -793,6 +1007,7 @@
      "evidence_level": 1,
      "evidence_quote": "Rs 50.50 lakh",
      "mismatch": false,
+     "patent_no": "",
      "reason": "3-year cost Rs 50.50 lakh (one-time Rs 43.00 lakh + 3 x Rs 2.50 lakh per year), within the Rs 60.00 lakh budget",
      "red_flag": false,
      "status": "met"
@@ -805,6 +1020,7 @@
      "evidence_level": 2,
      "evidence_quote": "MD-DEMO-7001: Chennai RadiAI Pvt Ltd, model RadiAI-TB v3, valid till 2029-10-31",
      "mismatch": false,
+     "patent_no": "",
      "reason": "CDSCO MD-DEMO-7001 matches holder and model, valid till 2029-10-31",
      "red_flag": false,
      "status": "met"
@@ -817,6 +1033,7 @@
      "evidence_level": 1,
      "evidence_quote": "ABDM integration note",
      "mismatch": false,
+     "patent_no": "",
      "reason": "ABDM-compatible export: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -829,6 +1046,7 @@
      "evidence_level": 1,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -841,6 +1059,7 @@
      "evidence_level": 1,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "AI flags, doctor confirms: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -853,6 +1072,7 @@
      "evidence_level": 2,
      "evidence_quote": "Applicant: Chennai RadiAI Pvt Ltd; Status: Granted",
      "mismatch": false,
+     "patent_no": "IN-DEMO-540001",
      "reason": "Patent IN-DEMO-540001 is granted, in force, owned by the startup and fits the problem",
      "red_flag": false,
      "status": "met"
@@ -863,6 +1083,7 @@
    "group_label": "Recommended",
    "integrity_flags": [],
    "integrity_hold": false,
+   "label": "",
    "manual_checks": [],
    "max_points": 67.0,
    "penalty": 0,
@@ -883,7 +1104,7 @@
     "E-01": {
      "evidence_file": "companies.csv",
      "evidence_level": 2,
-     "evidence_quote": "LungCheck AI Pvt Ltd, Active",
+     "evidence_quote": "Trichy PulmoVision Pvt Ltd, Active",
      "findings": [
       {
        "agent": "Record agent",
@@ -891,20 +1112,21 @@
        "code": "",
        "evidence_file": "companies.csv",
        "evidence_level": 2,
-       "evidence_quote": "LungCheck AI Pvt Ltd, Active",
+       "evidence_quote": "Trichy PulmoVision Pvt Ltd, Active",
        "mismatch": false,
-       "reason": "CIN U72900TN2023PTC100822 is Active in the company registry",
+       "patent_no": "",
+       "reason": "CIN U72900TN2020PTC103699 is Active in the company registry",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "CIN U72900TN2023PTC100822 is Active in the company registry",
+     "reason": "CIN U72900TN2020PTC103699 is Active in the company registry",
      "status": "met"
     },
     "E-02": {
      "evidence_file": "dpiit.csv",
      "evidence_level": 2,
-     "evidence_quote": "LungCheck AI Pvt Ltd, Recognised",
+     "evidence_quote": "Trichy PulmoVision Pvt Ltd, Recognised",
      "findings": [
       {
        "agent": "Record agent",
@@ -912,20 +1134,21 @@
        "code": "",
        "evidence_file": "dpiit.csv",
        "evidence_level": 2,
-       "evidence_quote": "LungCheck AI Pvt Ltd, Recognised",
+       "evidence_quote": "Trichy PulmoVision Pvt Ltd, Recognised",
        "mismatch": false,
-       "reason": "DPIIT DIPP151266 valid till 2033-08-20",
+       "patent_no": "",
+       "reason": "DPIIT DIPP155697 valid till 2030-11-23",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "DPIIT DIPP151266 valid till 2033-08-20",
+     "reason": "DPIIT DIPP155697 valid till 2030-11-23",
      "status": "met"
     },
     "E-03": {
      "evidence_file": "gst.csv",
      "evidence_level": 2,
-     "evidence_quote": "LungCheck AI Pvt Ltd, Active",
+     "evidence_quote": "Trichy PulmoVision Pvt Ltd, Active",
      "findings": [
       {
        "agent": "Record agent",
@@ -933,14 +1156,15 @@
        "code": "",
        "evidence_file": "gst.csv",
        "evidence_level": 2,
-       "evidence_quote": "LungCheck AI Pvt Ltd, Active",
+       "evidence_quote": "Trichy PulmoVision Pvt Ltd, Active",
        "mismatch": false,
-       "reason": "GSTIN 33AAGCN2345M1ZD passes the checksum, is Active and the name matches",
+       "patent_no": "",
+       "reason": "GSTIN 33ABRCH2318U1ZT passes the checksum, is Active and the name matches",
        "red_flag": false,
        "status": "met"
       }
      ],
-     "reason": "GSTIN 33AAGCN2345M1ZD passes the checksum, is Active and the name matches",
+     "reason": "GSTIN 33ABRCH2318U1ZT passes the checksum, is Active and the name matches",
      "status": "met"
     },
     "E-04": {
@@ -956,6 +1180,7 @@
        "evidence_level": 2,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Not on the debarment list",
        "red_flag": false,
        "status": "met"
@@ -977,6 +1202,2016 @@
        "evidence_level": 2,
        "evidence_quote": "Tamil Nadu",
        "mismatch": false,
+       "patent_no": "",
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "clinical_validation_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Sensitivity 93.1%, specificity 84.2% on 5,200 chest X-rays",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "clinical_validation_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: Sensitivity 93.1%, specificity 84.2% on 5,200 chest X-rays",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Sensitivity 93%, specificity 84% on 5,200 X-rays: confirmed by an accredited lab",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Sensitivity 93%, specificity 84% on 5,200 X-rays: confirmed by an accredited lab",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Rs 46.75 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Rs 46.75 lakh",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "3-year cost Rs 46.75 lakh (one-time Rs 40.00 lakh + 3 x Rs 2.25 lakh per year), within the Rs 60.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 46.75 lakh (one-time Rs 40.00 lakh + 3 x Rs 2.25 lakh per year), within the Rs 60.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "MD-DEMO-7007: Trichy PulmoVision Pvt Ltd, model PulmoVision TB 3, valid till 2029-06-30",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "licence_copy.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "MD-DEMO-7007: Trichy PulmoVision Pvt Ltd, model PulmoVision TB 3, valid till 2029-06-30",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "CDSCO MD-DEMO-7007 matches holder and model, valid till 2029-06-30",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CDSCO MD-DEMO-7007 matches holder and model, valid till 2029-06-30",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "integration_proof.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "ABDM integration note",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "integration_proof.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "ABDM integration note",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "ABDM-compatible export: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "ABDM-compatible export: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "workflow_description.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "workflow_description.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-07",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    }
+   },
+   "claims": 11,
+   "company_name": "Trichy PulmoVision Pvt Ltd",
+   "cost": {
+    "all_items_priced": false,
+    "budget": 6000000,
+    "one_time": [
+     {
+      "amount_inr": 4000000,
+      "item": "GPU edge server",
+      "qty": 10,
+      "unit_price_inr": 400000
+     }
+    ],
+    "one_time_total": 4000000,
+    "price_checks": [
+     {
+      "item": "GPU edge server",
+      "overpriced": false,
+      "ratio": 0.89,
+      "ref_price_inr": 450000,
+      "unit_price_inr": 400000
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 1.35,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 135000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 135000,
+      "item": "Annual maintenance"
+     },
+     {
+      "amount_inr": 90000,
+      "item": "Software updates and support"
+     }
+    ],
+    "running_total_per_year": 225000,
+    "tco_3yr": 4675000,
+    "within_budget": true
+   },
+   "cost_score": 100.0,
+   "documents": [
+    "client_letter.pdf",
+    "clinical_validation_report.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "demo_photos.pdf",
+    "integration_proof.pdf",
+    "lab_test_report.pdf",
+    "licence_copy.pdf",
+    "workflow_description.pdf"
+   ],
+   "final": 76.9,
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-07",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Trichy PulmoVision Pvt Ltd, Active",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "CIN U72900TN2020PTC103699 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Trichy PulmoVision Pvt Ltd, Recognised",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "DPIIT DIPP155697 valid till 2030-11-23",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Trichy PulmoVision Pvt Ltd, Active",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "GSTIN 33ABRCH2318U1ZT passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "clinical_validation_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Sensitivity 93.1%, specificity 84.2% on 5,200 chest X-rays",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Sensitivity 93%, specificity 84% on 5,200 X-rays: confirmed by an accredited lab",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Rs 46.75 lakh",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "3-year cost Rs 46.75 lakh (one-time Rs 40.00 lakh + 3 x Rs 2.25 lakh per year), within the Rs 60.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "MD-DEMO-7007: Trichy PulmoVision Pvt Ltd, model PulmoVision TB 3, valid till 2029-06-30",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "CDSCO MD-DEMO-7007 matches holder and model, valid till 2029-06-30",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "integration_proof.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "ABDM integration note",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "ABDM-compatible export: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "workflow_description.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
+   "label": "",
+   "manual_checks": [],
+   "max_points": 67.0,
+   "penalty": 0,
+   "points": 44.9,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from Trichy PulmoVision Pvt Ltd\n\nTB screening tuned on scans from tertiary hospitals. It works without internet and exports reports in the national health record format.\n",
+   "quality": 67.0,
+   "rank": 2,
+   "red_flags": [],
+   "rejected": false,
+   "report": "Meets all must-have cards; 7 of 11 claims verified, including: Clinical validation: sensitivity >= 90% and specificity >= 80% for TB; Medical device licence for the AI software (mock CDSCO registry).\nNo red flags found.",
+   "score": 44.9,
+   "startup_id": "HC7",
+   "trust_score": 0.68,
+   "verified_claims": 7
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Madurai MediScan AI Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Madurai MediScan AI Pvt Ltd, Active",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "CIN U72900TN2021PTC103425 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2021PTC103425 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Madurai MediScan AI Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Madurai MediScan AI Pvt Ltd, Recognised",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "DPIIT DIPP155275 valid till 2031-06-18",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP155275 valid till 2031-06-18",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Madurai MediScan AI Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Madurai MediScan AI Pvt Ltd, Active",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "GSTIN 33ABPCF2212E1Z1 passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33ABPCF2212E1Z1 passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "clinical_validation_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Sensitivity 92.1%, specificity 85.2% on 3,500 chest X-rays",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "clinical_validation_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: Sensitivity 92.1%, specificity 85.2% on 3,500 chest X-rays",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Sensitivity 92%, specificity 85% on 3,500 X-rays: confirmed by an accredited lab",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Sensitivity 92%, specificity 85% on 3,500 X-rays: confirmed by an accredited lab",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Rs 47.90 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Rs 47.90 lakh",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "3-year cost Rs 47.90 lakh (one-time Rs 41.00 lakh + 3 x Rs 2.30 lakh per year), within the Rs 60.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 47.90 lakh (one-time Rs 41.00 lakh + 3 x Rs 2.30 lakh per year), within the Rs 60.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "MD-DEMO-7005: Madurai MediScan AI Pvt Ltd, model MediScan-TB 2, valid till 2029-06-30",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "licence_copy.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "MD-DEMO-7005: Madurai MediScan AI Pvt Ltd, model MediScan-TB 2, valid till 2029-06-30",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "CDSCO MD-DEMO-7005 matches holder and model, valid till 2029-06-30",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CDSCO MD-DEMO-7005 matches holder and model, valid till 2029-06-30",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "integration_proof.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "ABDM integration note",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "integration_proof.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "ABDM integration note",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "ABDM-compatible export: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "ABDM-compatible export: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "workflow_description.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "workflow_description.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-07",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    }
+   },
+   "claims": 11,
+   "company_name": "Madurai MediScan AI Pvt Ltd",
+   "cost": {
+    "all_items_priced": false,
+    "budget": 6000000,
+    "one_time": [
+     {
+      "amount_inr": 4100000,
+      "item": "GPU edge server",
+      "qty": 10,
+      "unit_price_inr": 410000
+     }
+    ],
+    "one_time_total": 4100000,
+    "price_checks": [
+     {
+      "item": "GPU edge server",
+      "overpriced": false,
+      "ratio": 0.91,
+      "ref_price_inr": 450000,
+      "unit_price_inr": 410000
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 1.4,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 140000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 140000,
+      "item": "Annual maintenance"
+     },
+     {
+      "amount_inr": 90000,
+      "item": "Software updates and support"
+     }
+    ],
+    "running_total_per_year": 230000,
+    "tco_3yr": 4790000,
+    "within_budget": true
+   },
+   "cost_score": 97.6,
+   "documents": [
+    "client_letter.pdf",
+    "clinical_validation_report.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "demo_photos.pdf",
+    "integration_proof.pdf",
+    "lab_test_report.pdf",
+    "licence_copy.pdf",
+    "workflow_description.pdf"
+   ],
+   "final": 76.2,
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-07",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Madurai MediScan AI Pvt Ltd, Active",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "CIN U72900TN2021PTC103425 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Madurai MediScan AI Pvt Ltd, Recognised",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "DPIIT DIPP155275 valid till 2031-06-18",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Madurai MediScan AI Pvt Ltd, Active",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "GSTIN 33ABPCF2212E1Z1 passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "clinical_validation_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Sensitivity 92.1%, specificity 85.2% on 3,500 chest X-rays",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Sensitivity 92%, specificity 85% on 3,500 X-rays: confirmed by an accredited lab",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Rs 47.90 lakh",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "3-year cost Rs 47.90 lakh (one-time Rs 41.00 lakh + 3 x Rs 2.30 lakh per year), within the Rs 60.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "MD-DEMO-7005: Madurai MediScan AI Pvt Ltd, model MediScan-TB 2, valid till 2029-06-30",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "CDSCO MD-DEMO-7005 matches holder and model, valid till 2029-06-30",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "integration_proof.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "ABDM integration note",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "ABDM-compatible export: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "workflow_description.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
+   "label": "",
+   "manual_checks": [],
+   "max_points": 67.0,
+   "penalty": 0,
+   "points": 44.9,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from Madurai MediScan AI Pvt Ltd\n\nChest X-ray screening for district hospitals. The software marks suspicious areas and ranks scans so doctors read the urgent ones first.\n",
+   "quality": 67.0,
+   "rank": 3,
+   "red_flags": [],
+   "rejected": false,
+   "report": "Meets all must-have cards; 7 of 11 claims verified, including: Clinical validation: sensitivity >= 90% and specificity >= 80% for TB; Medical device licence for the AI software (mock CDSCO registry).\nNo red flags found.",
+   "score": 44.9,
+   "startup_id": "HC5",
+   "trust_score": 0.68,
+   "verified_claims": 7
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Salem ChestCare Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Salem ChestCare Pvt Ltd, Active",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "CIN U72900TN2022PTC103562 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2022PTC103562 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Salem ChestCare Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Salem ChestCare Pvt Ltd, Recognised",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "DPIIT DIPP155486 valid till 2032-02-07",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP155486 valid till 2032-02-07",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Salem ChestCare Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Salem ChestCare Pvt Ltd, Active",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "GSTIN 33ABQCG2265M1Z5 passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33ABQCG2265M1Z5 passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "clinical_validation_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Sensitivity 91.1%, specificity 83.2% on 3,000 chest X-rays",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "clinical_validation_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: Sensitivity 91.1%, specificity 83.2% on 3,000 chest X-rays",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Sensitivity 91%, specificity 83% on 3,000 X-rays: confirmed by an accredited lab",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Sensitivity 91%, specificity 83% on 3,000 X-rays: confirmed by an accredited lab",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Rs 49.70 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Rs 49.70 lakh",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "3-year cost Rs 49.70 lakh (one-time Rs 42.50 lakh + 3 x Rs 2.40 lakh per year), within the Rs 60.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 49.70 lakh (one-time Rs 42.50 lakh + 3 x Rs 2.40 lakh per year), within the Rs 60.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "MD-DEMO-7006: Salem ChestCare Pvt Ltd, model ChestCare TB Pro, valid till 2029-06-30",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "licence_copy.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "MD-DEMO-7006: Salem ChestCare Pvt Ltd, model ChestCare TB Pro, valid till 2029-06-30",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "CDSCO MD-DEMO-7006 matches holder and model, valid till 2029-06-30",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CDSCO MD-DEMO-7006 matches holder and model, valid till 2029-06-30",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "integration_proof.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "ABDM integration note",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "",
+       "evidence_file": "integration_proof.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "ABDM integration note",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "ABDM-compatible export: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "ABDM-compatible export: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-05": {
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "",
+       "evidence_file": "demo_photos.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-06": {
+     "evidence_file": "workflow_description.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "workflow_description.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-07",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    }
+   },
+   "claims": 11,
+   "company_name": "Salem ChestCare Pvt Ltd",
+   "cost": {
+    "all_items_priced": false,
+    "budget": 6000000,
+    "one_time": [
+     {
+      "amount_inr": 4250000,
+      "item": "GPU edge server",
+      "qty": 10,
+      "unit_price_inr": 425000
+     }
+    ],
+    "one_time_total": 4250000,
+    "price_checks": [
+     {
+      "item": "GPU edge server",
+      "overpriced": false,
+      "ratio": 0.94,
+      "ref_price_inr": 450000,
+      "unit_price_inr": 425000
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 1.5,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 150000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 150000,
+      "item": "Annual maintenance"
+     },
+     {
+      "amount_inr": 90000,
+      "item": "Software updates and support"
+     }
+    ],
+    "running_total_per_year": 240000,
+    "tco_3yr": 4970000,
+    "within_budget": true
+   },
+   "cost_score": 94.1,
+   "documents": [
+    "client_letter.pdf",
+    "clinical_validation_report.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "demo_photos.pdf",
+    "integration_proof.pdf",
+    "lab_test_report.pdf",
+    "licence_copy.pdf",
+    "workflow_description.pdf"
+   ],
+   "final": 75.1,
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-07",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Salem ChestCare Pvt Ltd, Active",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "CIN U72900TN2022PTC103562 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Salem ChestCare Pvt Ltd, Recognised",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "DPIIT DIPP155486 valid till 2032-02-07",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Salem ChestCare Pvt Ltd, Active",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "GSTIN 33ABQCG2265M1Z5 passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "clinical_validation_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Sensitivity 91.1%, specificity 83.2% on 3,000 chest X-rays",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Sensitivity 91%, specificity 83% on 3,000 X-rays: confirmed by an accredited lab",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Rs 49.70 lakh",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "3-year cost Rs 49.70 lakh (one-time Rs 42.50 lakh + 3 x Rs 2.40 lakh per year), within the Rs 60.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "MD-DEMO-7006: Salem ChestCare Pvt Ltd, model ChestCare TB Pro, valid till 2029-06-30",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "CDSCO MD-DEMO-7006 matches holder and model, valid till 2029-06-30",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "",
+     "evidence_file": "integration_proof.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "ABDM integration note",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "ABDM-compatible export: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "",
+     "evidence_file": "demo_photos.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Runs on a local server, no internet needed: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "workflow_description.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
+   "label": "",
+   "manual_checks": [],
+   "max_points": 67.0,
+   "penalty": 0,
+   "points": 44.9,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from Salem ChestCare Pvt Ltd\n\nA licensed TB reading aid that runs on one server inside the health centre. Doctors see a risk score and a heat map and sign off every case.\n",
+   "quality": 67.0,
+   "rank": 4,
+   "red_flags": [],
+   "rejected": false,
+   "report": "Meets all must-have cards; 7 of 11 claims verified, including: Clinical validation: sensitivity >= 90% and specificity >= 80% for TB; Medical device licence for the AI software (mock CDSCO registry).\nNo red flags found.",
+   "score": 44.9,
+   "startup_id": "HC6",
+   "trust_score": 0.68,
+   "verified_claims": 7
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Coimbatore XrayWise Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Coimbatore XrayWise Pvt Ltd, Active",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "CIN U72900TN2023PTC103836 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2023PTC103836 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Coimbatore XrayWise Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Coimbatore XrayWise Pvt Ltd, Recognised",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "DPIIT DIPP155908 valid till 2033-03-15",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP155908 valid till 2033-03-15",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Coimbatore XrayWise Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Coimbatore XrayWise Pvt Ltd, Active",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "GSTIN 33ABSCJ2371B1ZO passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33ABSCJ2371B1ZO passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Registered office is in Tamil Nadu",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Registered office is in Tamil Nadu",
+     "status": "met"
+    },
+    "R-01": {
+     "evidence_file": "clinical_validation_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Sensitivity 90.1%, specificity 80.2% on 1,600 chest X-rays",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-01",
+       "code": "",
+       "evidence_file": "clinical_validation_report.pdf",
+       "evidence_level": 3,
+       "evidence_quote": "Result: Sensitivity 90.1%, specificity 80.2% on 1,600 chest X-rays",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Sensitivity 90%, specificity 80% on 1,600 X-rays: confirmed by an accredited lab",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Sensitivity 90%, specificity 80% on 1,600 X-rays: confirmed by an accredited lab",
+     "status": "met"
+    },
+    "R-02": {
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Rs 51.50 lakh",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-02",
+       "code": "",
+       "evidence_file": "cost_sheet.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "Rs 51.50 lakh",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "3-year cost Rs 51.50 lakh (one-time Rs 44.00 lakh + 3 x Rs 2.50 lakh per year), within the Rs 60.00 lakh budget",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "3-year cost Rs 51.50 lakh (one-time Rs 44.00 lakh + 3 x Rs 2.50 lakh per year), within the Rs 60.00 lakh budget",
+     "status": "met"
+    },
+    "R-03": {
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "MD-DEMO-7008: Coimbatore XrayWise Pvt Ltd, model XrayWise TB, valid till 2029-06-30",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-03",
+       "code": "",
+       "evidence_file": "licence_copy.pdf",
+       "evidence_level": 2,
+       "evidence_quote": "MD-DEMO-7008: Coimbatore XrayWise Pvt Ltd, model XrayWise TB, valid till 2029-06-30",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "CDSCO MD-DEMO-7008 matches holder and model, valid till 2029-06-30",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CDSCO MD-DEMO-7008 matches holder and model, valid till 2029-06-30",
+     "status": "met"
+    },
+    "R-04": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-04",
+       "code": "no_proof",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Claimed only ('ABDM-compatible export'), no proof uploaded",
+       "red_flag": false,
+       "status": "not_met"
+      }
+     ],
+     "reason": "Claimed only ('ABDM-compatible export'), no proof uploaded",
+     "status": "not_met"
+    },
+    "R-05": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-05",
+       "code": "no_proof",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Claimed only ('Runs on a local server, no internet needed'), no proof uploaded",
+       "red_flag": false,
+       "status": "not_met"
+      }
+     ],
+     "reason": "Claimed only ('Runs on a local server, no internet needed'), no proof uploaded",
+     "status": "not_met"
+    },
+    "R-06": {
+     "evidence_file": "workflow_description.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Spec and cost agent",
+       "card_id": "R-06",
+       "code": "",
+       "evidence_file": "workflow_description.pdf",
+       "evidence_level": 1,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+     "status": "met"
+    },
+    "R-07": {
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Intake agent",
+       "card_id": "R-07",
+       "code": "unanswered",
+       "evidence_file": "",
+       "evidence_level": 0,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "The startup did not answer this card",
+       "red_flag": false,
+       "status": "unanswered"
+      }
+     ],
+     "reason": "The startup did not answer this card",
+     "status": "unanswered"
+    }
+   },
+   "claims": 11,
+   "company_name": "Coimbatore XrayWise Pvt Ltd",
+   "cost": {
+    "all_items_priced": false,
+    "budget": 6000000,
+    "one_time": [
+     {
+      "amount_inr": 4400000,
+      "item": "GPU edge server",
+      "qty": 10,
+      "unit_price_inr": 440000
+     }
+    ],
+    "one_time_total": 4400000,
+    "price_checks": [
+     {
+      "item": "GPU edge server",
+      "overpriced": false,
+      "ratio": 0.98,
+      "ref_price_inr": 450000,
+      "unit_price_inr": 440000
+     },
+     {
+      "item": "Annual maintenance",
+      "overpriced": false,
+      "ratio": 1.6,
+      "ref_price_inr": 100000,
+      "unit_price_inr": 160000
+     }
+    ],
+    "running_per_year": [
+     {
+      "amount_inr": 160000,
+      "item": "Annual maintenance"
+     },
+     {
+      "amount_inr": 90000,
+      "item": "Software updates and support"
+     }
+    ],
+    "running_total_per_year": 250000,
+    "tco_3yr": 5150000,
+    "within_budget": true
+   },
+   "cost_score": 90.8,
+   "documents": [
+    "clinical_validation_report.pdf",
+    "cost_sheet.pdf",
+    "datasheet.pdf",
+    "lab_test_report.pdf",
+    "licence_copy.pdf",
+    "workflow_description.pdf"
+   ],
+   "final": 68.3,
+   "findings": [
+    {
+     "agent": "Intake agent",
+     "card_id": "R-07",
+     "code": "unanswered",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "The startup did not answer this card",
+     "red_flag": false,
+     "status": "unanswered"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-01",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Coimbatore XrayWise Pvt Ltd, Active",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "CIN U72900TN2023PTC103836 is Active in the company registry",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-02",
+     "code": "",
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Coimbatore XrayWise Pvt Ltd, Recognised",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "DPIIT DIPP155908 valid till 2033-03-15",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-03",
+     "code": "",
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Coimbatore XrayWise Pvt Ltd, Active",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "GSTIN 33ABSCJ2371B1ZO passes the checksum, is Active and the name matches",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-04",
+     "code": "",
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Not on the debarment list",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Record agent",
+     "card_id": "E-05",
+     "code": "",
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Registered office is in Tamil Nadu",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "",
+     "evidence_file": "clinical_validation_report.pdf",
+     "evidence_level": 3,
+     "evidence_quote": "Result: Sensitivity 90.1%, specificity 80.2% on 1,600 chest X-rays",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Sensitivity 90%, specificity 80% on 1,600 X-rays: confirmed by an accredited lab",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-02",
+     "code": "",
+     "evidence_file": "cost_sheet.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "Rs 51.50 lakh",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "3-year cost Rs 51.50 lakh (one-time Rs 44.00 lakh + 3 x Rs 2.50 lakh per year), within the Rs 60.00 lakh budget",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-03",
+     "code": "",
+     "evidence_file": "licence_copy.pdf",
+     "evidence_level": 2,
+     "evidence_quote": "MD-DEMO-7008: Coimbatore XrayWise Pvt Ltd, model XrayWise TB, valid till 2029-06-30",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "CDSCO MD-DEMO-7008 matches holder and model, valid till 2029-06-30",
+     "red_flag": false,
+     "status": "met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "no_proof",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Claimed only ('ABDM-compatible export'), no proof uploaded",
+     "red_flag": false,
+     "status": "not_met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-05",
+     "code": "no_proof",
+     "evidence_file": "",
+     "evidence_level": 0,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "Claimed only ('Runs on a local server, no internet needed'), no proof uploaded",
+     "red_flag": false,
+     "status": "not_met"
+    },
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-06",
+     "code": "",
+     "evidence_file": "workflow_description.pdf",
+     "evidence_level": 1,
+     "evidence_quote": "",
+     "mismatch": false,
+     "patent_no": "",
+     "reason": "AI flags, doctor confirms: shown only in the startup's own file",
+     "red_flag": false,
+     "status": "met"
+    }
+   ],
+   "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
+   "label": "",
+   "manual_checks": [],
+   "max_points": 67.0,
+   "penalty": 0,
+   "points": 39.3,
+   "proposal": "[SAMPLE - FICTIONAL] Proposal from Coimbatore XrayWise Pvt Ltd\n\nA compact TB screening tool for primary health centres. It flags likely cases for the doctor; larger validation studies are still under way.\n",
+   "quality": 58.7,
+   "rank": 5,
+   "red_flags": [],
+   "rejected": false,
+   "report": "Meets all must-have cards; 7 of 11 claims verified, including: Clinical validation: sensitivity >= 90% and specificity >= 80% for TB; Medical device licence for the AI software (mock CDSCO registry).\nNo red flags found.",
+   "score": 39.3,
+   "startup_id": "HC8",
+   "trust_score": 0.68,
+   "verified_claims": 7
+  },
+  {
+   "cells": {
+    "E-01": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "LungCheck AI Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-01",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "LungCheck AI Pvt Ltd, Active",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "CIN U72900TN2023PTC100822 is Active in the company registry",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "CIN U72900TN2023PTC100822 is Active in the company registry",
+     "status": "met"
+    },
+    "E-02": {
+     "evidence_file": "dpiit.csv",
+     "evidence_level": 2,
+     "evidence_quote": "LungCheck AI Pvt Ltd, Recognised",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-02",
+       "code": "",
+       "evidence_file": "dpiit.csv",
+       "evidence_level": 2,
+       "evidence_quote": "LungCheck AI Pvt Ltd, Recognised",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "DPIIT DIPP151266 valid till 2033-08-20",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "DPIIT DIPP151266 valid till 2033-08-20",
+     "status": "met"
+    },
+    "E-03": {
+     "evidence_file": "gst.csv",
+     "evidence_level": 2,
+     "evidence_quote": "LungCheck AI Pvt Ltd, Active",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-03",
+       "code": "",
+       "evidence_file": "gst.csv",
+       "evidence_level": 2,
+       "evidence_quote": "LungCheck AI Pvt Ltd, Active",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "GSTIN 33AAGCN2345M1ZD passes the checksum, is Active and the name matches",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "GSTIN 33AAGCN2345M1ZD passes the checksum, is Active and the name matches",
+     "status": "met"
+    },
+    "E-04": {
+     "evidence_file": "blacklist.csv",
+     "evidence_level": 2,
+     "evidence_quote": "",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-04",
+       "code": "",
+       "evidence_file": "blacklist.csv",
+       "evidence_level": 2,
+       "evidence_quote": "",
+       "mismatch": false,
+       "patent_no": "",
+       "reason": "Not on the debarment list",
+       "red_flag": false,
+       "status": "met"
+      }
+     ],
+     "reason": "Not on the debarment list",
+     "status": "met"
+    },
+    "E-05": {
+     "evidence_file": "companies.csv",
+     "evidence_level": 2,
+     "evidence_quote": "Tamil Nadu",
+     "findings": [
+      {
+       "agent": "Record agent",
+       "card_id": "E-05",
+       "code": "",
+       "evidence_file": "companies.csv",
+       "evidence_level": 2,
+       "evidence_quote": "Tamil Nadu",
+       "mismatch": false,
+       "patent_no": "",
        "reason": "Registered office is in Tamil Nadu",
        "red_flag": false,
        "status": "met"
@@ -998,6 +3233,7 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Sensitivity 91.0%, specificity 84.2% on 2,500 X-rays",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Sensitivity 91%, specificity 84%: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
@@ -1019,6 +3255,7 @@
        "evidence_level": 1,
        "evidence_quote": "Rs 51.50 lakh",
        "mismatch": false,
+       "patent_no": "",
        "reason": "3-year cost Rs 51.50 lakh (one-time Rs 44.00 lakh + 3 x Rs 2.50 lakh per year), within the Rs 60.00 lakh budget",
        "red_flag": false,
        "status": "met"
@@ -1040,6 +3277,7 @@
        "evidence_level": 2,
        "evidence_quote": "MD-DEMO-7002: LungCheck AI Pvt Ltd, model LungCheck 2, valid till 2029-03-31",
        "mismatch": false,
+       "patent_no": "",
        "reason": "CDSCO MD-DEMO-7002 matches holder and model, valid till 2029-03-31",
        "red_flag": false,
        "status": "met"
@@ -1061,6 +3299,7 @@
        "evidence_level": 1,
        "evidence_quote": "ABDM integration note",
        "mismatch": false,
+       "patent_no": "",
        "reason": "ABDM ready: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -1082,6 +3321,7 @@
        "evidence_level": 1,
        "evidence_quote": "Offline mode; Doctor confirms; We own patent IN-DEMO-540001",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Offline mode: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -1103,6 +3343,7 @@
        "evidence_level": 1,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Doctor confirms: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -1124,6 +3365,7 @@
        "evidence_level": 0,
        "evidence_quote": "Applicant: Chennai RadiAI Pvt Ltd; Status: Granted",
        "mismatch": false,
+       "patent_no": "IN-DEMO-540001",
        "reason": "Patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI Pvt Ltd",
        "red_flag": true,
        "status": "red_flag"
@@ -1177,7 +3419,7 @@
     "tco_3yr": 5150000,
     "within_budget": true
    },
-   "cost_score": 98.1,
+   "cost_score": 90.8,
    "documents": [
     "clinical_validation_report.pdf",
     "cost_sheet.pdf",
@@ -1189,7 +3431,7 @@
     "patent_status.pdf",
     "workflow_description.pdf"
    ],
-   "final": 71.1,
+   "final": 69.0,
    "findings": [
     {
      "agent": "Record agent",
@@ -1199,6 +3441,7 @@
      "evidence_level": 2,
      "evidence_quote": "LungCheck AI Pvt Ltd, Active",
      "mismatch": false,
+     "patent_no": "",
      "reason": "CIN U72900TN2023PTC100822 is Active in the company registry",
      "red_flag": false,
      "status": "met"
@@ -1211,6 +3454,7 @@
      "evidence_level": 2,
      "evidence_quote": "LungCheck AI Pvt Ltd, Recognised",
      "mismatch": false,
+     "patent_no": "",
      "reason": "DPIIT DIPP151266 valid till 2033-08-20",
      "red_flag": false,
      "status": "met"
@@ -1223,6 +3467,7 @@
      "evidence_level": 2,
      "evidence_quote": "LungCheck AI Pvt Ltd, Active",
      "mismatch": false,
+     "patent_no": "",
      "reason": "GSTIN 33AAGCN2345M1ZD passes the checksum, is Active and the name matches",
      "red_flag": false,
      "status": "met"
@@ -1235,6 +3480,7 @@
      "evidence_level": 2,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Not on the debarment list",
      "red_flag": false,
      "status": "met"
@@ -1247,6 +3493,7 @@
      "evidence_level": 2,
      "evidence_quote": "Tamil Nadu",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Registered office is in Tamil Nadu",
      "red_flag": false,
      "status": "met"
@@ -1259,6 +3506,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Sensitivity 91.0%, specificity 84.2% on 2,500 X-rays",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Sensitivity 91%, specificity 84%: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
@@ -1271,6 +3519,7 @@
      "evidence_level": 1,
      "evidence_quote": "Rs 51.50 lakh",
      "mismatch": false,
+     "patent_no": "",
      "reason": "3-year cost Rs 51.50 lakh (one-time Rs 44.00 lakh + 3 x Rs 2.50 lakh per year), within the Rs 60.00 lakh budget",
      "red_flag": false,
      "status": "met"
@@ -1283,6 +3532,7 @@
      "evidence_level": 2,
      "evidence_quote": "MD-DEMO-7002: LungCheck AI Pvt Ltd, model LungCheck 2, valid till 2029-03-31",
      "mismatch": false,
+     "patent_no": "",
      "reason": "CDSCO MD-DEMO-7002 matches holder and model, valid till 2029-03-31",
      "red_flag": false,
      "status": "met"
@@ -1295,6 +3545,7 @@
      "evidence_level": 1,
      "evidence_quote": "ABDM integration note",
      "mismatch": false,
+     "patent_no": "",
      "reason": "ABDM ready: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -1307,6 +3558,7 @@
      "evidence_level": 1,
      "evidence_quote": "Offline mode; Doctor confirms; We own patent IN-DEMO-540001",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Offline mode: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -1319,6 +3571,7 @@
      "evidence_level": 1,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Doctor confirms: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -1331,6 +3584,7 @@
      "evidence_level": 0,
      "evidence_quote": "Applicant: Chennai RadiAI Pvt Ltd; Status: Granted",
      "mismatch": false,
+     "patent_no": "IN-DEMO-540001",
      "reason": "Patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI Pvt Ltd",
      "red_flag": true,
      "status": "red_flag"
@@ -1348,19 +3602,21 @@
      "evidence_level": 0,
      "evidence_quote": "Applicant: Chennai RadiAI Pvt Ltd; Status: Granted",
      "mismatch": false,
+     "patent_no": "IN-DEMO-540001",
      "reason": "Patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI Pvt Ltd",
      "red_flag": true,
      "status": "red_flag"
     }
    ],
    "integrity_hold": true,
+   "label": "",
    "manual_checks": [],
    "max_points": 67.0,
    "penalty": 5,
    "points": 44.9,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from LungCheck AI Pvt Ltd\n\nValidated and licensed TB AI. We hold a granted patent.\n",
    "quality": 59.6,
-   "rank": 2,
+   "rank": 6,
    "red_flags": [
     {
      "agent": "Patent agent",
@@ -1370,6 +3626,7 @@
      "evidence_level": 0,
      "evidence_quote": "Applicant: Chennai RadiAI Pvt Ltd; Status: Granted",
      "mismatch": false,
+     "patent_no": "IN-DEMO-540001",
      "reason": "Patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI Pvt Ltd",
      "red_flag": true,
      "status": "red_flag"
@@ -1397,6 +3654,7 @@
        "evidence_level": 2,
        "evidence_quote": "MedVision Labs Pvt Ltd, Active",
        "mismatch": false,
+       "patent_no": "",
        "reason": "CIN U72900TN2024PTC100959 is Active in the company registry",
        "red_flag": false,
        "status": "met"
@@ -1418,6 +3676,7 @@
        "evidence_level": 2,
        "evidence_quote": "MedVision Labs Pvt Ltd, Recognised",
        "mismatch": false,
+       "patent_no": "",
        "reason": "DPIIT DIPP151477 valid till 2034-04-04",
        "red_flag": false,
        "status": "met"
@@ -1439,6 +3698,7 @@
        "evidence_level": 2,
        "evidence_quote": "MedVision Labs Pvt Ltd, Active",
        "mismatch": false,
+       "patent_no": "",
        "reason": "GSTIN 33AAHCP6789N1ZK passes the checksum, is Active and the name matches",
        "red_flag": false,
        "status": "met"
@@ -1460,6 +3720,7 @@
        "evidence_level": 2,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Not on the debarment list",
        "red_flag": false,
        "status": "met"
@@ -1481,6 +3742,7 @@
        "evidence_level": 2,
        "evidence_quote": "Tamil Nadu",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Registered office is in Tamil Nadu",
        "red_flag": false,
        "status": "met"
@@ -1502,6 +3764,7 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Sensitivity 92.0%, specificity 81.0% on 1,800 X-rays",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Sensitivity 92%, specificity 81%: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
@@ -1523,6 +3786,7 @@
        "evidence_level": 2,
        "evidence_quote": "Rs 46.20 lakh",
        "mismatch": false,
+       "patent_no": "",
        "reason": "3-year cost Rs 46.20 lakh (one-time Rs 42.00 lakh + 3 x Rs 1.40 lakh per year), within the Rs 60.00 lakh budget",
        "red_flag": false,
        "status": "met"
@@ -1544,6 +3808,7 @@
        "evidence_level": 0,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "No CDSCO licence number given (Licence applied for)",
        "red_flag": false,
        "status": "not_met"
@@ -1565,6 +3830,7 @@
        "evidence_level": 0,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "The startup did not answer this card",
        "red_flag": false,
        "status": "unanswered"
@@ -1586,6 +3852,7 @@
        "evidence_level": 1,
        "evidence_quote": "Offline; Doctor confirms",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Offline: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -1607,6 +3874,7 @@
        "evidence_level": 1,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Doctor confirms: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -1628,6 +3896,7 @@
        "evidence_level": 0,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "The startup did not answer this card",
        "red_flag": false,
        "status": "unanswered"
@@ -1696,6 +3965,7 @@
      "evidence_level": 0,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "The startup did not answer this card",
      "red_flag": false,
      "status": "unanswered"
@@ -1708,6 +3978,7 @@
      "evidence_level": 0,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "The startup did not answer this card",
      "red_flag": false,
      "status": "unanswered"
@@ -1720,6 +3991,7 @@
      "evidence_level": 2,
      "evidence_quote": "MedVision Labs Pvt Ltd, Active",
      "mismatch": false,
+     "patent_no": "",
      "reason": "CIN U72900TN2024PTC100959 is Active in the company registry",
      "red_flag": false,
      "status": "met"
@@ -1732,6 +4004,7 @@
      "evidence_level": 2,
      "evidence_quote": "MedVision Labs Pvt Ltd, Recognised",
      "mismatch": false,
+     "patent_no": "",
      "reason": "DPIIT DIPP151477 valid till 2034-04-04",
      "red_flag": false,
      "status": "met"
@@ -1744,6 +4017,7 @@
      "evidence_level": 2,
      "evidence_quote": "MedVision Labs Pvt Ltd, Active",
      "mismatch": false,
+     "patent_no": "",
      "reason": "GSTIN 33AAHCP6789N1ZK passes the checksum, is Active and the name matches",
      "red_flag": false,
      "status": "met"
@@ -1756,6 +4030,7 @@
      "evidence_level": 2,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Not on the debarment list",
      "red_flag": false,
      "status": "met"
@@ -1768,6 +4043,7 @@
      "evidence_level": 2,
      "evidence_quote": "Tamil Nadu",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Registered office is in Tamil Nadu",
      "red_flag": false,
      "status": "met"
@@ -1780,6 +4056,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Sensitivity 92.0%, specificity 81.0% on 1,800 X-rays",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Sensitivity 92%, specificity 81%: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
@@ -1792,6 +4069,7 @@
      "evidence_level": 2,
      "evidence_quote": "Rs 46.20 lakh",
      "mismatch": false,
+     "patent_no": "",
      "reason": "3-year cost Rs 46.20 lakh (one-time Rs 42.00 lakh + 3 x Rs 1.40 lakh per year), within the Rs 60.00 lakh budget",
      "red_flag": false,
      "status": "met"
@@ -1804,6 +4082,7 @@
      "evidence_level": 0,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "No CDSCO licence number given (Licence applied for)",
      "red_flag": false,
      "status": "not_met"
@@ -1816,6 +4095,7 @@
      "evidence_level": 1,
      "evidence_quote": "Offline; Doctor confirms",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Offline: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -1828,6 +4108,7 @@
      "evidence_level": 1,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Doctor confirms: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -1844,6 +4125,7 @@
    "group_label": "Not eligible",
    "integrity_flags": [],
    "integrity_hold": false,
+   "label": "",
    "manual_checks": [],
    "max_points": 67.0,
    "penalty": 0,
@@ -1874,6 +4156,7 @@
        "evidence_level": 2,
        "evidence_quote": "ScanSaathi Health Pvt Ltd, Active",
        "mismatch": false,
+       "patent_no": "",
        "reason": "CIN U72900TN2022PTC101096 is Active in the company registry",
        "red_flag": false,
        "status": "met"
@@ -1895,6 +4178,7 @@
        "evidence_level": 2,
        "evidence_quote": "ScanSaathi Health Pvt Ltd, Recognised",
        "mismatch": false,
+       "patent_no": "",
        "reason": "DPIIT DIPP151688 valid till 2032-11-11",
        "red_flag": false,
        "status": "met"
@@ -1916,6 +4200,7 @@
        "evidence_level": 2,
        "evidence_quote": "ScanSaathi Health Pvt Ltd, Active",
        "mismatch": false,
+       "patent_no": "",
        "reason": "GSTIN 33AAJCQ1357P1ZZ passes the checksum, is Active and the name matches",
        "red_flag": false,
        "status": "met"
@@ -1937,6 +4222,7 @@
        "evidence_level": 2,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Not on the debarment list",
        "red_flag": false,
        "status": "met"
@@ -1958,6 +4244,7 @@
        "evidence_level": 2,
        "evidence_quote": "Tamil Nadu",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Registered office is in Tamil Nadu",
        "red_flag": false,
        "status": "met"
@@ -1979,6 +4266,7 @@
        "evidence_level": 3,
        "evidence_quote": "Result: Sensitivity 90.2%, specificity 82.5% on 3,000 X-rays",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Sensitivity 90%, specificity 82%: confirmed by an accredited lab",
        "red_flag": false,
        "status": "met"
@@ -2000,6 +4288,7 @@
        "evidence_level": 0,
        "evidence_quote": "Rs 84.60 lakh",
        "mismatch": false,
+       "patent_no": "",
        "reason": "3-year cost Rs 84.60 lakh (one-time Rs 81.00 lakh + 3 x Rs 1.20 lakh per year), OVER the Rs 60.00 lakh budget",
        "red_flag": false,
        "status": "not_met"
@@ -2012,6 +4301,7 @@
        "evidence_level": 0,
        "evidence_quote": "reference Rs 450,000",
        "mismatch": false,
+       "patent_no": "",
        "reason": "GPU edge server priced Rs 1,350,000 each, 3x the reference price of Rs 450,000",
        "red_flag": true,
        "status": "red_flag"
@@ -2033,6 +4323,7 @@
        "evidence_level": 2,
        "evidence_quote": "MD-DEMO-7004: ScanSaathi Health Pvt Ltd, model ScanSaathi TB, valid till 2028-12-31",
        "mismatch": false,
+       "patent_no": "",
        "reason": "CDSCO MD-DEMO-7004 matches holder and model, valid till 2028-12-31",
        "red_flag": false,
        "status": "met"
@@ -2054,6 +4345,7 @@
        "evidence_level": 0,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "The startup did not answer this card",
        "red_flag": false,
        "status": "unanswered"
@@ -2075,6 +4367,7 @@
        "evidence_level": 1,
        "evidence_quote": "Screens show the claimed features: Sensitivity 90%, specificity 82%; Licensed; Offline; Doctor",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Offline: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -2096,6 +4389,7 @@
        "evidence_level": 1,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "Doctor confirms: shown only in the startup's own file",
        "red_flag": false,
        "status": "met"
@@ -2117,6 +4411,7 @@
        "evidence_level": 0,
        "evidence_quote": "",
        "mismatch": false,
+       "patent_no": "",
        "reason": "The startup did not answer this card",
        "red_flag": false,
        "status": "unanswered"
@@ -2166,7 +4461,7 @@
     "tco_3yr": 8460000,
     "within_budget": false
    },
-   "cost_score": 59.7,
+   "cost_score": 55.3,
    "documents": [
     "client_letter.pdf",
     "clinical_validation_report.pdf",
@@ -2177,7 +4472,7 @@
     "licence_copy.pdf",
     "workflow_description.pdf"
    ],
-   "final": 56.3,
+   "final": 54.9,
    "findings": [
     {
      "agent": "Intake agent",
@@ -2187,6 +4482,7 @@
      "evidence_level": 0,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "The startup did not answer this card",
      "red_flag": false,
      "status": "unanswered"
@@ -2199,6 +4495,7 @@
      "evidence_level": 0,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "The startup did not answer this card",
      "red_flag": false,
      "status": "unanswered"
@@ -2211,6 +4508,7 @@
      "evidence_level": 2,
      "evidence_quote": "ScanSaathi Health Pvt Ltd, Active",
      "mismatch": false,
+     "patent_no": "",
      "reason": "CIN U72900TN2022PTC101096 is Active in the company registry",
      "red_flag": false,
      "status": "met"
@@ -2223,6 +4521,7 @@
      "evidence_level": 2,
      "evidence_quote": "ScanSaathi Health Pvt Ltd, Recognised",
      "mismatch": false,
+     "patent_no": "",
      "reason": "DPIIT DIPP151688 valid till 2032-11-11",
      "red_flag": false,
      "status": "met"
@@ -2235,6 +4534,7 @@
      "evidence_level": 2,
      "evidence_quote": "ScanSaathi Health Pvt Ltd, Active",
      "mismatch": false,
+     "patent_no": "",
      "reason": "GSTIN 33AAJCQ1357P1ZZ passes the checksum, is Active and the name matches",
      "red_flag": false,
      "status": "met"
@@ -2247,6 +4547,7 @@
      "evidence_level": 2,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Not on the debarment list",
      "red_flag": false,
      "status": "met"
@@ -2259,6 +4560,7 @@
      "evidence_level": 2,
      "evidence_quote": "Tamil Nadu",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Registered office is in Tamil Nadu",
      "red_flag": false,
      "status": "met"
@@ -2271,6 +4573,7 @@
      "evidence_level": 3,
      "evidence_quote": "Result: Sensitivity 90.2%, specificity 82.5% on 3,000 X-rays",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Sensitivity 90%, specificity 82%: confirmed by an accredited lab",
      "red_flag": false,
      "status": "met"
@@ -2283,6 +4586,7 @@
      "evidence_level": 0,
      "evidence_quote": "Rs 84.60 lakh",
      "mismatch": false,
+     "patent_no": "",
      "reason": "3-year cost Rs 84.60 lakh (one-time Rs 81.00 lakh + 3 x Rs 1.20 lakh per year), OVER the Rs 60.00 lakh budget",
      "red_flag": false,
      "status": "not_met"
@@ -2295,6 +4599,7 @@
      "evidence_level": 0,
      "evidence_quote": "reference Rs 450,000",
      "mismatch": false,
+     "patent_no": "",
      "reason": "GPU edge server priced Rs 1,350,000 each, 3x the reference price of Rs 450,000",
      "red_flag": true,
      "status": "red_flag"
@@ -2307,6 +4612,7 @@
      "evidence_level": 2,
      "evidence_quote": "MD-DEMO-7004: ScanSaathi Health Pvt Ltd, model ScanSaathi TB, valid till 2028-12-31",
      "mismatch": false,
+     "patent_no": "",
      "reason": "CDSCO MD-DEMO-7004 matches holder and model, valid till 2028-12-31",
      "red_flag": false,
      "status": "met"
@@ -2319,6 +4625,7 @@
      "evidence_level": 1,
      "evidence_quote": "Screens show the claimed features: Sensitivity 90%, specificity 82%; Licensed; Offline; Doctor",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Offline: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -2331,6 +4638,7 @@
      "evidence_level": 1,
      "evidence_quote": "",
      "mismatch": false,
+     "patent_no": "",
      "reason": "Doctor confirms: shown only in the startup's own file",
      "red_flag": false,
      "status": "met"
@@ -2347,6 +4655,7 @@
    "group_label": "Not eligible",
    "integrity_flags": [],
    "integrity_hold": false,
+   "label": "",
    "manual_checks": [],
    "max_points": 67.0,
    "penalty": 5,
@@ -2363,6 +4672,7 @@
      "evidence_level": 0,
      "evidence_quote": "reference Rs 450,000",
      "mismatch": false,
+     "patent_no": "",
      "reason": "GPU edge server priced Rs 1,350,000 each, 3x the reference price of Rs 450,000",
      "red_flag": true,
      "status": "red_flag"
@@ -2377,20 +4687,22 @@
   }
  ],
  "suggestion": {
-  "close_call": false,
+  "close_call": true,
   "company_name": "Chennai RadiAI Pvt Ltd",
   "conditional": false,
   "confirm": [],
-  "cost_score": 100.0,
+  "cost_score": 92.6,
   "cost_weight": 0.3,
   "fallback": null,
-  "final": 80.5,
-  "gap": null,
-  "notes": [],
+  "final": 78.3,
+  "gap": 1.4,
+  "notes": [
+   "Close call: Trichy PulmoVision Pvt Ltd is only 1.4 points behind. Read both evidence pages."
+  ],
   "on_hold": [
    {
     "company_name": "LungCheck AI Pvt Ltd",
-    "final": 71.1,
+    "final": 69.0,
     "reasons": [
      "Patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI Pvt Ltd"
     ],
@@ -2400,12 +4712,16 @@
   "quality": 72.2,
   "quality_bar": 50,
   "reason": "Meets all must-have cards; 8 of 12 claims verified, including: Clinical validation: sensitivity >= 90% and specificity >= 80% for TB; Medical device licence for the AI software (mock CDSCO registry).\nNo red flags found.",
-  "runner_up": null,
+  "runner_up": {
+   "company_name": "Trichy PulmoVision Pvt Ltd",
+   "final": 76.9,
+   "startup_id": "HC7"
+  },
   "score": 48.4,
   "stability": {
    "changes": [],
    "stable": true,
-   "variations": 0
+   "variations": 14
   },
   "startup_id": "HC1",
   "strength": "strong",

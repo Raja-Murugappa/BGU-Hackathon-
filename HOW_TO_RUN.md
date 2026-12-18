@@ -23,20 +23,19 @@ With a key, the AI turns the problem statement into requirement cards, judges wh
 Without a key the whole workflow still runs, using built-in rules.
 
 ## The pages
-- **Home**: the hero (the name, lines about how the site works, a 3D stack of checked documents) with buttons to post a problem, apply to a problem or see who was chosen. Below it, **Problems (officer)**: the list of problems. **Post a new problem** opens the form.
+- **Home**: the hero (the name, lines about how the site works, a 3D stack of sample documents) with buttons to log in as government or as a startup, or see who was chosen. Then the six steps from problem to choice (each opens that step of the transport sample after an officer login) and what gets checked. The **Log in** button at the top has two separate logins, with no email: **Government** (sample: `officer` / `officer123`) opens the problems list; **Startup** (sample: pick a company, password `startup123`, or create an account) opens your company.
 - Inside a problem: **1 Problem, 2 Requirements and documents** (edit cards, see the documents startups will be asked for, **Approve and publish**), **3 Applications, 4 Run checks, 5 Evidence, 6 Decision**.
 - **Catalogue**: listed products by category, with a search box. A product page shows the price, the specifications with where each value was found, the documents, the company's record badges and which department chose it. Each company has a public page.
-- **Startup portal**: the published problems. Pick one, type the company name, **Start application**, upload each document, type the values and costs, **Submit application**.
+- **Startup portal** (after a startup login): the published problems. Pick one, choose one of your listed products (or none), **Start application**, upload each document, type the values and costs, **Submit application**.
 - **Recognition**: which department chose which startup. An entry appears when an officer clicks **Mark as final choice**. The 5 entries marked "Sample" come with the demo data.
 - **Records**: the mock government tables. Add, edit or delete rows. **Reload sample problems** puts the 5 sample problems back.
-- **Answer key**: the checks on the 5 sample problems compared with the planted problems (20 of 20).
 
 ## Demo for judges
 | Step | Do this | Say this |
 | --- | --- | --- |
 | 1. Problem | **Post a new problem**, fill the form (or upload a problem document), **Draft requirement cards** | "An officer describes the problem in plain words." |
 | 2. Requirements | Change a number, then **Save**, look at the document list, **Approve and publish** | "Each requirement becomes a document the startup must upload." |
-| 3. Startup | **Startup portal**, open the new problem, type a company name, **Start application**, type the numbers (for example CIN U72900TN2020PTC101781, DPIIT DIPP152743, GSTIN 33AAPCV6802U1ZE) | "A startup answers a published problem." |
+| 3. Startup | log in as a startup, **Apply to problems**, open the new problem, **Start application**, type the numbers (for example CIN U72900TN2020PTC101781, DPIIT DIPP152743, GSTIN 33AAPCV6802U1ZE) | "A startup answers a published problem." |
 | 3b. Documents | Upload files from `demo_data\startups\TR1\documents`, type the values and costs, **Submit application** | "Submit stays blocked until every required document is there." |
 | 4. Checks | Back on the problem, **Run checks** | "Every value is looked for in the document and in the records." |
 | 5. Evidence | Open **Transport: sample problem**, tab 5. Click a red result | "1,000 mAh at 450 mA is 2.2 hours, not 24. The other certificate is for a different model." |

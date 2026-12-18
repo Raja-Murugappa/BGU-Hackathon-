@@ -26,9 +26,9 @@ export default function Project({ pid, step, sid }) {
   return (
     <>
       <div className="mb-4">
-        <a className="link text-sm" href="#/">All problems</a>
+        <a className="link text-sm" href="#/government">All problems</a>
         <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
-          <span className="section-title">{p.title}</span>
+          <span className="heading text-2xl font-medium tracking-[-0.03em] text-deep-900">{p.title}</span>
           <span className="small">{p.department} · {DOMAINS[p.domain]} · budget Rs {(p.budget_inr_3yr / 100000).toFixed(2)} lakh for 3 years</span>
           <Tag tone={p.status === 'published' ? 'green' : 'grey'}>{p.status === 'published' ? 'Published' : 'Draft'}</Tag>
         </div>
@@ -37,11 +37,13 @@ export default function Project({ pid, step, sid }) {
         {STEPS.map(([key, label], i) => (
           <a key={key} href={`#/p/${pid}/${key}`}
             className={`tab ${current[0] === key ? 'tab-on' : 'tab-off'}`}>
-            {i + 1}. {label}{key === 'submissions' ? ` (${submitted})` : ''}
+            <span className="font-display mr-1.5 text-xl text-sun-600">{i + 1}</span>{label}{key === 'submissions' ? ` (${submitted})` : ''}
           </a>
         ))}
       </nav>
-      <Step key={current[0]} project={p} update={project.set} reload={project.reload} sid={sid} />
+      <div key={current[0]} className="page-in in-project">
+        <Step project={p} update={project.set} reload={project.reload} sid={sid} />
+      </div>
     </>
   )
 }

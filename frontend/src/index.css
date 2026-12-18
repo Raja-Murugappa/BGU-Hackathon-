@@ -5,69 +5,93 @@
 /* Radio buttons and checkboxes in the site colour, not the browser blue. */
 input[type="radio"], input[type="checkbox"] { accent-color: #0f4c57; }
 
-body { @apply bg-[#fcfbf7] text-[15px] leading-6 text-slate-900; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html { scroll-behavior: smooth; }
+body { @apply bg-[#fbf9f4] text-[16px] leading-6 text-slate-900 antialiased; font-family: 'Source Sans 3 Variable', 'Segoe UI', sans-serif; }
+h1, h2, .heading { font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; }
+
+/* Keyboard focus looks the same on every link, button and field. */
+:focus-visible { outline: 2px solid #0f4c57; outline-offset: 2px; }
+header :focus-visible, .on-dark :focus-visible { outline-color: #f6c431; }
+
+/* Colour and border changes glide instead of jumping. */
+a, button, input, select, textarea, .card, .table td { transition: color .18s ease, background-color .18s ease, border-color .18s ease, text-decoration-color .18s ease; }
 
 @layer components {
-  .page-title { @apply border-l-4 border-sun-400 pl-3 text-2xl font-semibold text-deep-900; }
-  .section-title { @apply text-lg font-semibold text-deep-900; }
+  .page-title { @apply text-[2.25rem] font-medium leading-[1.05] tracking-[-0.035em] text-deep-900 sm:text-[3.25rem]; font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; }
+  .in-project .page-title { @apply text-[1.75rem] sm:text-[2rem]; }
+  .section-title { @apply text-xl font-semibold leading-snug tracking-[-0.02em] text-deep-900; font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif; }
+
+  /* Top bar: spaced capitals, with a yellow line that draws in under the link. */
+  .top-nav, .top-cta, .top-user, .top-quiet { font-family: 'Jost Variable', 'Segoe UI', sans-serif; }
+  .top-nav a { @apply relative py-1.5 text-[12.5px] font-medium uppercase tracking-[0.13em] text-deep-100 hover:text-white; }
+  .top-nav a::after { content: ''; @apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-sun-400; transition: transform .25s ease; }
+  .top-nav a:hover::after, .top-nav a[aria-current]::after { @apply scale-x-100; }
+  .top-nav a[aria-current] { @apply text-sun-400; }
+  .top-cta { @apply border border-sun-400 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-sun-400 hover:bg-sun-400 hover:text-deep-900 sm:px-5 sm:py-2.5 sm:text-[12.5px]; }
+  .top-quiet { @apply py-1.5 text-[12.5px] font-medium uppercase tracking-[0.13em] text-deep-100 underline decoration-deep-600 underline-offset-4 hover:text-white hover:decoration-sun-400; }
   .small { @apply text-sm text-slate-600; }
   .label { @apply mb-1 block text-sm font-medium text-slate-700; }
 
-  /* Soft and rounded: white boxes on the warm page, a hairline border and a very light shadow. */
-  .card { @apply rounded-xl border border-slate-200 bg-white; box-shadow: 0 1px 2px rgba(7, 42, 49, .05), 0 8px 20px -14px rgba(7, 42, 49, .25); }
-  .card-link { @apply block hover:border-sun-400; }
+  /* A plain box with a hairline. Used only where something is one object: a product, a document, a form. */
+  .card { @apply rounded-lg border border-slate-200 bg-white; }
+  .card-link { @apply block hover:border-deep-900; }
+  .card-link img { transition: transform .4s ease; }
+  .card-link:hover img { transform: scale(1.04); }
   .box { @apply card p-4; }
+  /* A block set apart by a rule instead of a box. */
+  .ruled { @apply border-t border-slate-300 pt-4; }
 
-  .btn { @apply inline-flex items-center gap-2 rounded-lg border border-sun-500 bg-sun-400 px-4 py-2 text-sm font-semibold text-deep-900 hover:bg-sun-500 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-500; }
-  .btn-plain { @apply inline-flex items-center gap-2 rounded-lg border border-deep-700 bg-white px-4 py-2 text-sm font-medium text-deep-800 hover:bg-deep-50 disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400; }
-  .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-deep-700 focus:outline-none focus:ring-2 focus:ring-sun-400; }
-  .link { @apply text-deep-700 underline decoration-sun-500 decoration-2 underline-offset-2 hover:text-deep-900 hover:decoration-deep-700; }
-  .tag { @apply inline-block rounded-full border px-2.5 py-0 text-xs font-medium; }
+  .btn { @apply inline-flex items-center gap-2 rounded-lg border border-sun-500 bg-sun-400 px-4 py-2 text-sm font-semibold text-deep-900 hover:border-sun-500 hover:bg-sun-500 active:border-sun-600 active:bg-sun-600 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-200 disabled:text-slate-500; }
+  .btn-plain { @apply inline-flex items-center gap-2 rounded-lg border border-deep-700 bg-white px-4 py-2 text-sm font-medium text-deep-800 hover:bg-deep-50 active:bg-deep-100 disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400; }
+  .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:border-slate-400 focus:border-deep-700 focus:outline-none focus:ring-2 focus:ring-deep-200 disabled:bg-slate-100 disabled:text-slate-500; }
+  .link { @apply text-deep-700 underline decoration-deep-200 underline-offset-2 hover:text-deep-900 hover:decoration-deep-700 active:text-deep-600; }
+  .tag { @apply inline-block rounded border px-2 py-0 text-xs font-medium; }
   .tab { @apply -mb-px border-b-4 px-3 py-2 text-sm; }
   .tab-on { @apply border-sun-400 font-semibold text-deep-900; }
-  .tab-off { @apply border-transparent text-slate-600 hover:border-sun-200 hover:text-deep-900; }
+  .tab-off { @apply border-transparent text-slate-600 hover:border-slate-400 hover:text-deep-900; }
 
-  /* Tables are rounded boxes themselves, so no page needs an extra wrapper. */
-  .table { @apply w-full border-separate border-spacing-0 rounded-xl border border-slate-200 bg-white text-sm; box-shadow: 0 1px 2px rgba(7, 42, 49, .05), 0 8px 20px -14px rgba(7, 42, 49, .25); }
-  .table thead th { @apply border-b-2 border-sun-400 bg-deep-50 px-3 py-2.5 text-left font-semibold text-deep-900; }
-  .table tbody th { @apply border-b border-slate-200 bg-deep-50 px-3 py-2 text-left font-semibold text-deep-900; }
-  .table td { @apply border-b border-slate-200 px-3 py-2.5 align-top; }
-  .table tbody tr:hover td { @apply bg-sun-50; }
+  /* Tables are boxes themselves, so no page needs an extra wrapper. */
+  .table { @apply w-full border-separate border-spacing-0 border-b border-t-2 border-b-slate-300 border-t-deep-900 bg-white text-sm; }
+  .table thead th { @apply border-b border-slate-300 bg-white px-3 py-2 text-left font-bold text-deep-900; }
+  .table tbody th { @apply border-b border-slate-200 bg-white px-3 py-2 text-left font-bold text-deep-900; }
+  .table td { @apply border-b border-slate-200 px-3 py-2 align-top; }
+  .table tbody tr:hover td { @apply bg-deep-50/50; }
   .table tbody tr:last-child > * { border-bottom-width: 0; }
-  .table thead th:first-child, .table > tbody:first-child > tr:first-child > :first-child { border-top-left-radius: calc(.75rem - 1px); }
-  .table thead th:last-child, .table > tbody:first-child > tr:first-child > :last-child { border-top-right-radius: calc(.75rem - 1px); }
-  .table tbody tr:last-child > :first-child { border-bottom-left-radius: calc(.75rem - 1px); }
-  .table tbody tr:last-child > :last-child { border-bottom-right-radius: calc(.75rem - 1px); }
+  /* On a phone a wide table scrolls inside itself; the page never scrolls sideways. */
+  @media (max-width: 767px) {
+    table.table { display: block; overflow-x: auto; }
+    .table th, .table td { min-width: 6.5rem; }
+    .table th:first-child:not([class]), .table td:first-child { min-width: 9rem; }
+  }
 }
 
 .spinner { width: .9em; height: .9em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px; animation: spin .8s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- Hero on the home page: 3D, CSS only ---------- */
-/* An elegant serif for the hero's name and lines only; the rest of the site keeps the plain font. */
-.font-display { font-family: 'Playfair Display Variable', Georgia, 'Times New Roman', serif; letter-spacing: -0.01em; }
+/* The large serif figures (step and list numbers) and the changing line on the home page. */
+.font-display { font-family: 'Playfair Display Variable', Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums; }
 .hero-name { perspective: 600px; }
-.hero-letter { display: inline-block; transform-origin: 50% 100%; animation: letter-in .7s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes letter-in { from { opacity: 0; transform: rotateX(-95deg) translateY(.35em); } to { opacity: 1; transform: none; } }
+.hero-letter { display: inline-block; transform-origin: 50% 100%; animation: letter-in .35s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes letter-in { from { opacity: 0; transform: rotateX(-90deg); } to { opacity: 1; transform: none; } }
 
 .hero-quote { perspective: 700px; }
-.hero-quote-line { transform-origin: 50% 0; animation: quote-in .6s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes quote-in { from { opacity: 0; transform: rotateX(70deg) translateY(-.5em); } to { opacity: 1; transform: none; } }
+.hero-quote-line { transform-origin: 50% 0; animation: quote-in .25s ease-out both; }
+@keyframes quote-in { from { opacity: 0; transform: rotateX(45deg); } to { opacity: 1; transform: none; } }
 
+/* The documents stand at an angle and lean with the mouse. */
 .hero-stage { perspective: 1100px; }
-.hero-stack { --rx: 0deg; --ry: 0deg; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s ease-out; }
-.hero-drift { transform-style: preserve-3d; animation: drift 10s ease-in-out infinite; }
-@keyframes drift {
-  0%, 100% { transform: rotateX(14deg) rotateY(-26deg) rotateZ(4deg); }
-  50% { transform: rotateX(8deg) rotateY(-12deg) rotateZ(2deg) translateY(-10px); }
-}
-.hero-sheet { box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .2); }
-.hero-stamp { transform: rotate(-14deg) translateZ(30px); animation: stamp-in .5s 1.2s cubic-bezier(.3, 1.6, .5, 1) both; }
-@keyframes stamp-in { from { opacity: 0; transform: rotate(-14deg) scale(1.8); } to { opacity: 1; transform: rotate(-14deg) scale(1); } }
+.hero-stack { --rx: 0deg; --ry: 0deg; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .2s ease-out; }
+.hero-angle { transform-style: preserve-3d; transform: rotateX(11deg) rotateY(-19deg) rotateZ(3deg); }
+.hero-sheet { box-shadow: 0 24px 40px -22px rgba(4, 30, 35, .7); }
+
+/* A page arrives softly. */
+.page-in { animation: page-in .3s ease-out both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* People who turn off motion get the same page, still. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-letter, .hero-quote-line, .hero-drift, .hero-stamp { animation: none; }
-  .hero-drift { transform: rotateX(12deg) rotateY(-20deg) rotateZ(3deg); }
+  html { scroll-behavior: auto; }
+  .hero-letter, .hero-quote-line, .page-in { animation: none; }
   .hero-stack { transition: none; }
+  .card-link img { transition: none; }
 }

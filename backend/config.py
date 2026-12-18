@@ -15,6 +15,8 @@ APP_DATA = ROOT / "app_data"       # everything the app writes
 AS_OF = date.fromisoformat(os.getenv("AS_OF_DATE") or "2026-12-16")
 
 LLM_DISABLED = False          # tests set this to True
+# The sample officer and the sample company logins. Set SAMPLE_LOGINS=0 in backend/.env before anyone real uses the site.
+SAMPLE_LOGINS = os.getenv("SAMPLE_LOGINS", "1") != "0"
 
 # ---- Workflow ----
 # USE_LANGGRAPH=0 in .env goes back to the old step-by-step orchestrator (orchestrator.py). Both give the same results.

@@ -3,6 +3,7 @@ import re
 from datetime import date
 import config
 import data_loader as data
+import names
 from models import Finding
 
 CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -36,7 +37,7 @@ def run(startup: dict) -> list[Finding]:
     partial = not startup.get("records_complete", True)
 
     company = data.find("companies", "cin", cin)
-    ok = bool(company) and company["status"] == "Active" and company["company_name"] == name
+    ok = bool(company) and company["status"] == "Active" and names.same(company["company_name"], name)
     out.append(_finding("E-01", ok,
                         f"CIN {cin} is Active in the company registry" if ok else f"CIN {cin} not found, not active, or name differs" if cin else "No CIN found in the files",
                         "companies.csv", f"{company['company_name']}, {company['status']}" if company else "", "company",
@@ -48,7 +49,7 @@ def run(startup: dict) -> list[Finding]:
         ok, reason = False, "No DPIIT number found in the files"
     elif not row:
         ok, reason = False, f"DPIIT number {number} is not in the DPIIT registry"
-    elif row["company_name"] != name:
+    elif not names.same(row["company_name"], name):
         ok, reason = False, f"DPIIT number {number} belongs to {row['company_name']}"
     elif date.fromisoformat(row["valid_till"]) < config.AS_OF or row["status"] != "Recognised":
         ok, reason = False, f"DPIIT recognition {number} has expired or is not active"
@@ -63,7 +64,7 @@ def run(startup: dict) -> list[Finding]:
         ok, reason = False, "No GSTIN found in the files"
     elif not gstin_valid(gstin):
         ok, reason = False, f"GSTIN {gstin} has a wrong format or check digit"
-    elif not row or row["status"] != "Active" or row["legal_name"] != name:
+    elif not row or row["status"] != "Active" or not names.same(row["legal_name"], name):
         ok, reason = False, f"GSTIN {gstin} not found, not active, or name differs"
     else:
         ok, reason = True, f"GSTIN {gstin} passes the checksum, is Active and the name matches"
@@ -71,7 +72,7 @@ def run(startup: dict) -> list[Finding]:
                         manual=partial and gstin_valid(gstin) and not row, flag=partial and bool(row)))
 
     banned = next((b for b in data.registry("blacklist")
-                   if (b["cin"] == cin or b["company_name"] == name)
+                   if (b["cin"] == cin or names.same(b["company_name"], name))
                    and date.fromisoformat(b["from"]) <= config.AS_OF <= date.fromisoformat(b["to"])), None)
     out.append(_finding("E-04", not banned,
                         f"Blacklisted until {banned['to']}: {banned['reason']}" if banned else "Not on the debarment list",
@@ -80,4 +81,7 @@ def run(startup: dict) -> list[Finding]:
     state = company["state"] if company else startup.get("registered_state", "")
     out.append(_finding("E-05", state == "Tamil Nadu", f"Registered office is in {state or 'an unknown state'}",
                         "companies.csv", state, "outside_tn", manual=partial and not company))
+    if startup.get("label"):                       # a test record must never pass for a real one
+        for finding in out:
+            finding.reason += f" ({startup['label']}: invented numbers)"
     return out

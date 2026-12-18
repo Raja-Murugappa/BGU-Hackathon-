@@ -1,0 +1,28 @@
+{
+  "startup_id": "CVR",
+  "problem_id": "PS-2026-01",
+  "company_name": "CVR College of Engineering",
+  "label": "Real patent holder, test record",
+  "cin": "U00000TG2026PTC000000",
+  "dpiit_no": "DIPP000000",
+  "gstin": "36AAAAC0000A1Z1",
+  "udyam_no": "",
+  "registered_state": "Telangana",
+  "incorporated": "2001-01-01",
+  "answers": {
+    "R-07": {
+      "claim": "Patent application published",
+      "claimed_values": {
+        "patent_no": "202641148646"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [],
+    "running_per_year": []
+  },
+  "note": "Test record. The company numbers are invented; only the patent application is a public document."
+}

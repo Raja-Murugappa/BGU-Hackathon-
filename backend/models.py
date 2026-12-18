@@ -15,4 +15,5 @@ class Finding(BaseModel):
     agent: str = ""
     code: str = ""               # short name of the problem found, e.g. "battery_physics"
     red_flag: bool = False       # costs RED_FLAG_PENALTY points
+    patent_no: str = ""          # set by the patent agent, for the officer's InPASS check
     mismatch: bool = False       # claim disagrees with a document, costs MISMATCH_PENALTY points

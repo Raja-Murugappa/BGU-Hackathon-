@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from Marina Vision Systems Pvt Ltd
+
+Our cameras-to-alerts system watches for unattended bags and crowd build-up at bus stands, and a control-room operator confirms each alert.

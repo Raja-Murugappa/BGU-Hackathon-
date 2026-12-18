@@ -59,21 +59,21 @@ The choice appears on the Recognition page
 3. Fills in the company numbers (CIN, DPIIT, GST), uploads each document, types the values and costs.
 4. **Submits** the application.
 
-There is **no login**.
+There are **two separate logins, with no email address**: press **Log in** at the top, then **Government** (Officer ID + password) or **Startup** (username + password). Sample logins: officer `officer` / `officer123`; any sample company, for example `tr1` / `startup123` (the login page has a list). A new startup can create its own account.
 
 ## The pages
 
 | Page | What you see |
 | --- | --- |
-| **Home / Problems (officer)** | A 3D welcome banner and the list of government problems. |
+| **Home** | An introduction with photos, the six steps and what gets checked, with the two login buttons. |
+| **Government portal** (`#/government`, officers only) | The list of problems, and every officer page behind it. |
 | **A problem** | Six tabs: Problem, Requirements and documents, Applications, Run checks, Evidence, Decision. |
 | **Catalogue** | Products listed by startups, sorted by category, with search. |
 | **Product** | Price, specifications and where each value was found, documents, company badges. |
 | **Company** | A company's public page: badges, products, who chose it. |
-| **Startup portal** | Published problems. Pick one, start an application, upload documents. |
+| **Startup portal** (startups only) | Your company, products and applications. Apply to a published problem with one of your listed products. |
 | **Recognition** | Which department chose which startup. |
 | **Records** | The mock government tables. You can add, edit and delete rows. |
-| **Answer key** | Compares the checks with the problems planted in the sample data. |
 
 **Categories:** Agriculture, Education, Public safety, Transport, Health care (the catalogue also has Other).
 
@@ -105,6 +105,16 @@ From weakest to strongest: **claimed** (only the startup says so), **documented*
 - "Should" and "nice to have" requirements give points.
 - Red flags and mismatches take points away.
 - A number that is not in our records is marked **Manual check**. It does not fail the startup by itself, but it ranks below clean ones. (The 5 sample problems treat their records as complete, so a fake number fails there.)
+
+## Patent records
+The patent registry is a **typed copy of public records**, not a live lookup. A real InPASS check is done by an officer:
+the result screen has a **Check on InPASS** button, the number to copy, **Matches** / **Doesn't match**, notes and who
+checked when. The app never fills in the InPASS page or tries to get past its captcha, and the officer's answer does not
+change the score.
+
+Two public patent documents are used for testing: patent 400791 (claimed by GreenDrip Analytics, which does not own it:
+red flag) and application 202641148646 (claimed by CVR College of Engineering, its owner: published, not granted yet).
+CVR's company, DPIIT and GST numbers are **invented** for the test.
 
 ## Where AI is used
 
@@ -180,7 +190,7 @@ The sample problems and startups load by themselves when the backend starts.
 | 7 | Pick a startup, write a note, **Mark as final choice** | The checks suggest, a person decides. |
 | 8 | Open **Recognition** | The choice is public, the officer's note is not. |
 
-The sample data has 20 startups with problems hidden in them on purpose, such as a fake DPIIT number, a patent owned by another company and a banned company. The **Answer key** page shows that all 20 expected results match.
+The sample data has 61 startups on 10 problems (about half with complete proof, the rest with gaps or problems hidden on purpose, such as a fake DPIIT number, a patent owned by another company and a banned company). The tests confirm that all 61 expected results match.
 
 ## Project folders
 
@@ -230,7 +240,7 @@ To put the sample problems back: **Records** page > **Reload sample problems**, 
 | The AI is slow or not used | Groq's free plan has a limit per minute. The website then uses its built-in rules. |
 
 ## Limits
-- It is a prototype: **no login**, and it runs only on your own computer.
+- It is a prototype and runs only on your own computer. The logins are real (hashed passwords, expiring sessions, checked on the server), but the sample logins are public: set `SAMPLE_LOGINS=0` in `backend/.env` before anyone real uses it, and add officers with `python auth.py officer <id> "<name>"`.
 - Government records are **made-up tables**, not real government systems.
 - **Pictures and scanned files are not read**. A person must look at them.
 - The rules for each category need a legal check before real use.

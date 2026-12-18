@@ -4,8 +4,7 @@ export default function Submissions({ project }) {
   const list = project.startups
   return (
     <>
-      <Heading title="Applications"
-        action={project.status === 'published' && <a className="btn-plain" href={`#/portal/${project.id}`}>Open the startups' page for this problem</a>}>
+      <Heading title="Applications">
         Startups apply on the startup portal. Only submitted applications are checked.
         {project.status !== 'published' && ' This problem is not published, so startups cannot apply yet.'}
       </Heading>

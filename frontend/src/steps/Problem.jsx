@@ -10,7 +10,7 @@ export default function Problem({ project: p }) {
       <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
         <div>
           <h2 className="section-title mb-2">Problem statement</h2>
-          <p className="whitespace-pre-line">{p.text}</p>
+          <p className="max-w-[68ch] whitespace-pre-line">{p.text}</p>
           {p.questions?.length > 0 && (
             <>
               <h2 className="section-title mb-2 mt-6">Information still missing</h2>

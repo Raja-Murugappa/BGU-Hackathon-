@@ -1,0 +1,79 @@
+{
+  "startup_id": "HC7",
+  "problem_id": "HC-2026-01",
+  "company_name": "Trichy PulmoVision Pvt Ltd",
+  "cin": "U72900TN2020PTC103699",
+  "dpiit_no": "DIPP155697",
+  "gstin": "33ABRCH2318U1ZT",
+  "udyam_no": "UDYAM-TN-03-1002619",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2020-11-23",
+  "answers": {
+    "R-01": {
+      "claim": "Sensitivity 93%, specificity 84% on 5,200 X-rays",
+      "claimed_values": {
+        "sensitivity_pct": 93,
+        "specificity_pct": 84
+      },
+      "evidence_files": [
+        "clinical_validation_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Licensed as medical device software",
+      "claimed_values": {
+        "licence_no": "MD-DEMO-7007"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "ABDM-compatible export",
+      "claimed_values": {
+        "abdm": true
+      },
+      "evidence_files": [
+        "integration_proof.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Runs on a local server, no internet needed",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "AI flags, doctor confirms",
+      "claimed_values": {
+        "human_final": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "GPU edge server",
+        "qty": 10,
+        "unit_price_inr": 400000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 135000
+      },
+      {
+        "item": "Software updates and support",
+        "amount_inr": 90000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

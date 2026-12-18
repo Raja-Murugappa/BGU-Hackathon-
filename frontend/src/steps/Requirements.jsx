@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { api } from '../api.js'
-import { Alert, Heading, Tag, useAction } from '../ui.jsx'
+import { Alert, Heading, Tag, count, useAction } from '../ui.jsx'
 
 const KINDS = {
   numbers: 'A measured number', document: 'A feature shown in a document', battery: 'Battery life (maths check)',
@@ -66,7 +66,7 @@ export default function Requirements({ project, update }) {
         Edit, add or remove requirements. Saving makes the list of documents again. Publishing opens the problem to startups on the portal.
       </Heading>
       {project.engine_note && <Alert tone="amber">{project.engine_note}</Alert>}
-      {project.status === 'published' && applied > 0 && <Alert tone="amber">{applied} startup(s) have applied. Changing the requirements unpublishes the problem until you publish again, and earlier results are cleared.</Alert>}
+      {project.status === 'published' && applied > 0 && <Alert tone="amber">{count(applied, 'startup has', 'startups have')} applied. Changing the requirements unpublishes the problem until you publish again, and earlier results are cleared.</Alert>}
       {error && <Alert>{error}</Alert>}
 
       <h2 className="section-title mb-2">Requirements ({cards.length})</h2>

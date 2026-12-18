@@ -47,6 +47,15 @@
       "evidence_files": [
         "api_document.pdf"
       ]
+    },
+    "R-06": {
+      "claim": "Granted patent 381616",
+      "claimed_values": {
+        "patent_no": "381616"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
     }
   },
   "cost_sheet": {

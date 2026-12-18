@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { api, docUrl } from '../api.js'
-import { Alert, DocumentSlot, Heading, rupees, useAction, useApi } from '../ui.jsx'
+import { useUser } from '../session.js'
+import { Alert, DocumentSlot, Heading, rupees, useAction, useApi, Loading } from '../ui.jsx'
 
 export default function Application({ sid }) {
   const app = useApi(`/api/portal/applications/${sid}`)
   if (app.error) return <Alert>{app.error}</Alert>
-  if (!app.data) return <span className="spinner" />
+  if (!app.data) return <Loading />
   return <Form key={app.data.submitted ? 'done' : 'draft'} start={app.data} replace={app.set} />
 }
 
@@ -14,7 +15,8 @@ function Form({ start, replace }) {
   const [dirty, setDirty] = useState(false)
   const { busy, error, act } = useAction()
   const app = start
-  const locked = app.submitted
+  const officer = useUser()?.role === 'government'
+  const locked = app.submitted || officer                 // an officer reads an application, only the company changes it
   useEffect(() => { setForm(pick(start)); setDirty(false) }, [start])
 
   const change = (next) => { setForm(next); setDirty(true) }
@@ -42,9 +44,9 @@ function Form({ start, replace }) {
 
   return (
     <>
-      <a className="link text-sm" href={`#/portal/${app.problem_id}`}>Back to the problem</a>
+      <a className="link text-sm" href={officer ? `#/p/${app.problem_id}/submissions` : `#/portal/${app.problem_id}`}>{officer ? 'Back to the applications' : 'Back to the problem'}</a>
       <Heading title={app.company_name} action={!locked && <button className="btn-plain" onClick={save} disabled={!!busy || !dirty}>Save draft</button>}>
-        Application for: {app.problem_title}. {locked ? 'Submitted. The files can no longer be changed.' : 'You can replace any file until you submit.'}
+        Application for: {app.problem_title}. {officer ? 'Read only: officers look at an application, the company changes it.' : locked ? 'Submitted. The files can no longer be changed.' : 'You can replace any file until you submit.'}
       </Heading>
 
       <div className="mb-6 max-w-xl">

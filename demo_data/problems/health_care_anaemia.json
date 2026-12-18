@@ -1,0 +1,196 @@
+{
+  "problem_id": "HA-2026-01",
+  "domain": "health_care",
+  "title": "Health care: anaemia screening for women at 40 PHCs",
+  "department": "Demo District Health Society - Maternal Health (fictional)",
+  "posted_text": "Many women attending our 40 primary health centres are never tested for anaemia because the lab is far away. We want a smartphone screening tool that flags likely anaemia, with a doctor making the final call. Budget Rs 40 lakh for 3 years.",
+  "budget_inr_3yr": 4000000,
+  "scale": "40 PHCs",
+  "cards": [
+    {
+      "id": "E-01",
+      "type": "eligibility",
+      "text": "Company is registered and active",
+      "pass_condition": "CIN found in company registry with status Active",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "cin"
+      ],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-02",
+      "type": "eligibility",
+      "text": "Valid DPIIT startup recognition",
+      "pass_condition": "DPIIT number found, name matches, not expired",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "dpiit_no"
+      ],
+      "check": [
+        "registry:dpiit"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-03",
+      "type": "eligibility",
+      "text": "GST registration active, legal name matches",
+      "pass_condition": "GSTIN valid format and checksum, found, Active, name matches",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "gstin"
+      ],
+      "check": [
+        "format:gstin",
+        "registry:gst"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-04",
+      "type": "eligibility",
+      "text": "Not blacklisted or debarred",
+      "pass_condition": "Not in blacklist during current date",
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:blacklist"
+      ],
+      "weight": 0
+    },
+    {
+      "id": "E-05",
+      "type": "eligibility",
+      "text": "Registered office in Tamil Nadu (for state startup relaxations)",
+      "pass_condition": "Company state = Tamil Nadu",
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [],
+      "check": [
+        "registry:companies"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "R-01",
+      "type": "goal",
+      "text": "Clinical validation: sensitivity >= 85% and specificity >= 80% for anaemia",
+      "pass_condition": {
+        "sensitivity_pct": {
+          "min": 85
+        },
+        "specificity_pct": {
+          "min": 80
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "clinical_validation_report"
+      ],
+      "check": [
+        "number_present",
+        "third_party",
+        "dated"
+      ],
+      "weight": 25
+    },
+    {
+      "id": "R-02",
+      "type": "budget",
+      "text": "Total 3-year cost within Rs 40 lakh",
+      "pass_condition": {
+        "tco_3yr_inr": {
+          "max": 4000000
+        }
+      },
+      "priority": "must",
+      "source": "department",
+      "proof_needed": [
+        "cost_sheet"
+      ],
+      "check": [
+        "cost_math",
+        "reference_prices"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-03",
+      "type": "standard",
+      "text": "Medical device licence for the software (mock CDSCO registry)",
+      "pass_condition": {
+        "licence_type": "CDSCO"
+      },
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "licence_copy"
+      ],
+      "check": [
+        "registry:licences"
+      ],
+      "weight": 15
+    },
+    {
+      "id": "R-04",
+      "type": "data",
+      "text": "Records compatible with ABDM health records",
+      "pass_condition": {
+        "abdm": true
+      },
+      "priority": "should",
+      "source": "domain_pack",
+      "proof_needed": [
+        "integration_proof"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 8
+    },
+    {
+      "id": "R-05",
+      "type": "safety",
+      "text": "Doctor makes the final decision; the tool only flags",
+      "pass_condition": {
+        "human_final": true
+      },
+      "priority": "must",
+      "source": "domain_pack",
+      "proof_needed": [
+        "workflow_description"
+      ],
+      "check": [
+        "document_present"
+      ],
+      "weight": 6
+    },
+    {
+      "id": "R-06",
+      "type": "deployment",
+      "text": "Works at the centre without internet",
+      "pass_condition": {
+        "offline": true
+      },
+      "priority": "should",
+      "source": "department",
+      "proof_needed": [
+        "demo_video_or_photos"
+      ],
+      "check": [
+        "feature_shown"
+      ],
+      "weight": 6
+    }
+  ],
+  "note": "Fictional sample problem for a hackathon demo."
+}

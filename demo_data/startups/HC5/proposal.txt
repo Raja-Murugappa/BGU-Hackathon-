@@ -1,0 +1,3 @@
+[SAMPLE - FICTIONAL] Proposal from Madurai MediScan AI Pvt Ltd
+
+Chest X-ray screening for district hospitals. The software marks suspicious areas and ranks scans so doctors read the urgent ones first.

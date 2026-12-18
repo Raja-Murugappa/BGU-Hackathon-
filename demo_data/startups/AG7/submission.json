@@ -1,0 +1,102 @@
+{
+  "startup_id": "AG7",
+  "problem_id": "AG-2026-01",
+  "company_name": "Vaigai Smart Farms Pvt Ltd",
+  "cin": "U72900TN2022PTC103151",
+  "dpiit_no": "DIPP154853",
+  "gstin": "33ABMCD2106Q1ZG",
+  "udyam_no": "UDYAM-TN-03-1002231",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2022-01-19",
+  "answers": {
+    "R-01": {
+      "claim": "28% water saved in a 75-farm trial",
+      "claimed_values": {
+        "water_saving_pct": 28
+      },
+      "evidence_files": [
+        "field_trial_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Accuracy +/-2.2%",
+      "claimed_values": {
+        "accuracy_pct": 2.2
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "SMS fallback when no internet",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Tamil app and SMS",
+      "claimed_values": {
+        "languages_include": "Tamil"
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Battery lasts 14 months",
+      "claimed_values": {
+        "battery_months": 14
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-08": {
+      "claim": "Consent form in Tamil",
+      "claimed_values": {
+        "consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Soil moisture sensor node",
+        "qty": 500,
+        "unit_price_inr": 1850
+      },
+      {
+        "item": "LoRa/GSM gateway",
+        "qty": 50,
+        "unit_price_inr": 14400
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 110000
+      },
+      {
+        "item": "SIM data plan x 50 gateways",
+        "amount_inr": 30000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 90000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

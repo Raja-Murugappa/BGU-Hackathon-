@@ -86,6 +86,7 @@ def run_score(s: StartupState) -> dict:
     findings = earlier(s) + s["skeptic"]
     result = scoring.score(s["cards"], findings)
     result.update(startup_id=startup["startup_id"], company_name=startup["company_name"],
+                  label=startup.get("label", ""),
                   findings=[f.model_dump() for f in findings],
                   cost=spec_cost.cost_breakdown(startup, problem.get("budget_inr_3yr")),
                   documents=list(startup["documents"]), proposal=startup["proposal"])

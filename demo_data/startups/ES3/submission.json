@@ -1,0 +1,92 @@
+{
+  "startup_id": "ES3",
+  "problem_id": "ES-2026-01",
+  "company_name": "Science Saathi Apps Pvt Ltd",
+  "cin": "U72900TN2023PTC107672",
+  "dpiit_no": "DIPP161816",
+  "gstin": "33ABQCE3855F1ZG",
+  "udyam_no": "UDYAM-TN-03-1005432",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-08-18",
+  "answers": {
+    "R-01": {
+      "claim": "Science scores up 13% in 5 schools",
+      "claimed_values": {
+        "improvement_pct": 13
+      },
+      "evidence_files": [
+        "pilot_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Offline, runs on 2 GB RAM phones",
+      "claimed_values": {
+        "offline": true,
+        "min_ram_gb": 2
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Parent OTP consent",
+      "claimed_values": {
+        "parental_consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Mapped to TN syllabus classes 6-8",
+      "claimed_values": {
+        "syllabus": "TN"
+      },
+      "evidence_files": []
+    },
+    "R-06": {
+      "claim": "Lab tested",
+      "claimed_values": {
+        "lab_accredited": true
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "Granted patent IN-DEMO-550011",
+      "claimed_values": {
+        "patent_no": "IN-DEMO-550011"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Science kit and app licence (per school)",
+        "qty": 120,
+        "unit_price_inr": 9000
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 90000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 80000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

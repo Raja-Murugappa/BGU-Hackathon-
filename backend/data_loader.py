@@ -8,6 +8,9 @@ import config
 import records
 
 DOMAINS = ["agriculture", "education", "public_safety", "transport", "health_care"]
+# The 10 sample problems: one for each domain, then a second problem in each (files in demo_data/problems).
+PROBLEMS = DOMAINS + ["agriculture_pumps", "education_science", "public_safety_women", "transport_displays",
+                      "health_care_anaemia"]
 
 
 def registry(name: str) -> list[dict]:
@@ -20,7 +23,7 @@ def find(name: str, column: str, value) -> dict | None:
 
 
 def load_problem(key: str) -> dict:
-    if key not in DOMAINS:
+    if key not in PROBLEMS:
         raise KeyError(key)
     return json.loads((config.DATA / "problems" / f"{key}.json").read_text(encoding="utf-8"))
 

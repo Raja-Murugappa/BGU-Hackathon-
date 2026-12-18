@@ -1,0 +1,80 @@
+{
+  "startup_id": "HA3",
+  "problem_id": "HA-2026-01",
+  "company_name": "Iron Insight Health Pvt Ltd",
+  "cin": "U72900TN2023PTC108220",
+  "dpiit_no": "DIPP162660",
+  "gstin": "33ABUCJ4067K1ZY",
+  "udyam_no": "UDYAM-TN-03-1005820",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-05-30",
+  "answers": {
+    "R-01": {
+      "claim": "Sensitivity 86%, specificity 81% on 1,400 women",
+      "claimed_values": {
+        "sensitivity_pct": 86,
+        "specificity_pct": 81
+      },
+      "evidence_files": [
+        "clinical_validation_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Licensed as medical device software",
+      "claimed_values": {
+        "licence_no": "MD-DEMO-7011"
+      },
+      "evidence_files": [
+        "licence_copy.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "ABDM-compatible export",
+      "claimed_values": {
+        "abdm": true
+      },
+      "evidence_files": []
+    },
+    "R-05": {
+      "claim": "AI flags, doctor confirms",
+      "claimed_values": {
+        "human_final": true
+      },
+      "evidence_files": [
+        "workflow_description.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Works at the centre without internet",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": []
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Smartphone screening kit",
+        "qty": 40,
+        "unit_price_inr": 30000
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 150000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 120000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

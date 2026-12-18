@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { api } from '../api.js'
-import { Alert, Heading, NoRun, Tag, useAction, useApi } from '../ui.jsx'
+import { Alert, Heading, NoRun, Tag, count, useAction, useApi } from '../ui.jsx'
 
 export default function Decision({ project, reload }) {
   const run = useApi(`/api/problems/${project.id}/run`)
@@ -40,7 +40,7 @@ function Choose({ project, run: { suggestion, results, choice }, saved }) {
             <tr key={r.startup_id} className="cursor-pointer" onClick={() => setPicked(r.startup_id)}>
               <td><input type="radio" name="pick" aria-label={r.company_name} checked={picked === r.startup_id} onChange={() => setPicked(r.startup_id)} /></td>
               <td>{r.company_name}</td>
-              <td>{r.rejected ? <Tag tone="red">Rejected</Tag> : <Tag tone="green">Passes all must-haves</Tag>}{r.manual_checks.length > 0 && <> <Tag tone="amber">{r.manual_checks.length} manual check(s)</Tag></>}</td>
+              <td>{r.rejected ? <Tag tone="red">Rejected</Tag> : <Tag tone="green">Passes all must-haves</Tag>}{r.manual_checks.length > 0 && <> <Tag tone="amber">{count(r.manual_checks.length, 'manual check')}</Tag></>}</td>
               <td className="text-right">{r.score}</td>
             </tr>
           ))}

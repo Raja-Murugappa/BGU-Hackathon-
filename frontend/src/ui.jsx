@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
-import { api, docUrl, fileUrl } from './api.js'
+import { api, docUrl, fileUrl, openFile } from './api.js'
+import STOCK from './productPhotos.json'
 
 export const lakh = (value) => (value == null ? 'not given' : `Rs ${(value / 100000).toFixed(2)} lakh`)
 export const rupees = (value) => `Rs ${Math.round(value).toLocaleString('en-IN')}`
 export const day = (iso) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 export const LEVELS = ['claim only', 'startup’s own document', 'third party, not in any registry', 'accredited lab, confirmed in registry']
+export const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+export function Loading() {
+  return <p className="small" role="status"><span className="spinner" /> Loading...</p>
+}
 export const DOMAINS = { agriculture: 'Agriculture', education: 'Education', public_safety: 'Public safety', transport: 'Transport', health_care: 'Health care', other: 'Other' }
 
 /* Colour is used only for meaning, and always with a word. */
@@ -30,21 +35,28 @@ export function Verdict({ cell }) {
   return <Tag tone={tone}>{text}</Tag>
 }
 
+/* A stored file. It is fetched with the login, because a document is only for officers and the company that sent it. */
+export function FileLink({ href, children }) {
+  return <a className="link" href={href} target="_blank" rel="noreferrer" onClick={(e) => { e.preventDefault(); openFile(href) }}>{children}</a>
+}
+
 const RECORDS = /\.csv$/
 export function Source({ pid, sid, file }) {
   if (!file) return <span className="text-slate-500">no file</span>
   if (RECORDS.test(file)) return <span>Record: {file.replace(RECORDS, '').replaceAll('_', ' ')}</span>
-  return <a className="link" href={docUrl(pid, sid, file)} target="_blank" rel="noreferrer">{file}</a>
+  return <FileLink href={docUrl(pid, sid, file)}>{file}</FileLink>
 }
 
 export function Heading({ title, children, action }) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
-      <div>
+    <div className="mb-6 border-b border-deep-900 pb-4">
+      <div className="grid items-start gap-x-10 gap-y-3 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <h1 className="page-title">{title}</h1>
-        {children && <p className="small mt-1 max-w-3xl">{children}</p>}
+        <div>
+          {children && <p className="small max-w-[68ch]">{children}</p>}
+          {action && <div className="mt-3 flex flex-wrap gap-2">{action}</div>}
+        </div>
       </div>
-      {action && <div className="flex flex-wrap gap-2">{action}</div>}
     </div>
   )
 }
@@ -54,7 +66,7 @@ export function Alert({ tone = 'red', children }) {
 }
 
 export function NoRun({ run, pid }) {
-  if (!run.error) return <p className="small"><span className="spinner" /> Loading results...</p>
+  if (!run.error) return <p className="small" role="status"><span className="spinner" /> Loading results...</p>
   return <Alert tone="amber">{run.error}. <a className="link" href={`#/p/${pid}/checks`}>Go to Run checks</a></Alert>
 }
 
@@ -105,7 +117,7 @@ export function DocumentSlot({ slot, href, values = {}, locked, busy, onFile, on
         <span className="shrink-0 whitespace-nowrap"><Tag tone={tone}>{slot.status}</Tag></span>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-        {slot.file && <a className="link" href={href} target="_blank" rel="noreferrer">{slot.file}</a>}
+        {slot.file && <FileLink href={href}>{slot.file}</FileLink>}
         {!locked && (
           <label className="btn-plain cursor-pointer">
             {busy ? <><span className="spinner" /> Uploading</> : slot.file ? 'Replace file' : 'Upload file'}
@@ -138,7 +150,7 @@ const ART = {
   transport: (
     <>
       <line x1="12" y1="84" x2="148" y2="84" stroke={MIST} strokeWidth="2" />
-      <rect x="26" y="36" width="98" height="40" rx="8" fill="#fff" stroke={INK} strokeWidth="2.5" />
+      <rect x="26" y="36" width="98" height="40" rx="8" fill="#fffefa" stroke={INK} strokeWidth="2.5" />
       {[34, 56, 78].map((x) => <rect key={x} x={x} y="43" width="18" height="14" rx="2" fill={MIST} />)}
       <rect x="100" y="43" width="18" height="20" rx="2" fill={MIST} />
       <rect x="26" y="64" width="98" height="5" fill={SUN} />
@@ -155,7 +167,7 @@ const ART = {
       <path d="M58 62 V34" stroke={INK} strokeWidth="2.5" />
       <ellipse cx="48" cy="42" rx="11" ry="5" transform="rotate(-25 48 42)" fill="#17616d" />
       <ellipse cx="68" cy="36" rx="11" ry="5" transform="rotate(25 68 36)" fill="#17616d" />
-      <rect x="96" y="34" width="12" height="46" rx="3" fill="#fff" stroke={INK} strokeWidth="2.5" />
+      <rect x="96" y="34" width="12" height="46" rx="3" fill="#fffefa" stroke={INK} strokeWidth="2.5" />
       <rect x="91" y="22" width="22" height="15" rx="3" fill={INK} />
       <circle cx="102" cy="29.5" r="3" fill={SUN} />
       <path d="M130 30 C125 37 124 40 124 42 a6 6 0 0 0 12 0 c0 -2 -1 -5 -6 -12z" fill={MIST} stroke={INK} strokeWidth="1.8" />
@@ -163,8 +175,8 @@ const ART = {
   ),
   education: (
     <>
-      <path d="M14 56 L34 52 L34 80 L14 84z M34 52 L54 56 L54 84 L34 80z" fill="#fff" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-      <rect x="62" y="12" width="44" height="78" rx="7" fill="#fff" stroke={INK} strokeWidth="2.5" />
+      <path d="M14 56 L34 52 L34 80 L14 84z M34 52 L54 56 L54 84 L34 80z" fill="#fffefa" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <rect x="62" y="12" width="44" height="78" rx="7" fill="#fffefa" stroke={INK} strokeWidth="2.5" />
       <rect x="67" y="20" width="34" height="58" rx="2" fill={PALE} />
       <rect x="71" y="26" width="20" height="5" rx="1" fill={SUN} />
       {[38, 46, 54, 62].map((y, i) => <line key={y} x1="71" y1={y} x2={i % 2 ? 90 : 96} y2={y} stroke={MIST} strokeWidth="3" strokeLinecap="round" />)}
@@ -179,7 +191,7 @@ const ART = {
       <rect x="34" y="24" width="7" height="64" rx="2" fill={INK} />
       <rect x="34" y="24" width="40" height="6" rx="2" fill={INK} />
       <rect x="66" y="30" width="8" height="10" fill={INK} />
-      <rect x="62" y="38" width="50" height="20" rx="4" fill="#fff" stroke={INK} strokeWidth="2.5" />
+      <rect x="62" y="38" width="50" height="20" rx="4" fill="#fffefa" stroke={INK} strokeWidth="2.5" />
       <rect x="108" y="40" width="12" height="16" rx="2" fill={INK} />
       <circle cx="70" cy="48" r="2.5" fill={SUN} />
     </>
@@ -200,15 +212,28 @@ const ART = {
   other: (
     <>
       <path d="M50 40 L80 28 L110 40 L80 52z" fill={PALE} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M50 40 V74 L80 86 V52z M110 40 V74 L80 86 V52z" fill="#fff" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M50 40 V74 L80 86 V52z M110 40 V74 L80 86 V52z" fill="#fffefa" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
       <path d="M65 34 L95 46 V58" fill="none" stroke={SUN} strokeWidth="5" />
     </>
   ),
 }
 
-/* The product's first photo; else a drawing of its category with its model code. Fills its box. */
+/* Freely licensed photos of the same kind of thing, for the sample products. They are not pictures of the
+   seller's own product, so they are labelled and credited. Files are in public/products. */
+export const stockPhoto = (owner) => STOCK[owner]
+
+/* The product's own photo; else its stock photo; else a drawing of its category. Fills its box. */
 export function ProductImage({ owner, photo, name, model, category, small }) {
   if (photo) return <img src={fileUrl(owner, photo)} alt={`Photo of ${name}`} className="h-full w-full object-cover" />
+  const stock = stockPhoto(owner)
+  if (stock) {
+    return (
+      <div className="relative h-full w-full">
+        <img src={`/products/${stock.file}`} alt={stock.shows} loading="lazy" className="h-full w-full object-cover" />
+        {!small && <span className="absolute bottom-0 right-0 bg-slate-900/70 px-1.5 text-[11px] text-white">Representative photo</span>}
+      </div>
+    )
+  }
   return (
     <div className="relative h-full w-full bg-sun-50" role="img" aria-label={`Illustration of a ${(DOMAINS[category] || 'product').toLowerCase()} product: ${name}`}>
       <svg viewBox="0 0 160 100" className="h-full w-full p-2" preserveAspectRatio="xMidYMid meet" aria-hidden="true">{ART[category] || ART.other}</svg>
@@ -244,7 +269,7 @@ export function CompanyBadges({ badges, reasons }) {
 /* A department's choice of a product: a small yellow-edged line. */
 export function ChosenBy({ department, problem, date }) {
   return (
-    <div className="rounded-lg border-l-4 border-sun-400 bg-sun-50 px-3 py-2 text-sm">
+    <div className="border-t border-slate-200 pt-2 text-sm">
       <span className="font-semibold text-deep-900">Chosen by {department}</span>
       {(problem || date) && <span className="small block">{problem}{problem && date ? ' · ' : ''}{date && day(date)}</span>}
     </div>

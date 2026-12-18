@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, fileUrl } from '../api.js'
 import { go } from '../App.jsx'
-import { Alert, DOMAINS, DocumentSlot, Heading, Tag, useAction, useApi } from '../ui.jsx'
+import { Alert, DOMAINS, DocumentSlot, Heading, Tag, useAction, useApi, Loading } from '../ui.jsx'
 
 export default function ProductForm({ cid, pid }) {
   return pid === 'new' ? <NewProduct cid={cid} /> : <EditProduct cid={cid} pid={pid} />
@@ -48,7 +48,7 @@ function NewProduct({ cid }) {
 function EditProduct({ cid, pid }) {
   const product = useApi(`/api/products/${pid}`)
   if (product.error) return <Alert>{product.error}</Alert>
-  if (!product.data) return <span className="spinner" />
+  if (!product.data) return <Loading />
   if (product.data.seller_id !== cid) return <Alert>This product belongs to another company.</Alert>
   return <Editor start={product.data} replace={product.set} />
 }

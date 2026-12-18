@@ -77,7 +77,7 @@ def delete(pid: str):
     load(pid)
     for startup in db.rows("startups", pid):
         db.replace("documents", startup["id"], [])
-    for table in ("startups", "cards", "slots"):
+    for table in ("startups", "cards", "slots", "patent_checks"):
         db.replace(table, pid, [])
     db.delete("results", pid)
     db.delete("recognitions", pid)

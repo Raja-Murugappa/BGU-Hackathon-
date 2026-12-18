@@ -64,6 +64,15 @@
       "evidence_files": [
         "lab_test_report.pdf"
       ]
+    },
+    "R-08": {
+      "claim": "Granted patent 498469",
+      "claimed_values": {
+        "patent_no": "498469"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
     }
   },
   "cost_sheet": {

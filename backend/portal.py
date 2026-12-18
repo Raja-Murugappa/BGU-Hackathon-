@@ -153,7 +153,7 @@ def officer_summary(startup: dict) -> dict:
     slots, stored = db.rows("slots", startup["problem_id"]), storage.files(startup)
     needed = [s for s in slots if s["required"]]
     return {"id": startup["id"], "company_name": startup["company_name"], "submitted": startup["submitted"],
-            "sample": "links" in startup, "required_total": len(needed),
+            "sample": "links" in startup, "label": startup.get("label", ""), "required_total": len(needed),
             "required_done": sum(s["key"] in stored for s in needed), "files": len(stored),
             "details": startup["details"]}
 

@@ -1,0 +1,94 @@
+{
+  "startup_id": "ES1",
+  "problem_id": "ES-2026-01",
+  "company_name": "Ariviyal Learning Pvt Ltd",
+  "cin": "U72900TN2021PTC107398",
+  "dpiit_no": "DIPP161394",
+  "gstin": "33ABNCB3749R1ZW",
+  "udyam_no": "UDYAM-TN-03-1005238",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2021-03-22",
+  "answers": {
+    "R-01": {
+      "claim": "Science scores up 17% in 12 schools",
+      "claimed_values": {
+        "improvement_pct": 17
+      },
+      "evidence_files": [
+        "pilot_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Offline, runs on 2 GB RAM phones",
+      "claimed_values": {
+        "offline": true,
+        "min_ram_gb": 2
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "Parent OTP consent",
+      "claimed_values": {
+        "parental_consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Mapped to TN syllabus classes 6-8",
+      "claimed_values": {
+        "syllabus": "TN"
+      },
+      "evidence_files": [
+        "content_map.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Lab tested",
+      "claimed_values": {
+        "lab_accredited": true
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-07": {
+      "claim": "Granted patent IN-DEMO-550009",
+      "claimed_values": {
+        "patent_no": "IN-DEMO-550009"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Science kit and app licence (per school)",
+        "qty": 120,
+        "unit_price_inr": 9000
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 90000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 80000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

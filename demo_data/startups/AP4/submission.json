@@ -1,0 +1,87 @@
+{
+  "startup_id": "AP4",
+  "problem_id": "AP-2026-01",
+  "company_name": "NeerPump Smart Systems Pvt Ltd",
+  "cin": "U72900TN2024PTC106165",
+  "dpiit_no": "DIPP159495",
+  "gstin": "33ABUCA3272A1ZV",
+  "udyam_no": "UDYAM-TN-03-1004365",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2024-03-03",
+  "answers": {
+    "R-01": {
+      "claim": "Remote stop command in 9 s",
+      "claimed_values": {
+        "alert_latency_s": 9
+      },
+      "evidence_files": [
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "99.0% uptime",
+      "claimed_values": {
+        "uptime_pct": 99.0
+      },
+      "evidence_files": [
+        "client_letter.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "SMS control when no internet",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-05": {
+      "claim": "Tamil app and SMS",
+      "claimed_values": {
+        "languages_include": "Tamil"
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Granted patent 514071",
+      "claimed_values": {
+        "patent_no": "514071"
+      },
+      "evidence_files": [
+        "patent_status.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Pump controller unit",
+        "qty": 300,
+        "unit_price_inr": 2800
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 100000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "SIM data plan x 300 devices",
+        "amount_inr": 100000
+      },
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 60000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 50000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

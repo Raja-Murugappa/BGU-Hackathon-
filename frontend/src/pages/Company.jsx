@@ -1,10 +1,10 @@
-import { Alert, ChosenBy, CompanyBadges, Heading, Tag, companyStatus, useApi } from '../ui.jsx'
+import { Alert, ChosenBy, CompanyBadges, Heading, Tag, companyStatus, useApi, Loading } from '../ui.jsx'
 import { ProductCard } from './Catalogue.jsx'
 
 export default function Company({ cid }) {
   const company = useApi(`/api/sellers/${cid}`)
   if (company.error) return <Alert>{company.error}</Alert>
-  if (!company.data) return <span className="spinner" />
+  if (!company.data) return <Loading />
   const c = company.data
   const [status, tone] = companyStatus(c)
   const listed = c.debarred ? [] : c.products.filter((p) => p.status === 'listed')
@@ -19,13 +19,13 @@ export default function Company({ cid }) {
       {c.debarred && <Alert>This company is on the debarment list: {c.debarred}. Its products are not shown in the catalogue.</Alert>}
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <aside className="space-y-4">
-          <section className="card p-5">
+        <aside className="space-y-6">
+          <section className="ruled">
             <h2 className="section-title mb-3">What the government records say</h2>
             <CompanyBadges badges={c.badges} reasons />
           </section>
           {numbers.length > 0 && (
-            <section className="card p-5">
+            <section className="ruled">
               <h2 className="section-title mb-3">Registration details</h2>
               <dl className="space-y-2 text-sm">
                 {numbers.map((f) => (

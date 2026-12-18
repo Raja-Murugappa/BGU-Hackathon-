@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { api } from '../api.js'
-import { Alert, Heading, useAction, useApi } from '../ui.jsx'
+import { Alert, Heading, useAction, useApi, Loading } from '../ui.jsx'
 
 const NAMES = {
   companies: 'Company register', dpiit: 'DPIIT recognition', gst: 'GST', patents: 'Patents', licences: 'Licences',
@@ -13,7 +13,7 @@ export default function Records() {
   const { busy, error, act } = useAction()
   const reset = () => act('reset', async () => { await api('/api/demo/reset', {}); tables.reload() })
   if (tables.error) return <Alert>{tables.error}</Alert>
-  if (!tables.data) return <span className="spinner" />
+  if (!tables.data) return <Loading />
   const table = tables.data.find((t) => t.name === tab)
   return (
     <>

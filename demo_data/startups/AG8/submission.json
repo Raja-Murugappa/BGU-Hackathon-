@@ -1,0 +1,100 @@
+{
+  "startup_id": "AG8",
+  "problem_id": "AG-2026-01",
+  "company_name": "Nilgiri Crop Systems Pvt Ltd",
+  "cin": "U72900TN2023PTC103288",
+  "dpiit_no": "DIPP155064",
+  "gstin": "33ABNCE2159X1ZN",
+  "udyam_no": "UDYAM-TN-03-1002328",
+  "registered_state": "Tamil Nadu",
+  "incorporated": "2023-05-08",
+  "answers": {
+    "R-01": {
+      "claim": "21% water saved in a 20-farm trial",
+      "claimed_values": {
+        "water_saving_pct": 21
+      },
+      "evidence_files": [
+        "field_trial_report.pdf"
+      ]
+    },
+    "R-03": {
+      "claim": "Accuracy +/-2.9%",
+      "claimed_values": {
+        "accuracy_pct": 2.9
+      },
+      "evidence_files": [
+        "datasheet.pdf",
+        "lab_test_report.pdf"
+      ]
+    },
+    "R-04": {
+      "claim": "SMS fallback when no internet",
+      "claimed_values": {
+        "offline": true
+      },
+      "evidence_files": []
+    },
+    "R-05": {
+      "claim": "Tamil app and SMS",
+      "claimed_values": {
+        "languages_include": "Tamil"
+      },
+      "evidence_files": [
+        "demo_photos.pdf"
+      ]
+    },
+    "R-06": {
+      "claim": "Battery lasts 12 months",
+      "claimed_values": {
+        "battery_months": 12
+      },
+      "evidence_files": [
+        "datasheet.pdf"
+      ]
+    },
+    "R-08": {
+      "claim": "Consent form in Tamil",
+      "claimed_values": {
+        "consent": true
+      },
+      "evidence_files": [
+        "consent_form_sample.pdf"
+      ]
+    }
+  },
+  "cost_sheet": {
+    "one_time": [
+      {
+        "item": "Soil moisture sensor node",
+        "qty": 500,
+        "unit_price_inr": 1850
+      },
+      {
+        "item": "LoRa/GSM gateway",
+        "qty": 50,
+        "unit_price_inr": 14000
+      },
+      {
+        "item": "Training and onboarding",
+        "qty": 1,
+        "unit_price_inr": 150000
+      }
+    ],
+    "running_per_year": [
+      {
+        "item": "Cloud hosting",
+        "amount_inr": 100000
+      },
+      {
+        "item": "SIM data plan x 50 gateways",
+        "amount_inr": 30000
+      },
+      {
+        "item": "Annual maintenance",
+        "amount_inr": 90000
+      }
+    ]
+  },
+  "note": "Fictional sample submission for a hackathon demo."
+}

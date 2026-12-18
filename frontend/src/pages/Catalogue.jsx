@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { Alert, ChosenBy, DOMAINS, Heading, ProductImage, Tag, companyStatus, rupees, useApi } from '../ui.jsx'
+import { Alert, ChosenBy, DOMAINS, Heading, ProductImage, Tag, companyStatus, rupees, useApi, Loading } from '../ui.jsx'
 
 export default function Catalogue({ category }) {
   const list = useApi('/api/catalogue')
   const [query, setQuery] = useState('')
   if (list.error) return <Alert>{list.error}</Alert>
-  if (!list.data) return <span className="spinner" />
+  if (!list.data) return <Loading />
 
   const all = list.data
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
@@ -20,7 +20,7 @@ export default function Catalogue({ category }) {
         checks shown come from those documents and the government records. Companies on the debarment list are not shown.
       </Heading>
 
-      <nav aria-label="Categories" className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      <nav aria-label="Categories" className="mb-5 flex flex-wrap border-b border-slate-300">
         <Tile href="#/catalogue" on={!category} label="All products" count={all.length} />
         {Object.entries(DOMAINS).map(([key, label]) => (
           <Tile key={key} href={`#/catalogue/${key}`} on={category === key} label={label} count={all.filter((p) => p.category === key).length} />
@@ -45,9 +45,8 @@ export default function Catalogue({ category }) {
 
 function Tile({ href, on, label, count }) {
   return (
-    <a href={href} aria-current={on ? 'page' : undefined} className={`card card-link px-4 py-3 ${on ? 'border-sun-400 bg-sun-50' : ''}`}>
-      <span className="block text-sm font-semibold text-deep-900">{label}</span>
-      <span className="small">{count} {count === 1 ? 'product' : 'products'}</span>
+    <a href={href} aria-current={on ? 'page' : undefined} className={`tab ${on ? 'tab-on' : 'tab-off'}`}>
+      {label} <span className="tabular-nums text-slate-500">{count}</span>
     </a>
   )
 }
