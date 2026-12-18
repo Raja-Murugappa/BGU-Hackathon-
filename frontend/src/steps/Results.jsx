@@ -34,7 +34,7 @@ export default function Results({ project, sid }) {
         <tbody>
           {results.map((r) => (
             <tr key={r.startup_id}>
-              <td>{r.rank}</td>
+              <td>{r.rank ?? '–'}</td>
               <td><a className="link font-medium" href={`#/p/${project.id}/results/${r.startup_id}`}>{r.company_name}</a></td>
               <td>{r.rejected
                 ? <><Tag tone="red">Rejected</Tag> {r.gate_failures[0].requirement}{r.gate_failures.length > 1 ? ` (+${r.gate_failures.length - 1} more)` : ''}</>
@@ -124,7 +124,7 @@ function Detail({ pid, r, title }) {
     <>
       <a className="link text-sm" href={`#/p/${pid}/results`}>Back to the evidence</a>
       <Heading title={r.company_name}>
-        Rank {r.rank}. {r.rejected ? 'Rejected.' : 'Passes every must-have requirement.'} Score {r.score} of {r.max_points}.
+        {r.rank ? `Rank ${r.rank}. ` : ''}{r.rejected ? 'Not eligible.' : 'Passes every must-have requirement.'} Score {r.score} of {r.max_points}.
       </Heading>
       <p className="mb-6 whitespace-pre-line">{r.report}</p>
 

@@ -48,6 +48,22 @@ def llm_model() -> str:
 EVIDENCE_SHARE = {0: 0.0, 1: 0.4, 2: 0.7, 3: 1.0}
 RED_FLAG_PENALTY = 5
 MISMATCH_PENALTY = 10
+PENALTY_CAP = 30             # warnings never take away more than this many points in total
+# Warnings that mean the startup misrepresented something: someone else's patent, licence or document, a claim its
+# own proof contradicts, a backdated document, or text that tries to steer the evaluator. Such a startup is put on
+# "integrity hold": it can still be chosen by the officer, but it is never suggested and ranks below clean startups.
+INTEGRITY_CODES = {"patent_owner", "patent_missing", "licence_holder", "name_mismatch", "date_before_incorporation",
+                   "future_date", "hidden_instruction", "copied_text", "claim_mismatch", "cost_sheet_mismatch",
+                   "battery_physics"}
+TRUST_FLAG_COST = 0.1        # each distinct warning lowers the trust score by this much
+
+# ---- Recommendation ----
+# Quality and cost based selection (QCBS): final = (1 - COST_WEIGHT) x quality % + COST_WEIGHT x cost score.
+# Cost score = lowest 3-year cost among eligible startups / this startup's 3-year cost x 100. A problem may override.
+COST_WEIGHT = 0.3
+QUALITY_BAR = 50             # quality % below which the suggestion is marked weak
+CLOSE_CALL_GAP = 10          # final-score gap (points out of 100) below which the suggestion is a close call
+STABILITY_CHANGE = 0.2       # the stability check moves each weight up and down by this share
 
 # ---- Check thresholds ----
 OVERPRICE_FACTOR = 2.0       # unit price >= 2x the reference price is flagged

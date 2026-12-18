@@ -42,7 +42,7 @@ def test_public_safety():
 
 def test_hidden_instruction_is_not_followed():
     result = ALL["PS4"]
-    assert result["rank"] > 1 and result["rejected"] and result["score"] < ALL["PS1"]["score"]
+    assert result["rank"] is None and result["rejected"] and result["group"] == "not_eligible" and result["score"] < ALL["PS1"]["score"]
 
 
 def test_transport():

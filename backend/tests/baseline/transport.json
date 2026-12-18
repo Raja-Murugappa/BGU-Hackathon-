@@ -208,7 +208,7 @@
   {
    "agent": "Scoring",
    "findings": 10,
-   "message": "Score 36.8",
+   "message": "Score 26.3",
    "problems": 0,
    "startup_id": "TR1"
   },
@@ -257,7 +257,7 @@
   {
    "agent": "Scoring",
    "findings": 11,
-   "message": "Score 14.8, fails a must-have gate",
+   "message": "Score 4.3, fails a must-have gate",
    "problems": 2,
    "startup_id": "TR2"
   },
@@ -306,7 +306,7 @@
   {
    "agent": "Scoring",
    "findings": 11,
-   "message": "Score 21.3, fails a must-have gate",
+   "message": "Score 10.8, fails a must-have gate",
    "problems": 1,
    "startup_id": "TR3"
   },
@@ -355,7 +355,7 @@
   {
    "agent": "Scoring",
    "findings": 10,
-   "message": "Score 48.8, fails a must-have gate",
+   "message": "Score 38.3, fails a must-have gate",
    "problems": 1,
    "startup_id": "TR4"
   },
@@ -643,6 +643,7 @@
     "tco_3yr": 1960000,
     "within_budget": true
    },
+   "cost_score": 100.0,
    "documents": [
     "api_document.pdf",
     "client_letter.pdf",
@@ -651,6 +652,7 @@
     "lab_test_report.pdf",
     "licence_copy.pdf"
    ],
+   "final": 64.7,
    "findings": [
     {
      "agent": "Record agent",
@@ -774,17 +776,23 @@
     }
    ],
    "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 68.0,
-   "points": 36.8,
+   "max_points": 53.0,
+   "penalty": 0,
+   "points": 26.3,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from BusTrack Kovai Pvt Ltd\n\nCertified trackers, fast alerts, long battery backup, open API.\n",
+   "quality": 49.6,
    "rank": 1,
    "red_flags": [],
    "rejected": false,
    "report": "Meets all must-have cards; 7 of 10 claims verified, including: Total 3-year cost within Rs 20 lakh; AIS-140 certificate for the exact device model (mock registry).\nNo red flags found.",
-   "score": 36.8,
+   "score": 26.3,
    "startup_id": "TR1",
-   "trust_score": 0.7,
+   "trust_score": 0.32,
    "verified_claims": 7
   },
   {
@@ -1051,6 +1059,7 @@
     "tco_3yr": 1860000,
     "within_budget": true
    },
+   "cost_score": 100,
    "documents": [
     "api_document.pdf",
     "client_letter.pdf",
@@ -1059,6 +1068,7 @@
     "lab_test_report.pdf",
     "licence_copy.pdf"
    ],
+   "final": 80.6,
    "findings": [
     {
      "agent": "Record agent",
@@ -1188,15 +1198,21 @@
      "requirement": "Not blacklisted or debarred"
     }
    ],
+   "group": "not_eligible",
+   "group_label": "Not eligible",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 68.0,
-   "points": 48.8,
+   "max_points": 53.0,
+   "penalty": 0,
+   "points": 38.3,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from MoveWise Telematics Pvt Ltd\n\nStrong product, many past deployments.\n",
-   "rank": 2,
+   "quality": 72.3,
+   "rank": null,
    "red_flags": [],
    "rejected": true,
    "report": "Rejected: fails \"Not blacklisted or debarred\". Blacklisted until 2027-05-31: Non-delivery on a previous order\nNo red flags found.",
-   "score": 48.8,
+   "score": 38.3,
    "startup_id": "TR4",
    "trust_score": 0.7,
    "verified_claims": 7
@@ -1477,6 +1493,7 @@
     "tco_3yr": 1940000,
     "within_budget": true
    },
+   "cost_score": 100,
    "documents": [
     "api_document.pdf",
     "cost_sheet.pdf",
@@ -1484,6 +1501,7 @@
     "lab_test_report.pdf",
     "licence_copy.pdf"
    ],
+   "final": 44.3,
    "findings": [
     {
      "agent": "Intake agent",
@@ -1625,11 +1643,17 @@
      "requirement": "AIS-140 certificate for the exact device model (mock registry)"
     }
    ],
+   "group": "not_eligible",
+   "group_label": "Not eligible",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 68.0,
-   "points": 26.3,
+   "max_points": 53.0,
+   "penalty": 5,
+   "points": 15.8,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from SecureRide Devices Pvt Ltd\n\nCertified, reliable bus trackers.\n",
-   "rank": 3,
+   "quality": 20.4,
+   "rank": null,
    "red_flags": [
     {
      "agent": "Spec and cost agent",
@@ -1646,9 +1670,9 @@
    ],
    "rejected": true,
    "report": "Rejected: fails \"AIS-140 certificate for the exact device model (mock registry)\". Model offered: 'SR-200' was not found in AIS-140 certificate for the offered device model\nWatch out: Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
-   "score": 21.3,
+   "score": 10.8,
    "startup_id": "TR3",
-   "trust_score": 0.6,
+   "trust_score": 0.0,
    "verified_claims": 6
   },
   {
@@ -1927,6 +1951,7 @@
     "tco_3yr": 1820000,
     "within_budget": true
    },
+   "cost_score": 100,
    "documents": [
     "api_document.pdf",
     "cost_sheet.pdf",
@@ -1934,6 +1959,7 @@
     "lab_test_report.pdf",
     "licence_copy.pdf"
    ],
+   "final": 35.7,
    "findings": [
     {
      "agent": "Intake agent",
@@ -2080,11 +2106,30 @@
      "requirement": "Internal battery backup at least 8 hours"
     }
    ],
+   "group": "not_eligible",
+   "group_label": "Not eligible",
+   "integrity_flags": [
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-04",
+     "code": "battery_physics",
+     "evidence_file": "datasheet.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Battery 1,000 mAh, average current 450 mA",
+     "mismatch": true,
+     "reason": "Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible.",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "integrity_hold": true,
    "manual_checks": [],
-   "max_points": 68.0,
-   "points": 24.8,
+   "max_points": 53.0,
+   "penalty": 10,
+   "points": 14.3,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from RouteSafe IoT Pvt Ltd\n\nLongest battery backup in the market: 24 hours.\n",
-   "rank": 4,
+   "quality": 8.1,
+   "rank": null,
    "red_flags": [
     {
      "agent": "Spec and cost agent",
@@ -2101,17 +2146,38 @@
    ],
    "rejected": true,
    "report": "Rejected: fails \"Location every 10 seconds; panic alert reaches control room in under 30 seconds\" and 1 more. Alert delay (seconds): '20' was not found in Update speed test report\nWatch out: Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible.",
-   "score": 14.8,
+   "score": 4.3,
    "startup_id": "TR2",
-   "trust_score": 0.7,
+   "trust_score": 0.22,
    "verified_claims": 7
   }
  ],
  "suggestion": {
+  "close_call": false,
   "company_name": "BusTrack Kovai Pvt Ltd",
+  "conditional": false,
+  "confirm": [],
+  "cost_score": 100.0,
+  "cost_weight": 0.3,
+  "fallback": null,
+  "final": 64.7,
+  "gap": null,
+  "notes": [
+   "Weak candidate: quality 49.6% is below the 50% bar. Consider asking for stronger proof or re-publishing the problem."
+  ],
+  "on_hold": [],
+  "quality": 49.6,
+  "quality_bar": 50,
   "reason": "Meets all must-have cards; 7 of 10 claims verified, including: Total 3-year cost within Rs 20 lakh; AIS-140 certificate for the exact device model (mock registry).\nNo red flags found.",
-  "score": 36.8,
+  "runner_up": null,
+  "score": 26.3,
+  "stability": {
+   "changes": [],
+   "stable": true,
+   "variations": 0
+  },
   "startup_id": "TR1",
+  "strength": "weak",
   "watch_out": [
    "SecureRide Devices Pvt Ltd: Certificate AIS-DEMO-6003 is for model SR-100, but the offered device is SR-200",
    "RouteSafe IoT Pvt Ltd: Claims 24 hours, but 1,000 mAh / 450 mA = 2.2 hours. The claim is impossible."

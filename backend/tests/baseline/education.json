@@ -240,7 +240,7 @@
   {
    "agent": "Scoring",
    "findings": 12,
-   "message": "Score 60.5",
+   "message": "Score 50.0",
    "problems": 0,
    "startup_id": "ED1"
   },
@@ -289,7 +289,7 @@
   {
    "agent": "Scoring",
    "findings": 13,
-   "message": "Score 2.5, fails a must-have gate",
+   "message": "Score 2.0, fails a must-have gate",
    "problems": 2,
    "startup_id": "ED2"
   },
@@ -338,7 +338,7 @@
   {
    "agent": "Scoring",
    "findings": 12,
-   "message": "Score 31.1",
+   "message": "Score 20.6",
    "problems": 0,
    "startup_id": "ED3"
   },
@@ -387,7 +387,7 @@
   {
    "agent": "Scoring",
    "findings": 12,
-   "message": "Score 22.5, fails a must-have gate",
+   "message": "Score 12.0, fails a must-have gate",
    "problems": 1,
    "startup_id": "ED4"
   },
@@ -719,6 +719,7 @@
     "tco_3yr": 1100000,
     "within_budget": true
    },
+   "cost_score": 79.5,
    "documents": [
     "client_letter.pdf",
     "consent_form_sample.pdf",
@@ -729,6 +730,7 @@
     "lab_test_report.pdf",
     "pilot_report.pdf"
    ],
+   "final": 80.3,
    "findings": [
     {
      "agent": "Record agent",
@@ -876,17 +878,23 @@
     }
    ],
    "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 77.0,
-   "points": 60.5,
+   "max_points": 62.0,
+   "penalty": 0,
+   "points": 50.0,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from Ezhuthu Learning Pvt Ltd\n\nOffline Tamil reading app with audio, parental consent and proven results.\n",
+   "quality": 80.6,
    "rank": 1,
    "red_flags": [],
    "rejected": false,
    "report": "Meets all must-have cards; 9 of 12 claims verified, including: Reading score improves by at least 15% in a school pilot; Total 3-year cost within Rs 15 lakh.\nNo red flags found.",
-   "score": 60.5,
+   "score": 50.0,
    "startup_id": "ED1",
-   "trust_score": 0.75,
+   "trust_score": 0.69,
    "verified_claims": 9
   },
   {
@@ -1195,6 +1203,7 @@
     "tco_3yr": 875000,
     "within_budget": true
    },
+   "cost_score": 100.0,
    "documents": [
     "consent_form_sample.pdf",
     "cost_sheet.pdf",
@@ -1203,6 +1212,7 @@
     "lab_test_report.pdf",
     "pilot_report.pdf"
    ],
+   "final": 53.2,
    "findings": [
     {
      "agent": "Intake agent",
@@ -1350,17 +1360,23 @@
     }
    ],
    "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 77.0,
-   "points": 31.1,
+   "max_points": 62.0,
+   "penalty": 0,
+   "points": 20.6,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from PadippoTech Pvt Ltd\n\nAffordable and tested reading app.\n",
+   "quality": 33.2,
    "rank": 2,
    "red_flags": [],
    "rejected": false,
    "report": "Meets all must-have cards; 6 of 11 claims verified, including: Total 3-year cost within Rs 15 lakh.\nNo red flags found.",
-   "score": 31.1,
+   "score": 20.6,
    "startup_id": "ED3",
-   "trust_score": 0.55,
+   "trust_score": 0.04,
    "verified_claims": 6
   },
   {
@@ -1669,6 +1685,7 @@
     "tco_3yr": 945000,
     "within_budget": true
    },
+   "cost_score": 92.6,
    "documents": [
     "consent_form_sample.pdf",
     "content_map.pdf",
@@ -1677,6 +1694,7 @@
     "lab_test_report.pdf",
     "pilot_report.pdf"
    ],
+   "final": 41.4,
    "findings": [
     {
      "agent": "Intake agent",
@@ -1830,11 +1848,30 @@
      "requirement": "Reading score improves by at least 15% in a school pilot"
     }
    ],
+   "group": "not_eligible",
+   "group_label": "Not eligible",
+   "integrity_flags": [
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-01",
+     "code": "date_before_incorporation",
+     "evidence_file": "pilot_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Report date: 2025-03-31",
+     "mismatch": false,
+     "reason": "Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "integrity_hold": true,
    "manual_checks": [],
-   "max_points": 77.0,
-   "points": 27.5,
+   "max_points": 62.0,
+   "penalty": 5,
+   "points": 17.0,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from KuzhanthaiKatral Apps Pvt Ltd\n\nBest results of any reading app.\n",
-   "rank": 3,
+   "quality": 19.4,
+   "rank": null,
    "red_flags": [
     {
      "agent": "Spec and cost agent",
@@ -1851,9 +1888,9 @@
    ],
    "rejected": true,
    "report": "Rejected: fails \"Reading score improves by at least 15% in a school pilot\". Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.\nWatch out: Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
-   "score": 22.5,
+   "score": 12.0,
    "startup_id": "ED4",
-   "trust_score": 0.7,
+   "trust_score": 0.14,
    "verified_claims": 7
   },
   {
@@ -2174,6 +2211,7 @@
     "tco_3yr": 1020000,
     "within_budget": true
    },
+   "cost_score": 85.8,
    "documents": [
     "consent_form_sample.pdf",
     "content_map.pdf",
@@ -2182,6 +2220,7 @@
     "lab_test_report.pdf",
     "pilot_report.pdf"
    ],
+   "final": 28.0,
    "findings": [
     {
      "agent": "Intake agent",
@@ -2352,11 +2391,30 @@
      "requirement": "Works fully offline on phones with 2 GB RAM"
     }
    ],
+   "group": "not_eligible",
+   "group_label": "Not eligible",
+   "integrity_flags": [
+    {
+     "agent": "Spec and cost agent",
+     "card_id": "R-07",
+     "code": "name_mismatch",
+     "evidence_file": "lab_test_report.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Tested for: BrightPath Learning Solutions Pvt Ltd",
+     "mismatch": false,
+     "reason": "Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "integrity_hold": true,
    "manual_checks": [],
-   "max_points": 77.0,
-   "points": 17.5,
+   "max_points": 62.0,
+   "penalty": 5,
+   "points": 7.0,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from VidyaBright EdTech Pvt Ltd\n\nProven reading app with lab-tested quality.\n",
-   "rank": 4,
+   "quality": 3.2,
+   "rank": null,
    "red_flags": [
     {
      "agent": "Spec and cost agent",
@@ -2397,17 +2455,40 @@
    ],
    "rejected": true,
    "report": "Rejected: fails \"Reading score improves by at least 15% in a school pilot\" and 1 more. Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.\nWatch out: Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted.",
-   "score": 2.5,
+   "score": 2.0,
    "startup_id": "ED2",
-   "trust_score": 0.55,
+   "trust_score": 0.0,
    "verified_claims": 6
   }
  ],
  "suggestion": {
+  "close_call": false,
   "company_name": "Ezhuthu Learning Pvt Ltd",
+  "conditional": false,
+  "confirm": [],
+  "cost_score": 79.5,
+  "cost_weight": 0.3,
+  "fallback": null,
+  "final": 80.3,
+  "gap": 27.1,
+  "notes": [],
+  "on_hold": [],
+  "quality": 80.6,
+  "quality_bar": 50,
   "reason": "Meets all must-have cards; 9 of 12 claims verified, including: Reading score improves by at least 15% in a school pilot; Total 3-year cost within Rs 15 lakh.\nNo red flags found.",
-  "score": 60.5,
+  "runner_up": {
+   "company_name": "PadippoTech Pvt Ltd",
+   "final": 53.2,
+   "startup_id": "ED3"
+  },
+  "score": 50.0,
+  "stability": {
+   "changes": [],
+   "stable": true,
+   "variations": 14
+  },
   "startup_id": "ED1",
+  "strength": "strong",
   "watch_out": [
    "KuzhanthaiKatral Apps Pvt Ltd: Dated 2025-03-31, before the company existed (2025-08-01). This proof is not counted.",
    "VidyaBright EdTech Pvt Ltd: Issued for 'BrightPath Learning Solutions Pvt Ltd', not VidyaBright EdTech Pvt Ltd. This proof is not counted."

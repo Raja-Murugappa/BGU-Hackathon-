@@ -143,7 +143,8 @@ def check_problem(problem_id: str, use_llm: bool, startup_ids: list[str] | None 
     startups = [s for s in db.rows("startups", problem_id)
                 if s["submitted"] and (startup_ids is None or s["id"] in startup_ids)]
     agent_cards = [to_agent_card(c) for c in cards]
-    wanted = {"posted_text": problem["text"], "budget_inr_3yr": problem["budget_inr_3yr"], "cards": agent_cards}
+    wanted = {"posted_text": problem["text"], "budget_inr_3yr": problem["budget_inr_3yr"], "cards": agent_cards,
+              "cost_weight": problem.get("cost_weight"), "quality_bar": problem.get("quality_bar")}
     result = evaluate(wanted, agent_cards, [agent_startup(problem, s, cards, slots) for s in startups], use_llm)
     titles = {c["id"]: c["text"] for c in cards}
     result["titles"] = titles

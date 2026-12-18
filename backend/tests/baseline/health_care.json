@@ -239,7 +239,7 @@
   {
    "agent": "Scoring",
    "findings": 12,
-   "message": "Score 54.4",
+   "message": "Score 48.4",
    "problems": 0,
    "startup_id": "HC1"
   },
@@ -288,7 +288,7 @@
   {
    "agent": "Scoring",
    "findings": 12,
-   "message": "Score 45.9",
+   "message": "Score 39.9",
    "problems": 0,
    "startup_id": "HC2"
   },
@@ -337,7 +337,7 @@
   {
    "agent": "Scoring",
    "findings": 12,
-   "message": "Score 41.7, fails a must-have gate",
+   "message": "Score 31.2, fails a must-have gate",
    "problems": 1,
    "startup_id": "HC3"
   },
@@ -698,6 +698,7 @@
     "tco_3yr": 5050000,
     "within_budget": true
    },
+   "cost_score": 100.0,
    "documents": [
     "client_letter.pdf",
     "clinical_validation_report.pdf",
@@ -710,6 +711,7 @@
     "patent_status.pdf",
     "workflow_description.pdf"
    ],
+   "final": 80.5,
    "findings": [
     {
      "agent": "Record agent",
@@ -857,17 +859,23 @@
     }
    ],
    "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 82.0,
-   "points": 54.4,
+   "max_points": 67.0,
+   "penalty": 0,
+   "points": 48.4,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from Chennai RadiAI Pvt Ltd\n\nOffline TB screening AI, clinically validated, licensed, with doctor-in-the-loop workflow.\n",
+   "quality": 72.2,
    "rank": 1,
    "red_flags": [],
    "rejected": false,
    "report": "Meets all must-have cards; 8 of 12 claims verified, including: Clinical validation: sensitivity >= 90% and specificity >= 80% for TB; Medical device licence for the AI software (mock CDSCO registry).\nNo red flags found.",
-   "score": 54.4,
+   "score": 48.4,
    "startup_id": "HC1",
-   "trust_score": 0.67,
+   "trust_score": 0.7,
    "verified_claims": 8
   },
   {
@@ -1169,6 +1177,7 @@
     "tco_3yr": 5150000,
     "within_budget": true
    },
+   "cost_score": 98.1,
    "documents": [
     "clinical_validation_report.pdf",
     "cost_sheet.pdf",
@@ -1180,6 +1189,7 @@
     "patent_status.pdf",
     "workflow_description.pdf"
    ],
+   "final": 71.1,
    "findings": [
     {
      "agent": "Record agent",
@@ -1327,10 +1337,29 @@
     }
    ],
    "gate_failures": [],
+   "group": "integrity_hold",
+   "group_label": "Integrity hold",
+   "integrity_flags": [
+    {
+     "agent": "Patent agent",
+     "card_id": "R-07",
+     "code": "patent_owner",
+     "evidence_file": "patent_status.pdf",
+     "evidence_level": 0,
+     "evidence_quote": "Applicant: Chennai RadiAI Pvt Ltd; Status: Granted",
+     "mismatch": false,
+     "reason": "Patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI Pvt Ltd",
+     "red_flag": true,
+     "status": "red_flag"
+    }
+   ],
+   "integrity_hold": true,
    "manual_checks": [],
-   "max_points": 82.0,
-   "points": 50.9,
+   "max_points": 67.0,
+   "penalty": 5,
+   "points": 44.9,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from LungCheck AI Pvt Ltd\n\nValidated and licensed TB AI. We hold a granted patent.\n",
+   "quality": 59.6,
    "rank": 2,
    "red_flags": [
     {
@@ -1348,9 +1377,9 @@
    ],
    "rejected": false,
    "report": "Meets all must-have cards; 7 of 12 claims verified, including: Clinical validation: sensitivity >= 90% and specificity >= 80% for TB; Medical device licence for the AI software (mock CDSCO registry).\nWatch out: Patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI Pvt Ltd",
-   "score": 45.9,
+   "score": 39.9,
    "startup_id": "HC2",
-   "trust_score": 0.58,
+   "trust_score": 0.53,
    "verified_claims": 7
   },
   {
@@ -1648,6 +1677,7 @@
     "tco_3yr": 4620000,
     "within_budget": true
    },
+   "cost_score": 100,
    "documents": [
     "clinical_validation_report.pdf",
     "cost_sheet.pdf",
@@ -1656,6 +1686,7 @@
     "lab_test_report.pdf",
     "workflow_description.pdf"
    ],
+   "final": 62.6,
    "findings": [
     {
      "agent": "Intake agent",
@@ -1809,17 +1840,23 @@
      "requirement": "Medical device licence for the AI software (mock CDSCO registry)"
     }
    ],
+   "group": "not_eligible",
+   "group_label": "Not eligible",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 82.0,
-   "points": 41.7,
+   "max_points": 67.0,
+   "penalty": 0,
+   "points": 31.2,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from MedVision Labs Pvt Ltd\n\nGood accuracy. Medical device licence is in process.\n",
-   "rank": 3,
+   "quality": 46.6,
+   "rank": null,
    "red_flags": [],
    "rejected": true,
    "report": "Rejected: fails \"Medical device licence for the AI software (mock CDSCO registry)\". No CDSCO licence number given (Licence applied for)\nNo red flags found.",
-   "score": 41.7,
+   "score": 31.2,
    "startup_id": "HC3",
-   "trust_score": 0.7,
+   "trust_score": 0.5,
    "verified_claims": 7
   },
   {
@@ -2129,6 +2166,7 @@
     "tco_3yr": 8460000,
     "within_budget": false
    },
+   "cost_score": 59.7,
    "documents": [
     "client_letter.pdf",
     "clinical_validation_report.pdf",
@@ -2139,6 +2177,7 @@
     "licence_copy.pdf",
     "workflow_description.pdf"
    ],
+   "final": 56.3,
    "findings": [
     {
      "agent": "Intake agent",
@@ -2304,11 +2343,17 @@
      "requirement": "Total 3-year cost within Rs 60 lakh"
     }
    ],
+   "group": "not_eligible",
+   "group_label": "Not eligible",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 82.0,
+   "max_points": 67.0,
+   "penalty": 5,
    "points": 41.7,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from ScanSaathi Health Pvt Ltd\n\nLicensed, validated TB screening with fewer servers.\n",
-   "rank": 4,
+   "quality": 54.8,
+   "rank": null,
    "red_flags": [
     {
      "agent": "Spec and cost agent",
@@ -2327,15 +2372,43 @@
    "report": "Rejected: fails \"Total 3-year cost within Rs 60 lakh\". 3-year cost Rs 84.60 lakh (one-time Rs 81.00 lakh + 3 x Rs 1.20 lakh per year), OVER the Rs 60.00 lakh budget\nWatch out: GPU edge server priced Rs 1,350,000 each, 3x the reference price of Rs 450,000",
    "score": 36.7,
    "startup_id": "HC4",
-   "trust_score": 0.7,
+   "trust_score": 0.68,
    "verified_claims": 7
   }
  ],
  "suggestion": {
+  "close_call": false,
   "company_name": "Chennai RadiAI Pvt Ltd",
+  "conditional": false,
+  "confirm": [],
+  "cost_score": 100.0,
+  "cost_weight": 0.3,
+  "fallback": null,
+  "final": 80.5,
+  "gap": null,
+  "notes": [],
+  "on_hold": [
+   {
+    "company_name": "LungCheck AI Pvt Ltd",
+    "final": 71.1,
+    "reasons": [
+     "Patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI Pvt Ltd"
+    ],
+    "startup_id": "HC2"
+   }
+  ],
+  "quality": 72.2,
+  "quality_bar": 50,
   "reason": "Meets all must-have cards; 8 of 12 claims verified, including: Clinical validation: sensitivity >= 90% and specificity >= 80% for TB; Medical device licence for the AI software (mock CDSCO registry).\nNo red flags found.",
-  "score": 54.4,
+  "runner_up": null,
+  "score": 48.4,
+  "stability": {
+   "changes": [],
+   "stable": true,
+   "variations": 0
+  },
   "startup_id": "HC1",
+  "strength": "strong",
   "watch_out": [
    "LungCheck AI Pvt Ltd: Patent IN-DEMO-540001 belongs to Chennai RadiAI Pvt Ltd, not LungCheck AI Pvt Ltd",
    "ScanSaathi Health Pvt Ltd: GPU edge server priced Rs 1,350,000 each, 3x the reference price of Rs 450,000"

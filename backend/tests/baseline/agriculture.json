@@ -258,7 +258,7 @@
   {
    "agent": "Scoring",
    "findings": 13,
-   "message": "Score 66.6",
+   "message": "Score 56.1",
    "problems": 0,
    "startup_id": "AG1"
   },
@@ -307,7 +307,7 @@
   {
    "agent": "Scoring",
    "findings": 13,
-   "message": "Score 35.9",
+   "message": "Score 25.4",
    "problems": 0,
    "startup_id": "AG2"
   },
@@ -356,7 +356,7 @@
   {
    "agent": "Scoring",
    "findings": 13,
-   "message": "Score 63.1, fails a must-have gate",
+   "message": "Score 52.6, fails a must-have gate",
    "problems": 1,
    "startup_id": "AG3"
   },
@@ -782,6 +782,7 @@
     "tco_3yr": 2415000,
     "within_budget": true
    },
+   "cost_score": 100.0,
    "documents": [
     "client_letter.pdf",
     "consent_form_sample.pdf",
@@ -792,6 +793,7 @@
     "lab_test_report.pdf",
     "patent_status.pdf"
    ],
+   "final": 82.4,
    "findings": [
     {
      "agent": "Record agent",
@@ -951,17 +953,23 @@
     }
    ],
    "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 90.0,
-   "points": 66.6,
+   "max_points": 75.0,
+   "penalty": 0,
+   "points": 56.1,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from Kovai Soil Sense Pvt Ltd\n\nWe provide solar-free, long-battery soil moisture nodes with Tamil SMS and app alerts. A field trial with an agricultural research station showed 24% water saving.\n",
+   "quality": 74.8,
    "rank": 1,
    "red_flags": [],
    "rejected": false,
    "report": "Meets all must-have cards; 9 of 13 claims verified, including: Cut irrigation water use by at least 20%; Total 3-year cost within Rs 25 lakh for 500 farms.\nNo red flags found.",
-   "score": 66.6,
+   "score": 56.1,
    "startup_id": "AG1",
-   "trust_score": 0.69,
+   "trust_score": 0.63,
    "verified_claims": 9
   },
   {
@@ -1315,6 +1323,7 @@
     "tco_3yr": 2432000,
     "within_budget": true
    },
+   "cost_score": 99.3,
    "documents": [
     "consent_form_sample.pdf",
     "cost_sheet.pdf",
@@ -1322,6 +1331,7 @@
     "demo_photos.pdf",
     "field_trial_report.pdf"
    ],
+   "final": 53.5,
    "findings": [
     {
      "agent": "Intake agent",
@@ -1481,17 +1491,23 @@
     }
    ],
    "gate_failures": [],
+   "group": "recommended",
+   "group_label": "Recommended",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 90.0,
-   "points": 35.9,
+   "max_points": 75.0,
+   "penalty": 0,
+   "points": 25.4,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from GreenDrip Analytics Pvt Ltd\n\nAffordable GSM soil sensors with an app in Tamil and English. Our own study on 15 farms showed 22% saving.\n",
+   "quality": 33.9,
    "rank": 2,
    "red_flags": [],
    "rejected": false,
    "report": "Meets all must-have cards; 6 of 12 claims verified, including: Total 3-year cost within Rs 25 lakh for 500 farms.\nNo red flags found.",
-   "score": 35.9,
+   "score": 25.4,
    "startup_id": "AG2",
-   "trust_score": 0.5,
+   "trust_score": 0.03,
    "verified_claims": 6
   },
   {
@@ -1845,6 +1861,7 @@
     "tco_3yr": 2360000,
     "within_budget": true
    },
+   "cost_score": 100,
    "documents": [
     "client_letter.pdf",
     "consent_form_sample.pdf",
@@ -1854,6 +1871,7 @@
     "field_trial_report.pdf",
     "lab_test_report.pdf"
    ],
+   "final": 79.1,
    "findings": [
     {
      "agent": "Intake agent",
@@ -2019,17 +2037,23 @@
      "requirement": "Valid DPIIT startup recognition"
     }
    ],
+   "group": "not_eligible",
+   "group_label": "Not eligible",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 90.0,
-   "points": 63.1,
+   "max_points": 75.0,
+   "penalty": 0,
+   "points": 52.6,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from AquaFarm Robotics Pvt Ltd\n\nBest accuracy in the market with strong trial results.\n",
-   "rank": 3,
+   "quality": 70.1,
+   "rank": null,
    "red_flags": [],
    "rejected": true,
    "report": "Rejected: fails \"Valid DPIIT startup recognition\". DPIIT number DIPP150633 is not in the DPIIT registry\nNo red flags found.",
-   "score": 63.1,
+   "score": 52.6,
    "startup_id": "AG3",
-   "trust_score": 0.58,
+   "trust_score": 0.6,
    "verified_claims": 7
   },
   {
@@ -2395,6 +2419,7 @@
     "tco_3yr": 3875000,
     "within_budget": false
    },
+   "cost_score": 62.3,
    "documents": [
     "client_letter.pdf",
     "consent_form_sample.pdf",
@@ -2404,6 +2429,7 @@
     "field_trial_report.pdf",
     "lab_test_report.pdf"
    ],
+   "final": 61.8,
    "findings": [
     {
      "agent": "Intake agent",
@@ -2581,11 +2607,17 @@
      "requirement": "Total 3-year cost within Rs 25 lakh for 500 farms"
     }
    ],
+   "group": "not_eligible",
+   "group_label": "Not eligible",
+   "integrity_flags": [],
+   "integrity_hold": false,
    "manual_checks": [],
-   "max_points": 90.0,
+   "max_points": 75.0,
+   "penalty": 5,
    "points": 51.2,
    "proposal": "[SAMPLE - FICTIONAL] Proposal from SmartKisan Cloud Pvt Ltd\n\nCheapest hardware price in the market: only Rs 16.25 lakh to buy.\n",
-   "rank": 4,
+   "quality": 61.6,
+   "rank": null,
    "red_flags": [
     {
      "agent": "Spec and cost agent",
@@ -2604,15 +2636,38 @@
    "report": "Rejected: fails \"Total 3-year cost within Rs 25 lakh for 500 farms\". 3-year cost Rs 38.75 lakh (one-time Rs 16.25 lakh + 3 x Rs 7.50 lakh per year), OVER the Rs 25.00 lakh budget\nWatch out: Cloud hosting (premium AI analytics) priced Rs 600,000 each, 5x the reference price of Rs 120,000",
    "score": 46.2,
    "startup_id": "AG4",
-   "trust_score": 0.5,
+   "trust_score": 0.47,
    "verified_claims": 6
   }
  ],
  "suggestion": {
+  "close_call": false,
   "company_name": "Kovai Soil Sense Pvt Ltd",
+  "conditional": false,
+  "confirm": [],
+  "cost_score": 100.0,
+  "cost_weight": 0.3,
+  "fallback": null,
+  "final": 82.4,
+  "gap": 28.9,
+  "notes": [],
+  "on_hold": [],
+  "quality": 74.8,
+  "quality_bar": 50,
   "reason": "Meets all must-have cards; 9 of 13 claims verified, including: Cut irrigation water use by at least 20%; Total 3-year cost within Rs 25 lakh for 500 farms.\nNo red flags found.",
-  "score": 66.6,
+  "runner_up": {
+   "company_name": "GreenDrip Analytics Pvt Ltd",
+   "final": 53.5,
+   "startup_id": "AG2"
+  },
+  "score": 56.1,
+  "stability": {
+   "changes": [],
+   "stable": true,
+   "variations": 16
+  },
   "startup_id": "AG1",
+  "strength": "strong",
   "watch_out": [
    "SmartKisan Cloud Pvt Ltd: Cloud hosting (premium AI analytics) priced Rs 600,000 each, 5x the reference price of Rs 120,000"
   ]

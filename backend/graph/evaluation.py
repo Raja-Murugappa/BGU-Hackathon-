@@ -16,7 +16,7 @@ import config
 import scoring
 from agents import intake, patent, record, report, skeptic, spec_cost
 from models import Finding
-from orchestrator import suggest
+from orchestrator import rank as rank_results, suggest
 
 CHECKERS = ("intake", "record", "spec_cost", "patent")          # run side by side; skeptic waits for all four
 NAMES = {"intake": "Intake agent", "record": "Record agent", "spec_cost": "Spec and cost agent",
@@ -139,11 +139,9 @@ def rank(s: EvalState) -> dict:
     results = sorted(s.get("results", []), key=lambda r: r["_index"])
     log = [line for r in results for line in r["_log"]]
     results = [{k: v for k, v in r.items() if k not in ("_index", "_log")} for r in results]
-    results.sort(key=lambda r: (r["rejected"], bool(r["manual_checks"]), -r["score"], -r["trust_score"]))
-    for position, result in enumerate(results, 1):
-        result["rank"] = position
+    rank_results(results, s["problem"])                    # the same ranking code as orchestrator.evaluate()
     return {"output": {"cards": s["cards"], "results": results, "log": log, "as_of": str(config.AS_OF),
-                       "suggestion": suggest(results)}}
+                       "suggestion": suggest(results, s["cards"], s["problem"])}}
 
 
 def build_graph():
