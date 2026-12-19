@@ -1,10 +1,11 @@
 """Runs the agents in order for every startup, then scores and ranks them."""
 import config
 import scoring
-from agents import collusion, intake, record, spec_cost, patent, skeptic, report
+from agents import collusion, intake, promise_vs_proof, record, spec_cost, patent, skeptic, report
 
 
-def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bool) -> dict:
+def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bool,
+             include_promises: bool = False) -> dict:
     """problem has posted_text, budget_inr_3yr and cards; use_llm allows Claude for wording and patent fit."""
     by_id = {c["id"]: c for c in cards}
     log, results = [], []
@@ -38,8 +39,16 @@ def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bo
         results.append(result)
 
     rank(results, problem)
-    return {"cards": cards, "results": results, "log": log, "as_of": str(config.AS_OF),
-            "suggestion": suggest(results, cards, problem)}
+    out = {"cards": cards, "results": results, "log": log, "as_of": str(config.AS_OF),
+           "suggestion": suggest(results, cards, problem)}
+    if include_promises:
+        audits = promise_vs_proof.run_all(results, startups, use_llm=use_llm)
+        out["promises"] = audits
+        for sid, audit in audits.items():
+            bad = sum(audit["counts"][k] for k in ("unproven", "unbudgeted", "contradicted"))
+            log.append({"agent": "Promise vs. Proof", "startup_id": sid, "findings": audit["total"],
+                        "problems": bad, "message": audit["summary"]})
+    return out
 
 
 # ---- Ranking: quality and cost based selection -------------------------------------------------------------------

@@ -178,7 +178,7 @@ def run(pid: str):
         raise HTTPException(409, "Approve and publish the requirements first")
     if not any(s["submitted"] for s in db.rows("startups", pid)):
         raise HTTPException(409, "No startup has submitted yet")
-    result = verify.check_problem(pid, use_llm=True)
+    result = verify.check_problem(pid, use_llm=True, include_promises=True)
     db.put("results", pid, result, pid)
     problem["choice"] = None
     problems.save(problem)

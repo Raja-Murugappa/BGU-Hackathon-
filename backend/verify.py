@@ -12,12 +12,13 @@ import config
 import orchestrator
 
 
-def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bool) -> dict:
+def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bool,
+             include_promises: bool = False) -> dict:
     """The LangGraph workflow, or the old orchestrator when USE_LANGGRAPH=0. Same input, same output."""
     if config.USE_LANGGRAPH:
         from graph import evaluation
-        return evaluation.evaluate(problem, cards, startups, use_llm)
-    return orchestrator.evaluate(problem, cards, startups, use_llm)
+        return evaluation.evaluate(problem, cards, startups, use_llm, include_promises=include_promises)
+    return orchestrator.evaluate(problem, cards, startups, use_llm, include_promises=include_promises)
 
 # Typed values that code can point to in a document, and the label the checks look for.
 LABELS = {"capacity_mah": "Battery capacity", "current_ma": "Average current", "lab_no": "Lab accreditation no.",
@@ -152,7 +153,8 @@ def agent_startup(problem: dict, startup: dict, cards: list[dict], slots: list[d
             "extra_findings": extra, "label": startup.get("label", "")}
 
 
-def check_problem(problem_id: str, use_llm: bool, startup_ids: list[str] | None = None) -> dict:
+def check_problem(problem_id: str, use_llm: bool, startup_ids: list[str] | None = None,
+                  include_promises: bool = False) -> dict:
     """Runs every agent over the submitted startups of one published problem."""
     problem = db.get("problems", problem_id)
     cards, slots = db.rows("cards", problem_id), db.rows("slots", problem_id)
@@ -162,7 +164,7 @@ def check_problem(problem_id: str, use_llm: bool, startup_ids: list[str] | None 
     wanted = {"posted_text": problem["text"], "budget_inr_3yr": problem["budget_inr_3yr"], "cards": agent_cards,
               "cost_weight": problem.get("cost_weight"), "quality_bar": problem.get("quality_bar")}
     agent_startups = [agent_startup(problem, s, cards, slots, use_llm) for s in startups]
-    result = evaluate(wanted, agent_cards, agent_startups, use_llm)
+    result = evaluate(wanted, agent_cards, agent_startups, use_llm, include_promises=include_promises)
     if use_llm and config.USE_INVESTIGATOR and config.llm_key():
         from agents import investigator
         result["investigations"] = investigator.run_all(result["results"], agent_startups, agent_cards)

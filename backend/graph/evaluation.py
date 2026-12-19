@@ -14,7 +14,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 import config
 import scoring
-from agents import collusion, intake, patent, record, report, skeptic, spec_cost
+from agents import collusion, intake, patent, promise_vs_proof, record, report, skeptic, spec_cost
 from models import Finding
 from orchestrator import rank as rank_results, suggest
 
@@ -49,6 +49,7 @@ class EvalState(TypedDict, total=False):
     cards: list[dict]
     startups: list[dict]
     use_llm: bool
+    include_promises: bool
     results: Annotated[list[dict], operator.add]
     output: dict
 
@@ -146,21 +147,43 @@ def rank(s: EvalState) -> dict:
                        "suggestion": suggest(results, s["cards"], s["problem"])}}
 
 
+def route_promises(s: EvalState) -> str:
+    return "promises" if s.get("include_promises") else END
+
+
+def run_promises(s: EvalState) -> dict:
+    output = dict(s["output"])
+    audits = promise_vs_proof.run_all(output["results"], s["startups"], use_llm=s["use_llm"])
+    output["promises"] = audits
+    if audits:
+        log = list(output["log"])
+        for sid, audit in audits.items():
+            bad = sum(audit["counts"][k] for k in ("unproven", "unbudgeted", "contradicted"))
+            log.append({"agent": "Promise vs. Proof", "startup_id": sid, "findings": audit["total"],
+                        "problems": bad, "message": audit["summary"]})
+        output["log"] = log
+    return {"output": output}
+
+
 def build_graph():
     g = StateGraph(EvalState)
     g.add_node("startup", build_startup_graph())
     g.add_node("rank", rank)
+    g.add_node("promises", run_promises)
     g.add_conditional_edges(START, fan_out, ["startup", "rank"])
     g.add_edge("startup", "rank")
-    g.add_edge("rank", END)
+    g.add_conditional_edges("rank", route_promises, ["promises", END])
+    g.add_edge("promises", END)
     return g.compile()
 
 
 GRAPH = build_graph()
 
 
-def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bool) -> dict:
+def evaluate(problem: dict, cards: list[dict], startups: list[dict], use_llm: bool,
+             include_promises: bool = False) -> dict:
     """Drop-in for orchestrator.evaluate()."""
-    state = GRAPH.invoke({"problem": problem, "cards": cards, "startups": startups, "use_llm": use_llm},
+    state = GRAPH.invoke({"problem": problem, "cards": cards, "startups": startups,
+                          "use_llm": use_llm, "include_promises": include_promises},
                          {"max_concurrency": config.GRAPH_CONCURRENCY})
     return state["output"]

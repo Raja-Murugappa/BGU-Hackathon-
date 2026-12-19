@@ -12,6 +12,7 @@ const CHECKS = [
   ['Collusion check', 'Across applicants: shared PDF author, identical or scaled cost sheets, bids packed under the budget cap, reused test results. A manual check for the officer, never a rejection'],
   ['Investigator (optional)', 'An AI agent with read-only tools looks into manual checks and weak proof and writes notes with verified quotes. Never changes a score or rank'],
   ['Scoring', 'Must-have requirements are gates; points = weight x strength of proof'],
+  ['Promise vs. Proof', 'Audits proposal promises against uploaded PDFs and the cost sheet across up to 7 eligible teams'],
   ['Report agent', 'A short reason from verified facts only'],
 ]
 
